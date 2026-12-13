@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="api.js"></script>
+<title>Jemputan | Majlis Apresiasi Pelajar Tahun Akhir CET 2026/2027</title>
+<style>
+  :root{
+    --maroon:#5a1621; --maroon-d:#3d0e16; --gold:#c9a24a; --gold-l:#e8d39a;
+    --cream:#fbf6ec; --ink:#2b1d17; --muted:#7a6a5f; --line:#e6d9c0; --ok:#2f6b3a;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Jost',system-ui,sans-serif;color:var(--ink);background:var(--maroon);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  body.locked{overflow:hidden;height:100vh}
+  .serif{font-family:'Cormorant Garamond',Georgia,serif}
+  .hide{display:none!important}
+
+  .songket{
+    background-color:var(--maroon);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1' opacity='.5'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Cpath d='M28 14 L42 28 L28 42 L14 28 Z'/%3E%3C/g%3E%3Cg fill='%23c9a24a' opacity='.65'%3E%3Cpath d='M28 23 L33 28 L28 33 L23 28 Z'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='56' cy='0' r='2'/%3E%3Ccircle cx='0' cy='56' r='2'/%3E%3Ccircle cx='56' cy='56' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .rebung{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M0 22 L11 2 L22 22 Z' fill='none' stroke='%23c9a24a' stroke-width='1.2'/%3E%3Cpath d='M6 22 L11 12 L16 22 Z' fill='%23c9a24a' opacity='.6'/%3E%3C/svg%3E") repeat-x}
+
+  /* ---------- Cover ---------- */
+  #cover{position:fixed;inset:0;z-index:50;display:flex}
+  .door{flex:1;will-change:transform;transition:transform 1.5s cubic-bezier(.76,0,.24,1) .35s}
+  .door.l{box-shadow:inset -1px 0 0 var(--gold)}
+  .door.r{box-shadow:inset 1px 0 0 var(--gold)}
+  #cover.open .door.l{transform:translate3d(-101%,0,0)}
+  #cover.open .door.r{transform:translate3d(101%,0,0)}
+  #cover.open{pointer-events:none}
+  .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,380px);text-align:center;color:var(--cream);
+    padding:34px 26px 30px;border-radius:22px;background:rgba(43,9,15,.78);border:1px solid rgba(201,162,74,.6);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 20px 60px rgba(0,0,0,.35);
+    transition:opacity .45s var(--ease),transform .6s var(--ease);opacity:0;animation:sealIn 1s var(--ease) .15s forwards}
+  @keyframes sealIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+  #cover.open .seal{animation:none;opacity:0;transform:translate(-50%,-50%) scale(.96)}
+  .medal{width:118px;height:118px;margin:0 auto 20px;border-radius:50%;background:var(--maroon-d);border:2px solid var(--gold);box-shadow:0 0 0 6px var(--maroon),0 0 0 7px var(--gold);display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .medal b{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--gold-l);line-height:1;letter-spacing:2px}
+  .medal small{font-size:9px;letter-spacing:3px;color:var(--gold);margin-top:5px}
+  .seal .to{font-size:12px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold-l)}
+  .seal h1{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:27px;line-height:1.25;margin:8px 0 6px;color:#fff}
+  .seal .sub{font-size:13px;opacity:.85;margin-bottom:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 14px 'Jost',sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:14px 26px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--maroon-d);cursor:pointer;text-decoration:none;transition:transform .25s var(--ease),background .25s,color .25s;-webkit-tap-highlight-color:transparent}
+  .btn:hover{transform:translateY(-2px);background:var(--gold-l)}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--maroon);border-color:var(--maroon)}
+  .btn.ghost:hover{background:var(--maroon);color:var(--cream)}
+  .btn[disabled]{opacity:.7;pointer-events:none}
+  .pulse{animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,162,74,.55)}70%{box-shadow:0 0 0 16px rgba(201,162,74,0)}100%{box-shadow:0 0 0 0 rgba(201,162,74,0)}}
+
+  #petals{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+  .petal{position:absolute;top:-30px;width:11px;height:11px;background:var(--gold);border-radius:11px 0 11px 0;opacity:0;will-change:transform;animation:fall linear forwards}
+  @keyframes fall{0%{opacity:0}10%{opacity:.6}100%{transform:translate3d(var(--dx),110vh,0) rotate(540deg);opacity:0}}
+
+  #music{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold-l);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(61,14,22,.3);opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  #music.show{opacity:1;transform:none;pointer-events:auto}
+  #music svg{width:20px;height:20px}
+  #music.playing svg{animation:spin 5s linear infinite}
+  #music .bar{display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  main{max-width:560px;margin:0 auto;position:relative}
+  section{padding:56px 24px;text-align:center}
+  .hero{padding:24px 0 8px;color:var(--cream)}
+  .frame{border:1px solid var(--gold);margin:14px;padding:4px}
+  .frame > div{border:1px solid rgba(201,162,74,.45);padding:0 22px 40px;background:rgba(43,9,15,.55)}
+  .hero .salam{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--gold-l);font-style:italic;margin-top:30px}
+  .hero p.lead{font-size:14px;opacity:.92;margin:16px auto 8px;max-width:400px}
+  .hero .nama{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--gold-l);line-height:1.2;margin:10px 0 4px}
+  .hero .peranan{font-size:13px;opacity:.8}
+  .hero .ke{margin:24px 0 6px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+  .hero h2{font-family:'Cormorant Garamond',serif;font-size:35px;line-height:1.1;font-weight:700}
+  .hero .sesi{margin-top:10px;font-size:13px;letter-spacing:2px;color:var(--gold-l)}
+  .tema{display:inline-block;margin-top:22px;padding:6px 16px;border:1px solid var(--gold);border-radius:999px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-l)}
+
+  .paper{background:var(--cream);border-radius:28px 28px 0 0;margin-top:26px;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+  h3.t{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--maroon);font-weight:700;margin-bottom:6px}
+  .orn{width:120px;height:14px;margin:0 auto 22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7 H48 M72 7 H120' stroke='%23c9a24a'/%3E%3Cpath d='M60 1 L66 7 L60 13 L54 7 Z' fill='%23c9a24a'/%3E%3Ccircle cx='48' cy='7' r='2' fill='%23c9a24a'/%3E%3Ccircle cx='72' cy='7' r='2' fill='%23c9a24a'/%3E%3C/svg%3E") no-repeat center}
+
+  .info{display:grid;gap:12px;text-align:left}
+  .info .row{display:flex;gap:16px;align-items:flex-start;padding:15px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .ic{flex:0 0 38px;height:38px;border-radius:50%;background:var(--maroon);color:var(--gold-l);display:flex;align-items:center;justify-content:center}
+  .ic svg{width:18px;height:18px}
+  .info small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .info b{font-weight:500;font-size:16px}
+  .info .ex{font-size:13px;color:var(--muted)}
+  .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .links .btn{font-size:12px;padding:11px 18px}
+
+  .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .count div{background:var(--maroon);color:var(--cream);border-radius:14px;padding:16px 4px}
+  .count b{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1;color:var(--gold-l);font-variant-numeric:tabular-nums}
+  .count span{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+
+  .tl{text-align:left;position:relative}
+  .tl::before{content:'';position:absolute;left:62px;top:8px;bottom:8px;width:1px;background:var(--gold)}
+  .tl .it{display:grid;grid-template-columns:54px 1fr;gap:24px;padding:8px 0;position:relative}
+  .tl .it::before{content:'';position:absolute;left:58px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--cream);border:2px solid var(--gold)}
+  .tl time{font-weight:600;font-size:13px;color:var(--maroon);padding-top:2px;text-align:right}
+  .tl p{font-size:14px}
+
+  /* E-pas */
+  .pass{background:var(--maroon);color:var(--cream);border-radius:22px;padding:26px 22px;position:relative;overflow:hidden}
+  .pass::before{content:'';position:absolute;inset:0;opacity:.35}
+  .pass > *{position:relative}
+  .pass small{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-l)}
+  .pass .pn{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;margin:4px 0 2px;line-height:1.2}
+  .pass .pk{font-size:13px;opacity:.85}
+  #qr{background:#fff;padding:14px;border-radius:16px;width:212px;height:212px;margin:18px auto 12px;display:flex;align-items:center;justify-content:center}
+  #qr img,#qr canvas{width:184px!important;height:184px!important}
+  .pass .kod{font:600 15px 'Jost',system-ui,sans-serif;letter-spacing:4px;color:var(--gold-l)}
+  .pass p.h{font-size:13px;opacity:.85;margin-top:10px}
+
+  form{text-align:left}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+  .card h4{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--maroon);margin-bottom:4px;line-height:1.2}
+  .card h4 em{font-size:14px;color:var(--muted);font-style:normal;font-family:'Jost',sans-serif}
+  .card .hint{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .opt label{display:block;padding:13px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:14px;transition:background .25s,border-color .25s,color .25s;background:var(--cream);-webkit-tap-highlight-color:transparent}
+  .opt input:checked + label{border-color:var(--maroon);background:var(--maroon);color:var(--cream)}
+  .opt input:focus-visible + label{outline:2px solid var(--gold)}
+  .opt input:disabled + label{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+  .opt label .b{float:right;font-size:12px;opacity:.75}
+  .list{display:grid;gap:8px}
+  input[type=text],input[type=number],textarea,select{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink)}
+  select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235a1621' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
+  textarea{min-height:110px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .bank{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:12px;background:var(--maroon);color:var(--cream);margin:10px 0 4px}
+  .bank small{display:block;font-size:11px;letter-spacing:2px;color:var(--gold-l);text-transform:uppercase}
+  .bank b{font-size:17px;letter-spacing:1px}
+  .copy{border:1px solid var(--gold);background:transparent;color:var(--gold-l);border-radius:999px;padding:8px 14px;font:500 12px 'Jost',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+  .file{display:block;border:1.5px dashed var(--gold);border-radius:12px;padding:16px;text-align:center;font-size:14px;color:var(--muted);cursor:pointer;background:var(--cream)}
+  .file input{display:none}
+  .rm{display:flex;align-items:center;gap:8px}
+  .rm span{font-weight:600;color:var(--maroon)}
+  .vote{display:grid;gap:12px}
+  .vote label{font-size:13px;font-weight:500;color:var(--maroon);display:block;margin-bottom:4px}
+  details.card summary{cursor:pointer;list-style:none}
+  details.card summary::-webkit-details-marker{display:none}
+  details.card summary h4::after{content:'+';float:right;color:var(--gold);font-family:'Jost',sans-serif;transition:transform .3s}
+  details.card[open] summary h4::after{transform:rotate(45deg)}
+  .grow{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+  .grow.on{grid-template-rows:1fr}
+  .grow > div{overflow:hidden}
+  .submit{width:100%;font-size:15px;padding:16px}
+  .spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;display:none}
+  .btn.loading .spin{display:inline-block}
+  .msg{margin-top:14px;padding:14px;border-radius:12px;font-size:14px;display:none}
+  .msg.err{display:block;background:#fbe9e9;color:#8a1f1f}
+  .note{font-size:13px;color:var(--muted);background:#fff7e3;border:1px solid var(--gold-l);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+  #thanks{display:none;padding:10px 0}
+  #thanks .big{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--maroon);font-weight:700;line-height:1.15}
+
+  footer{padding:44px 26px 80px;text-align:center;color:var(--cream)}
+  footer p{font-size:13px;opacity:.88}
+  footer a{color:var(--gold-l)}
+
+  /* Check-in overlay */
+  #checkin{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:var(--maroon-d);color:#fff;text-align:center}
+  #checkin.ok{background:#1f5b2e} #checkin.dup{background:#8a5a10} #checkin.bad{background:#7a1c1c}
+  #checkin .ci-ic{font-size:72px;line-height:1}
+  #checkin h2{font-family:'Cormorant Garamond',serif;font-size:32px;margin:12px 0 4px;line-height:1.2}
+
+  .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s var(--ease),transform .8s var(--ease);will-change:opacity,transform}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .door,.rv,.seal,.grow{transition:none!important;animation:none!important}
+    .seal{opacity:1} .pulse,#music.playing svg{animation:none}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="checkin"><div><div class="ci-ic" id="ciIc">…</div><h2 id="ciNama"></h2><p id="ciTxt"></p>
+  <button class="btn" style="margin-top:26px" onclick="document.getElementById('checkin').style.display='none'">OK</button></div></div>
+
+<div id="cover">
+  <div class="door l songket"></div>
+  <div class="door r songket"></div>
+  <div class="seal">
+    <div class="medal"><b>CET</b><small>2026 / 2027</small></div>
+    <div class="to" data-t="coverTo"></div>
+    <h1 id="coverNama"></h1>
+    <div class="sub" data-t="coverSub"></div>
+    <button class="btn pulse" id="open">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 4 8 8 8-8"/></svg>
+      <span data-t="open"></span>
+    </button>
+  </div>
+</div>
+
+<div id="petals"></div>
+<button id="music" aria-label="Music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+</button>
+
+<div class="songket">
+<main>
+  <section class="hero">
+    <div class="frame"><div>
+      <div class="rebung" style="margin:0 -22px 0"></div>
+      <div class="salam rv" data-t="salam"></div>
+      <p class="lead rv" id="lead"></p>
+      <div class="nama rv" id="heroNama"></div>
+      <div class="peranan rv" id="heroPeranan"></div>
+      <div class="ke rv" data-t="ke"></div>
+      <h2 class="rv" data-t="tajuk"></h2>
+      <div class="sesi rv" data-t="sesi"></div>
+      <div class="tema rv" data-t="temaPill"></div>
+    </div></div>
+  </section>
+
+  <div class="paper">
+    <section>
+      <h3 class="t rv" data-t="hButiran"></h3><div class="orn rv"></div>
+      <div class="info">
+        <div class="row rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <div><small data-t="lTarikh"></small><b data-t="tarikh"></b></div></div>
+        <div class="row rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><small data-t="lMasa"></small><b data-t="masa"></b></div></div>
+        <div class="row rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><small data-t="lTempat"></small><b>Glass Hall, Lee Garden Resort</b><div class="ex">Padang Besar, Perlis</div></div></div>
+        <div class="row rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3l5 4-3 3-2-1v12H8V9L6 10 3 7l5-4c1 1.5 2.4 2 4 2s3-.5 4-2z"/></svg></div>
+          <div><small data-t="lBusana"></small><b data-t="busana"></b><div class="ex" data-t="busanaEx"></div></div></div>
+      </div>
+      <div class="links rv">
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lee+Garden+Resort+Padang+Besar">Google Maps</a>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://waze.com/ul?q=Lee%20Garden%20Resort%20Padang%20Besar">Waze</a>
+        <a class="btn ghost" target="_blank" rel="noopener" id="cal" data-t="kalendar"></a>
+      </div>
+    </section>
+
+    <section style="padding-top:8px">
+      <h3 class="t rv" data-t="hKira"></h3><div class="orn rv"></div>
+      <div class="count rv">
+        <div><b id="cd-d">0</b><span data-t="hari"></span></div>
+        <div><b id="cd-h">0</b><span data-t="jam"></span></div>
+        <div><b id="cd-m">0</b><span data-t="minit"></span></div>
+        <div><b id="cd-s">0</b><span data-t="saat"></span></div>
+      </div>
+    </section>
+
+    <section style="padding-top:8px">
+      <h3 class="t rv" data-t="hAtur"></h3><div class="orn rv"></div>
+      <div class="tl" id="tl"></div>
+    </section>
+
+    <section id="rsvp" style="padding-top:8px">
+      <h3 class="t rv" data-t="hBalas"></h3><div class="orn rv"></div>
+
+      <form id="f" novalidate>
+        <div class="note hide" id="dahJawab" data-t="dahJawab"></div>
+
+        <div class="card rv hide" id="cardNama">
+          <h4 data-t="hNama"></h4>
+          <input type="text" id="namaManual" data-tp="phNama">
+        </div>
+
+        <div class="card rv">
+          <h4 data-t="hHadir"></h4>
+          <p class="hint" data-t="hadirHint"></p>
+          <div class="seg">
+            <div class="opt"><input type="radio" name="hadir" id="h1" value="ya"><label for="h1" data-t="ya"></label></div>
+            <div class="opt"><input type="radio" name="hadir" id="h2" value="tidak"><label for="h2" data-t="tidak"></label></div>
+          </div>
+        </div>
+
+        <div class="grow" id="gHadir"><div>
+          <div class="card hide" id="cardWakil">
+            <h4 data-t="hWakil"></h4>
+            <p class="hint" data-t="wakilHint"></p>
+            <input type="number" id="wakil" min="1" max="5" value="1">
+          </div>
+          <div class="card" id="cardPotluck">
+            <h4><span data-t="hPotluck"></span> <em data-t="pilihan"></em></h4>
+            <p class="hint" data-t="potluckHint"></p>
+            <div class="list" id="potluckList"></div>
+            <input type="text" id="potluckLain" class="hide" data-tp="phPotluck" style="margin-top:10px">
+          </div>
+          <div class="card" id="cardYuran">
+            <h4 data-t="hYuran"></h4>
+            <p class="hint" data-t="yuranHint"></p>
+            <div class="bank">
+              <div><small>Maybank</small><b>0071 5264 7870</b><br><span style="font-size:13px;opacity:.85">Muhammad Hazim bin Zamri</span></div>
+              <button type="button" class="copy" data-t="salin"></button>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="grow" id="gSumbang"><div>
+          <div class="card" id="cardSumbang">
+            <h4><span data-t="hSumbang"></span> <em data-t="pilihan"></em></h4>
+            <p class="hint" id="sumbangHint"></p>
+            <div class="bank hide" id="bank2">
+              <div><small>Maybank</small><b>0071 5264 7870</b><br><span style="font-size:13px;opacity:.85">Muhammad Hazim bin Zamri</span></div>
+              <button type="button" class="copy" data-t="salin"></button>
+            </div>
+            <div class="rm" style="margin-top:10px"><span>RM</span><input type="number" id="sumbangan" min="0" step="1" placeholder="0"></div>
+          </div>
+          <div class="card">
+            <h4 data-t="hResit"></h4>
+            <p class="hint" data-t="resitHint"></p>
+            <label class="file"><input type="file" id="resit" accept="image/*,application/pdf"><span id="fileTxt" data-t="pilihFail"></span></label>
+          </div>
+        </div></div>
+
+        <details class="card rv hide" id="cardUndian">
+          <summary><h4><span data-t="hUndian"></span> <em data-t="pilihan"></em></h4></summary>
+          <p class="hint" style="margin-top:6px" data-t="undianHint"></p>
+          <div class="vote" id="vote"></div>
+        </details>
+
+        <div class="card rv" id="cardUcapan">
+          <h4><span data-t="hUcapan"></span> <em data-t="pilihan"></em></h4>
+          <p class="hint" data-t="ucapanHint"></p>
+          <textarea id="ucapan" maxlength="1000" data-tp="phUcapan"></textarea>
+        </div>
+
+        <button class="btn submit" id="send" type="submit"><span class="spin"></span><span id="sendTxt" data-t="hantar"></span></button>
+        <div class="msg" id="msg"></div>
+      </form>
+
+      <div id="thanks">
+        <div class="big" data-t="terima"></div>
+        <div class="orn" style="margin-top:14px"></div>
+        <p id="thanksTxt" style="max-width:380px;margin:0 auto"></p>
+      </div>
+    </section>
+
+    <section id="epas" style="padding-top:8px">
+      <h3 class="t rv" data-t="hPas"></h3><div class="orn rv"></div>
+      <div class="pass songket rv">
+        <small data-t="pasLabel"></small>
+        <div class="pn" id="pasNama"></div>
+        <div class="pk" id="pasKat"></div>
+        <div id="qr"></div>
+        <div class="kod" id="pasKod"></div>
+        <p class="h" data-t="pasHint"></p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="rebung" style="margin-bottom:26px;transform:scaleY(-1)"></div>
+    <p class="serif" style="font-size:21px;color:var(--gold-l);margin-bottom:10px" data-t="hargai"></p>
+    <p><span data-t="tanya"></span><br>Farah Diana binti Ariffin, <span data-t="ajkDaftar"></span><br>
+      <a target="_blank" rel="noopener" href="https://wa.me/601133072127">WhatsApp 011-3307 2127</a></p>
+  </footer>
+</main>
+</div>
+
+<script>
+/* Muat data tetamu dari Google Sheet, kemudian bina kad */
+(function(){
+  var q = new URLSearchParams(location.search);
+  var btn = document.getElementById('open');
+  btn.disabled = true; btn.querySelector('span').textContent = 'Memuatkan...';
+  panggilApi('dataKad', [q.get('k') || '']).then(function(d){
+    d.masuk = q.get('masuk') === '1';
+    btn.disabled = false; mula(d);
+  }).catch(function(e){
+    btn.querySelector('span').textContent = 'Cuba semula';
+    btn.disabled = false; btn.onclick = function(){ location.reload(); };
+    document.getElementById('coverNama').textContent = 'Maaf, kad gagal dimuatkan. Semak sambungan internet.';
+  });
+})();
+function mula(DATA){
+
+/* ================= Teks BM / EN ================= */
+var L = {
+BM:{
+  coverTo:'Jemputan khas buat', coverSub:'Majlis Apresiasi Pelajar Tahun Akhir CET 2026/2027', open:'Buka Jemputan',
+  salam:'Assalamualaikum w.b.t. dan Salam Sejahtera',
+  lead:'Dengan segala hormatnya, Pelajar Tahun Akhir Ijazah Sarjana Muda Teknologi Kejuruteraan Awam (CET), Fakulti Teknologi Kejuruteraan Awam, UniMAP dengan sukacitanya menjemput',
+  leadPenaja:'Dengan segala hormatnya, Pelajar Tahun Akhir CET, Fakulti Teknologi Kejuruteraan Awam, UniMAP dengan sukacitanya menjemput wakil',
+  leadPelajar:'Tahniah kerana hampir sampai ke garisan penamat! Kad ini ialah jemputan dan e-pas masuk anda ke',
+  ke:'ke', tajuk:'Majlis Apresiasi<br>Pelajar Tahun Akhir', sesi:'SESI 2026 / 2027', temaPill:'Tema · Tradisional Moden',
+  hButiran:'Butiran Majlis', lTarikh:'Tarikh', tarikh:'Sabtu, 9 Januari 2027', lMasa:'Masa', masa:'8.00 malam – 11.30 malam',
+  lTempat:'Tempat', lBusana:'Busana', busana:'Tradisional Moden', busanaEx:'Digalakkan, namun tidak diwajibkan',
+  kalendar:'Simpan ke Kalendar', hKira:'Menghitung Hari', hari:'Hari', jam:'Jam', minit:'Minit', saat:'Saat', hAtur:'Atur Cara',
+  atur:[['8.00','Tetamu mengambil tempat'],['8.15','Ketibaan Dekan dan jemputan; bacaan doa'],['8.30','Ucapan alu-aluan, ucapan wakil pelajar dan ucapan perasmian'],['9.00','Jamuan makan malam dan tayangan <i>video montage</i>'],['9.45','Kuiz dan permainan'],['10.15','Anugerah santai pelajar dan pensyarah'],['10.40','Penghargaan penaja dan acara memotong kek'],['10.55','Cabutan bertuah'],['11.10','Sesi bergambar'],['11.30','Majlis bersurai']],
+  hBalas:'Maklum Balas', dahJawab:'Maklum balas Tuan/Puan telah kami terima. Tuan/Puan boleh menghantar semula borang ini untuk mengemas kini maklumat.',
+  hNama:'Nama', phNama:'Nama penuh beserta gelaran', hHadir:'Kehadiran', hadirHint:'Sudilah kiranya Tuan/Puan memaklumkan kehadiran sebelum 31 Disember 2026.',
+  ya:'Insya-Allah, hadir', yaUmum:'Ya, saya akan hadir', tidak:'Maaf, tidak dapat hadir',
+  hWakil:'Bilangan Wakil', wakilHint:'Bilangan wakil syarikat yang akan hadir.',
+  hPotluck:'Sumbangan Potluck', pilihan:'(pilihan)', potluckHint:'Sumbangan ikhlas. Bilangan di sebelah menunjukkan berapa tetamu sudah memilih juadah tersebut.', phPotluck:'Nyatakan juadah', tiadaPotluck:'Tidak menyumbang juadah', sudah:'{n} sudah memilih',
+  hYuran:'Yuran Penyertaan · RM', yuranHint:'Merangkumi jamuan makan malam dan cenderahati kenangan. Bayaran melalui pindahan bank:', salin:'Salin', disalin:'Disalin ✓',
+  hSumbang:'Sumbangan Kewangan', sumbangHadir:'Sumbangan ikhlas untuk menampung kos majlis, ke akaun yang sama.',
+  sumbangTidak:'Walaupun tidak dapat hadir, sumbangan ikhlas Tuan/Puan amat dihargai untuk menjayakan majlis pelajar.',
+  hResit:'Bukti Bayaran', resitHint:'Muat naik resit yuran dan/atau sumbangan jika sudah membuat bayaran (gambar atau PDF, maksimum 5 MB).', pilihFail:'Pilih fail resit', besar:'Fail melebihi 5 MB. Sila pilih fail lain.',
+  hUndian:'Undian Anugerah Santai', undianHint:'Bantu kami memilih penerima anugerah santai. Pilih seorang pelajar bagi kategori yang Tuan/Puan ingin undi; kategori lain boleh dibiarkan kosong.', tiadaUndi:'— Tidak mengundi —',
+  hUcapan:'Ucapan untuk Pelajar', ucapanHint:'Pesanan atau ucapan buat pelajar tahun akhir. Ucapan terpilih mungkin dipaparkan semasa majlis.', phUcapan:'Tahniah dan selamat maju jaya...',
+  hantar:'Hantar Maklum Balas', menghantar:'Menghantar...', errNama:'Sila isi nama Tuan/Puan.', errHadir:'Sila pilih status kehadiran.', gagal:'Maaf, maklum balas gagal dihantar: ',
+  terima:'Terima kasih', thanksYa:'Maklum balas Tuan/Puan telah diterima. Kami menantikan kehadiran Tuan/Puan pada 9 Januari 2027. E-pas masuk Tuan/Puan ada di bawah.',
+  thanksTidak:'Maklum balas Tuan/Puan telah diterima. Terima kasih atas doa dan sokongan Tuan/Puan kepada pelajar tahun akhir.',
+  hPas:'E-Pas Masuk', pasLabel:'Majlis Apresiasi · 9 Jan 2027', pasHint:'Tunjukkan kod QR ini di kaunter pendaftaran. Simpan tangkapan skrin untuk kemudahan.',
+  hargai:'Kehadiran Tuan/Puan amat kami hargai', hargaiPelajar:'Jumpa di majlis nanti!', tanya:'Pertanyaan:', ajkDaftar:'AJK Pendaftaran',
+  kat:{'Pensyarah':'Pensyarah','Jemputan Khas':'Jemputan Khas','Jemputan':'Jemputan','Penaja':'Penaja','Pelajar':'Pelajar Tahun Akhir','AJK Tahun 2':'AJK Tahun 2'},
+  ciOk:'Kehadiran direkod', ciDup:'Sudah didaftar pada ', ciBad:'Kod tidak sah', ciCek:'Merekod kehadiran...',
+  tamuDefault:'Yang Dihormati Tuan / Puan'
+},
+EN:{
+  coverTo:'A special invitation for', coverSub:'CET Final Year Students’ Appreciation Night 2026/2027', open:'Open Invitation',
+  salam:'Warmest Greetings',
+  lead:'The final-year students of the Bachelor of Civil Engineering Technology (CET), Faculty of Civil Engineering Technology, Universiti Malaysia Perlis, cordially invite',
+  leadPenaja:'The final-year students of Civil Engineering Technology (CET), Faculty of Civil Engineering Technology, UniMAP, cordially invite the representatives of',
+  leadPelajar:'Congratulations on reaching the finish line! This card is your invitation and entry pass to the',
+  ke:'to the', tajuk:'Final Year Students’<br>Appreciation Night', sesi:'SESSION 2026 / 2027', temaPill:'Theme · Modern Traditional',
+  hButiran:'Event Details', lTarikh:'Date', tarikh:'Saturday, 9 January 2027', lMasa:'Time', masa:'8.00 pm – 11.30 pm',
+  lTempat:'Venue', lBusana:'Dress Code', busana:'Modern Traditional', busanaEx:'Encouraged, but not required',
+  kalendar:'Add to Calendar', hKira:'Counting Down', hari:'Days', jam:'Hours', minit:'Minutes', saat:'Seconds', hAtur:'Programme',
+  atur:[['8.00','Guests take their seats'],['8.15','Arrival of the Dean and guests; doa recital'],['8.30','Welcoming speech, student representative’s speech and opening address'],['9.00','Dinner and <i>video montage</i> screening'],['9.45','Quiz and games'],['10.15','Fun awards for students and lecturers'],['10.40','Sponsor appreciation and cake cutting'],['10.55','Lucky draw'],['11.10','Photo session'],['11.30','End of event']],
+  hBalas:'RSVP', dahJawab:'We have received your response. You may submit this form again to update your details.',
+  hNama:'Name', phNama:'Full name with title', hHadir:'Attendance', hadirHint:'Kindly let us know by 31 December 2026.',
+  ya:'Yes, I will attend', yaUmum:'Yes, I will attend', tidak:'Sorry, I am unable to attend',
+  hWakil:'Number of Representatives', wakilHint:'How many representatives from your company will attend.',
+  hPotluck:'Potluck Contribution', pilihan:'(optional)', potluckHint:'Any contribution is welcome. The number shows how many guests have already chosen each item.', phPotluck:'Please specify', tiadaPotluck:'No potluck contribution', sudah:'{n} chosen',
+  hYuran:'Participation Fee · RM', yuranHint:'Covers dinner and a souvenir. Payment by bank transfer:', salin:'Copy', disalin:'Copied ✓',
+  hSumbang:'Financial Contribution', sumbangHadir:'A voluntary contribution towards the event costs, to the same account.',
+  sumbangTidak:'Even if you cannot attend, any contribution towards the students’ event is greatly appreciated.',
+  hResit:'Proof of Payment', resitHint:'Upload your receipt if you have made a payment (image or PDF, max 5 MB).', pilihFail:'Choose receipt file', besar:'File exceeds 5 MB. Please choose another file.',
+  hUndian:'Fun Awards Voting', undianHint:'Help us choose the fun award winners. Pick one student for any category you wish to vote in; other categories may be left blank.', tiadaUndi:'— No vote —',
+  hUcapan:'A Message for the Students', ucapanHint:'A few words for the graduating students. Selected messages may be shown during the event.', phUcapan:'Congratulations and all the best...',
+  hantar:'Send Response', menghantar:'Sending...', errNama:'Please enter your name.', errHadir:'Please choose your attendance.', gagal:'Sorry, your response could not be sent: ',
+  terima:'Thank you', thanksYa:'Your response has been received. We look forward to seeing you on 9 January 2027. Your entry pass is below.',
+  thanksTidak:'Your response has been received. Thank you for your support for our final-year students.',
+  hPas:'Entry Pass', pasLabel:'Appreciation Night · 9 Jan 2027', pasHint:'Show this QR code at the registration counter. A screenshot works too.',
+  hargai:'Your presence would mean a great deal to us', hargaiPelajar:'See you there!', tanya:'Enquiries:', ajkDaftar:'Registration Committee',
+  kat:{'Pensyarah':'Lecturer','Jemputan Khas':'Special Guest','Jemputan':'Guest','Penaja':'Sponsor','Pelajar':'Final Year Student','AJK Tahun 2':'Year 2 Committee'},
+  ciOk:'Attendance recorded', ciDup:'Already registered at ', ciBad:'Invalid code', ciCek:'Recording attendance...',
+  tamuDefault:'Dear Guest'
+}};
+var LG = L[DATA.bahasa === 'EN' ? 'EN' : 'BM'];
+document.documentElement.lang = DATA.bahasa === 'EN' ? 'en' : 'ms';
+var KAT = DATA.kategori || 'Pensyarah';
+var isPelajar = KAT === 'Pelajar' || KAT === 'AJK Tahun 2';
+var isPenaja = KAT === 'Penaja';
+var isPensyarah = KAT === 'Pensyarah' || KAT === 'Jemputan Khas';
+
+document.querySelectorAll('[data-t]').forEach(function(el){ var v = LG[el.getAttribute('data-t')]; if (v != null) el.innerHTML = v; });
+document.querySelectorAll('[data-tp]').forEach(function(el){ el.placeholder = LG[el.getAttribute('data-tp')] || ''; });
+
+/* ================= Isi kandungan ================= */
+var paparNama = isPelajar ? (DATA.panggilan || DATA.nama) : DATA.nama;
+document.getElementById('coverNama').textContent = paparNama || LG.tamuDefault;
+document.getElementById('heroNama').textContent = isPenaja ? (DATA.peranan || DATA.nama) : (DATA.nama || LG.tamuDefault);
+var per = '';
+if (isPenaja) per = DATA.nama;
+else if (KAT === 'Jemputan Khas' || KAT === 'Jemputan') per = DATA.peranan;
+document.getElementById('heroPeranan').textContent = per || '';
+document.getElementById('lead').textContent = isPelajar ? LG.leadPelajar : isPenaja ? LG.leadPenaja : LG.lead;
+if (isPelajar) {
+  document.querySelector('[data-t=salam]').textContent = (DATA.bahasa === 'EN' ? 'Hi, ' : 'Hai, ') + (DATA.panggilan || DATA.nama) + '!';
+  document.getElementById('heroNama').classList.add('hide');
+  document.querySelector('[data-t=ke]').classList.add('hide'); document.querySelector('[data-t=hargai]').innerHTML = LG.hargaiPelajar; }
+
+document.getElementById('tl').innerHTML = LG.atur.map(function(a){ return '<div class="it rv"><time>'+a[0]+'</time><p>'+a[1]+'</p></div>'; }).join('');
+document.getElementById('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
+  encodeURIComponent(DATA.bahasa==='EN'?'CET Final Year Appreciation Night 2026/2027':'Majlis Apresiasi Pelajar Tahun Akhir CET 2026/2027') +
+  '&dates=20270109T120000Z/20270109T153000Z&location=' + encodeURIComponent('Glass Hall, Lee Garden Resort, Padang Besar, Perlis');
+
+// Borang ikut kategori
+if (isPelajar) { document.getElementById('rsvp').classList.add('hide'); }
+if (!DATA.kod) document.getElementById('cardNama').classList.remove('hide');
+if (DATA.sudahJawab) document.getElementById('dahJawab').classList.remove('hide');
+document.querySelector('label[for=h1]').innerHTML = (isPensyarah && DATA.bahasa !== 'EN') ? LG.ya : LG.yaUmum;
+if (isPenaja) {
+  ['cardPotluck','cardYuran','cardSumbang','cardUcapan'].forEach(function(id){document.getElementById(id).classList.add('hide');});
+  document.getElementById('gSumbang').classList.add('hide');
+  document.getElementById('cardWakil').classList.remove('hide');
+}
+if (!DATA.yuran) document.getElementById('cardYuran').classList.add('hide');
+else document.querySelector('#cardYuran h4').innerHTML = LG.hYuran + DATA.yuran;
+
+// Undian
+if (DATA.undian && DATA.pelajar && DATA.pelajar.length) {
+  var opts = '<option value="">' + LG.tiadaUndi + '</option>' + DATA.pelajar.map(function(n){ return '<option>' + esc(n) + '</option>'; }).join('');
+  document.getElementById('vote').innerHTML = DATA.undian.map(function(u, i){
+    return '<div><label for="v'+i+'">' + esc(DATA.bahasa==='EN' ? u[1] : u[0]) + '</label><select id="v'+i+'" data-k="'+esc(u[0])+'">' + opts + '</select></div>';
+  }).join('');
+  document.getElementById('cardUndian').classList.remove('hide');
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+// E-pas
+if (DATA.kod) {
+  document.getElementById('pasNama').textContent = DATA.nama;
+  document.getElementById('pasKat').textContent = LG.kat[KAT] || KAT;
+  document.getElementById('pasKod').textContent = DATA.kod.toUpperCase();
+  try { new QRCode(document.getElementById('qr'), { text: DATA.url + '?k=' + DATA.kod + '&masuk=1', width: 368, height: 368, colorDark: '#3d0e16', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch(e) {}
+} else {
+  document.getElementById('epas').classList.add('hide');
+}
+
+/* ================= Muzik (Kenek Kenek Udang, dari Google Drive) ================= */
+var Music = (function(){
+  var ctx, gain, src, buf, b64, want = false, on = false;
+  function decode(){
+    if (!ctx || !b64 || buf) return;
+    var bin = atob(b64), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    b64 = null;
+    ctx.decodeAudioData(u.buffer, function(b){ buf = b; if (want) play(); }, function(){});
+  }
+  function play(){
+    if (!buf || on) return;
+    src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(gain);
+    gain.gain.cancelScheduledValues(ctx.currentTime);
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(.8, ctx.currentTime + 3);
+    src.start(); on = true; btn().classList.add('playing');
+  }
+  function btn(){ return document.getElementById('music'); }
+  return {
+    load: function(){ if (window.google && google.script) google.script.run.withSuccessHandler(function(d){ if (!d) { btn().style.display='none'; return; } b64 = d; decode(); }).getLagu(); },
+    start: function(){
+      want = true;
+      if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); gain = ctx.createGain(); gain.connect(ctx.destination); }
+      ctx.resume(); decode(); if (buf && !on) play(); else if (on) btn().classList.add('playing');
+    },
+    toggle: function(){
+      if (!ctx) return this.start();
+      if (ctx.state === 'running') { gain.gain.linearRampToValueAtTime(0, ctx.currentTime + .4); setTimeout(function(){ ctx.suspend(); }, 420); btn().classList.remove('playing'); }
+      else { ctx.resume(); gain.gain.linearRampToValueAtTime(.8, ctx.currentTime + 1); btn().classList.add('playing'); }
+    }
+  };
+})();
+Music.load();
+
+/* ================= Buka kad ================= */
+document.getElementById('open').onclick = function(){
+  Music.start();
+  document.getElementById('cover').classList.add('open');
+  document.body.classList.remove('locked');
+  document.getElementById('music').classList.add('show');
+  setTimeout(function(){ petals(24); revealHero(); }, 700);
+  setTimeout(function(){ document.getElementById('cover').style.display = 'none'; }, 2000);
+};
+document.getElementById('music').onclick = function(){ Music.toggle(); };
+
+function petals(n){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var box = document.getElementById('petals');
+  for (var i = 0; i < n; i++) {
+    var p = document.createElement('div'); p.className = 'petal';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.setProperty('--dx', (Math.random()*160-80) + 'px');
+    p.style.animationDuration = (7 + Math.random()*6) + 's';
+    p.style.animationDelay = (Math.random()*3.5) + 's';
+    p.style.width = p.style.height = (8 + Math.random()*7) + 'px';
+    p.addEventListener('animationend', function(){ this.remove(); });
+    box.appendChild(p);
+  }
+}
+
+/* ================= Animasi skrol (berperingkat) ================= */
+var io = new IntersectionObserver(function(es){
+  var i = 0;
+  es.forEach(function(e){ if (e.isIntersecting) { e.target.style.transitionDelay = (i++ * 90) + 'ms'; e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: .12, rootMargin: '0px 0px -30px 0px' });
+function revealHero(){ document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); }); }
+
+/* ================= Kiraan detik ================= */
+var target = new Date('2027-01-09T20:00:00+08:00').getTime();
+function cd(){
+  var d = Math.max(0, target - Date.now());
+  document.getElementById('cd-d').textContent = Math.floor(d/864e5);
+  document.getElementById('cd-h').textContent = Math.floor(d/36e5)%24;
+  document.getElementById('cd-m').textContent = Math.floor(d/6e4)%60;
+  document.getElementById('cd-s').textContent = Math.floor(d/1e3)%60;
+}
+cd(); setInterval(cd, 1000);
+
+/* ================= Potluck ================= */
+(function(){
+  var box = document.getElementById('potluckList'), html = '';
+  (DATA.potluck || []).forEach(function(x, i){
+    var label = DATA.bahasa==='EN' ? x.en : x.nama, n = x.dipilih || 0;
+    html += '<div class="opt"><input type="radio" name="potluck" id="p'+i+'" value="'+esc(x.nama)+'">'+
+      '<label for="p'+i+'">'+esc(label)+(n?'<span class="b">'+LG.sudah.replace('{n}',n)+'</span>':'')+'</label></div>';
+  });
+  html += '<div class="opt"><input type="radio" name="potluck" id="pX" value="" checked><label for="pX">'+LG.tiadaPotluck+'</label></div>';
+  box.innerHTML = html;
+  box.addEventListener('change', function(e){ document.getElementById('potluckLain').classList.toggle('hide', !/^Lain-lain/.test(e.target.value)); });
+})();
+
+document.querySelectorAll('input[name=hadir]').forEach(function(r){ r.onchange = function(){
+  var ya = r.value === 'ya';
+  document.getElementById('gHadir').classList.toggle('on', ya);
+  document.getElementById('gSumbang').classList.add('on');
+  document.getElementById('sumbangHint').textContent = ya ? LG.sumbangHadir : LG.sumbangTidak;
+  document.getElementById('bank2').classList.toggle('hide', ya && !!DATA.yuran);
+}; });
+
+document.querySelectorAll('.copy').forEach(function(b){ b.onclick = function(){
+  var t = '007152647870';
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = LG.disalin; }, function(){ b.textContent = t; });
+  setTimeout(function(){ b.textContent = LG.salin; }, 2200);
+}; });
+
+var fileData = null;
+document.getElementById('resit').onchange = function(){
+  var f = this.files[0], txt = document.getElementById('fileTxt'); fileData = null;
+  if (!f) { txt.textContent = LG.pilihFail; return; }
+  if (f.size > 5*1024*1024) { txt.textContent = LG.besar; this.value = ''; return; }
+  var rd = new FileReader();
+  rd.onload = function(){ fileData = { nama: f.name, jenis: f.type, data: String(rd.result).split(',')[1] }; txt.textContent = '✓ ' + f.name; };
+  rd.readAsDataURL(f);
+};
+
+/* ================= Hantar ================= */
+function err(t){ var m = document.getElementById('msg'); m.className = 'msg err'; m.textContent = t; }
+document.getElementById('f').onsubmit = function(ev){
+  ev.preventDefault();
+  document.getElementById('msg').className = 'msg';
+  var h = document.querySelector('input[name=hadir]:checked');
+  if (!DATA.kod && !document.getElementById('namaManual').value.trim()) return err(LG.errNama);
+  if (!h) return err(LG.errHadir);
+  var pl = document.querySelector('input[name=potluck]:checked'), undi = {};
+  document.querySelectorAll('#vote select').forEach(function(s){ if (s.value) undi[s.getAttribute('data-k')] = s.value; });
+  var d = {
+    kod: DATA.kod, namaManual: document.getElementById('namaManual').value.trim(), hadir: h.value,
+    wakil: document.getElementById('wakil').value, potluck: pl ? pl.value : '', potluckLain: document.getElementById('potluckLain').value.trim(),
+    sumbangan: document.getElementById('sumbangan').value, resit: fileData, ucapan: document.getElementById('ucapan').value.trim(), undian: undi
+  };
+  var btn = document.getElementById('send'); btn.disabled = true; btn.classList.add('loading'); document.getElementById('sendTxt').textContent = LG.menghantar;
+  google.script.run
+    .withSuccessHandler(function(){
+      var f = document.getElementById('f'), th = document.getElementById('thanks');
+      f.style.transition = 'opacity .4s'; f.style.opacity = 0;
+      setTimeout(function(){
+        f.style.display = 'none'; th.style.display = 'block';
+        document.getElementById('thanksTxt').textContent = h.value === 'ya' ? LG.thanksYa : LG.thanksTidak;
+        document.getElementById('rsvp').scrollIntoView({ behavior: 'smooth' });
+        petals(16);
+      }, 400);
+    })
+    .withFailureHandler(function(e){
+      btn.disabled = false; btn.classList.remove('loading'); document.getElementById('sendTxt').textContent = LG.hantar;
+      err(LG.gagal + (e && e.message ? e.message : e));
+    })
+    .hantarRespons(d);
+};
+
+/* ================= Imbasan QR oleh AJK ================= */
+(function(){
+  if (!DATA.masuk) return;
+  var pin = null; try { pin = localStorage.getItem('ajkPin'); } catch(e) {}
+  if (!pin || !DATA.kod) return;
+  var ov = document.getElementById('checkin'); ov.style.display = 'flex';
+  document.getElementById('ciTxt').textContent = LG.ciCek;
+  var oleh = ''; try { oleh = localStorage.getItem('ajkNama') || ''; } catch(e) {}
+  google.script.run.withSuccessHandler(function(r){
+    if (!r.ok) { ov.className = 'bad'; ov.style.display='flex'; document.getElementById('ciIc').textContent = '✕'; document.getElementById('ciTxt').textContent = L.BM.ciBad; return; }
+    ov.className = r.ulang ? 'dup' : 'ok'; ov.style.display='flex';
+    document.getElementById('ciIc').textContent = r.ulang ? '!' : '✓';
+    document.getElementById('ciNama').textContent = r.nama;
+    document.getElementById('ciTxt').textContent = (L.BM.kat[r.kategori] || r.kategori) + ' · ' + (r.ulang ? L.BM.ciDup + r.masa : L.BM.ciOk + ' ' + r.masa);
+  }).withFailureHandler(function(e){ ov.className = 'bad'; document.getElementById('ciIc').textContent = '✕'; document.getElementById('ciTxt').textContent = e.message || e; })
+    .daftarMasuk(DATA.kod, pin, oleh);
+})();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Cabutan Bertuah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--maroon:#5a1621;--maroon-d:#3d0e16;--gold:#c9a24a;--gold-l:#e8d39a;--cream:#fbf6ec}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Jost',system-ui,sans-serif;color:var(--cream);min-height:100vh;
+    background:var(--maroon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1' opacity='.35'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Cpath d='M28 14 L42 28 L28 42 L14 28 Z'/%3E%3C/g%3E%3C/svg%3E")}
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:1fr 300px;gap:24px}
+  @media(max-width:860px){.wrap{grid-template-columns:1fr}}
+  h1{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,58px);color:var(--gold-l);text-align:center;line-height:1}
+  .sub{text-align:center;letter-spacing:4px;text-transform:uppercase;font-size:13px;color:var(--gold);margin:8px 0 24px}
+  .stage{background:rgba(43,9,15,.82);border:1px solid var(--gold);border-radius:24px;padding:28px;text-align:center}
+  .hadiah{font-size:clamp(18px,2.4vw,26px);color:var(--gold-l);min-height:34px;margin-bottom:14px}
+  #slot{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(34px,6vw,72px);line-height:1.1;min-height:2.4em;display:flex;align-items:center;justify-content:center;padding:10px;border-top:1px solid rgba(201,162,74,.5);border-bottom:1px solid rgba(201,162,74,.5);margin:6px 0 22px}
+  #slot.spin{filter:blur(.6px);opacity:.9}
+  .go{font:600 20px 'Jost',sans-serif;letter-spacing:3px;text-transform:uppercase;padding:18px 56px;border-radius:999px;border:0;background:var(--gold);color:var(--maroon-d);cursor:pointer;transition:transform .2s}
+  .go:hover{transform:scale(1.04)} .go:disabled{opacity:.5;cursor:default;transform:none}
+  .bil{margin-top:14px;font-size:14px;opacity:.85}
+  .side{background:rgba(43,9,15,.82);border:1px solid rgba(201,162,74,.6);border-radius:18px;padding:18px}
+  .side h3{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:4px 0 10px}
+  .side input[type=text],.side input[type=password]{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid rgba(201,162,74,.6);background:rgba(255,255,255,.08);color:#fff;margin-bottom:12px}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:6px}
+  .w{padding:9px 0;border-bottom:1px solid rgba(201,162,74,.25);font-size:14px}
+  .w b{display:block;font-weight:500} .w small{opacity:.7}
+  .w.x b{text-decoration:line-through;opacity:.6}
+  #win{position:fixed;inset:0;background:rgba(30,6,10,.92);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;z-index:9;padding:24px}
+  #win .t{letter-spacing:6px;text-transform:uppercase;color:var(--gold);font-size:16px}
+  #win .n{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,7vw,90px);font-weight:700;color:var(--gold-l);line-height:1.05;margin:14px 0 6px}
+  #win .k{font-size:20px;opacity:.85;margin-bottom:8px}
+  #win .h{font-size:22px;margin-bottom:28px}
+  #win .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .b2{font:500 15px 'Jost',sans-serif;padding:13px 24px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+  .b2.f{background:var(--gold);color:var(--maroon-d)}
+  canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:10}
+  #gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--maroon-d);z-index:20}
+  #gate div{width:min(90vw,340px);text-align:center}
+  #gate input{width:100%;font:inherit;font-size:18px;padding:12px;border-radius:10px;border:1px solid var(--gold);background:rgba(255,255,255,.08);color:#fff;margin:14px 0;text-align:center}
+  .err{color:#ffb4b4;font-size:14px;min-height:20px}
+</style>
+<script src="api.js"></script>
+</head>
+<body>
+<div id="gate"><div>
+  <h1 style="font-size:40px">Cabutan Bertuah</h1>
+  <input id="pin" type="password" inputmode="numeric" placeholder="PIN AJK">
+  <button class="go" id="masuk" style="font-size:16px;padding:14px 40px">Masuk</button>
+  <p class="err" id="gErr"></p>
+</div></div>
+
+<div style="padding-top:26px">
+  <h1>Cabutan Bertuah</h1>
+  <div class="sub">Majlis Apresiasi Pelajar Tahun Akhir CET 2026/2027</div>
+</div>
+<div class="wrap">
+  <div class="stage">
+    <div class="hadiah" id="hadiahPapar">&nbsp;</div>
+    <div id="slot">Sedia?</div>
+    <button class="go" id="go">Cabut!</button>
+    <div class="bil"><span id="bil">0</span> tetamu hadir layak dicabut</div>
+  </div>
+  <div class="side">
+    <h3>Hadiah</h3>
+    <input type="text" id="hadiah" placeholder="Contoh: Hadiah utama / Baucar RM50">
+    <h3>Kategori yang layak</h3>
+    <div id="kats"></div>
+    <h3 style="margin-top:16px">Pemenang</h3>
+    <div id="senarai"><p style="font-size:14px;opacity:.7">Belum ada pemenang.</p></div>
+  </div>
+</div>
+
+<div id="win">
+  <div class="t">Tahniah</div>
+  <div class="n" id="wNama"></div>
+  <div class="k" id="wKat"></div>
+  <div class="h" id="wHad"></div>
+  <div class="btns">
+    <button class="b2 f" id="ok">Hadiah dituntut</button>
+    <button class="b2" id="tiada">Tiada di dewan, cabut semula</button>
+  </div>
+</div>
+<canvas id="cf"></canvas>
+
+<script>
+var PIN = null, NAMA = [], SEDANG = false, PEMENANG = null;
+var KATS = ['Pelajar','AJK Tahun 2','Pensyarah','Jemputan Khas','Penaja','Jemputan'];
+var DEFAULT = {'Pelajar':1,'AJK Tahun 2':1,'Pensyarah':1,'Jemputan':1};
+try { PIN = localStorage.getItem('ajkPin'); } catch(e) {}
+document.getElementById('kats').innerHTML = KATS.map(function(k){
+  return '<label class="chk"><input type="checkbox" value="'+k+'"'+(DEFAULT[k]?' checked':'')+'> '+k+'</label>'; }).join('');
+function pilihan(){ return [].map.call(document.querySelectorAll('#kats input:checked'), function(c){ return c.value; }); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function muat(){
+  google.script.run.withSuccessHandler(function(d){
+    NAMA = d.layak; document.getElementById('bil').textContent = NAMA.length;
+    document.getElementById('senarai').innerHTML = d.pemenang.length ? d.pemenang.map(function(w){
+      return '<div class="w'+(w.status==='Tidak dituntut'?' x':'')+'"><b>'+esc(w.nama)+'</b><small>'+esc(w.hadiah||'-')+' · '+w.masa+(w.status==='Tidak dituntut'?' · tidak dituntut':'')+'</small></div>'; }).join('')
+      : '<p style="font-size:14px;opacity:.7">Belum ada pemenang.</p>';
+  }).withFailureHandler(gagal).dataCabutan(PIN, pilihan());
+}
+function gagal(e){ try{localStorage.removeItem('ajkPin');}catch(x){} PIN=null; document.getElementById('gate').style.display='flex'; document.getElementById('gErr').textContent = e.message || e; }
+document.getElementById('kats').onchange = muat;
+document.getElementById('masuk').onclick = function(){
+  var p = document.getElementById('pin').value.trim(); if (!p) return;
+  PIN = p; try { localStorage.setItem('ajkPin', p); } catch(e) {}
+  document.getElementById('gate').style.display = 'none'; muat();
+};
+if (PIN) { document.getElementById('gate').style.display = 'none'; muat(); }
+
+/* Putaran: nama berganti laju, kemudian perlahan dan berhenti pada pemenang */
+document.getElementById('go').onclick = function(){
+  if (SEDANG || !NAMA.length) return;
+  SEDANG = true; this.disabled = true; PEMENANG = null;
+  var had = document.getElementById('hadiah').value.trim();
+  document.getElementById('hadiahPapar').textContent = had || ' ';
+  google.script.run.withSuccessHandler(function(w){ PEMENANG = w; })
+    .withFailureHandler(function(e){ SEDANG = false; document.getElementById('go').disabled = false; alert(e.message || e); })
+    .cabut(PIN, had, pilihan());
+  var slot = document.getElementById('slot'), t = 0, delay = 50, mula = Date.now();
+  slot.classList.add('spin');
+  (function langkah(){
+    slot.textContent = NAMA[Math.floor(Math.random() * NAMA.length)];
+    var lama = Date.now() - mula;
+    if (lama > 4200 && PEMENANG) {
+      delay *= 1.25;
+      if (delay > 420) { slot.classList.remove('spin'); slot.textContent = PEMENANG.nama; setTimeout(umum, 700); return; }
+    }
+    setTimeout(langkah, delay);
+  })();
+};
+function umum(){
+  document.getElementById('wNama').textContent = PEMENANG.nama;
+  document.getElementById('wKat').textContent = PEMENANG.kategori;
+  document.getElementById('wHad').textContent = document.getElementById('hadiah').value.trim();
+  document.getElementById('win').style.display = 'flex';
+  confetti();
+}
+function tutup(){ document.getElementById('win').style.display = 'none'; SEDANG = false; document.getElementById('go').disabled = false; muat(); }
+document.getElementById('ok').onclick = tutup;
+document.getElementById('tiada').onclick = function(){
+  var k = PEMENANG && PEMENANG.kod;
+  google.script.run.withSuccessHandler(function(){ tutup(); setTimeout(function(){ document.getElementById('go').click(); }, 600); }).tidakDituntut(PIN, k);
+};
+
+/* Konfeti ringkas */
+function confetti(){
+  var c = document.getElementById('cf'), x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, p = [];
+  var col = ['#c9a24a','#e8d39a','#fbf6ec','#b5323f'];
+  for (var i = 0; i < 160; i++) p.push({ x: W/2, y: H/2.4, vx: (Math.random()-.5)*16, vy: Math.random()*-14-4, r: Math.random()*6+3, c: col[i%4], a: Math.random()*6 });
+  var f = 0;
+  (function draw(){
+    x.clearRect(0,0,W,H);
+    p.forEach(function(q){ q.vy += .35; q.x += q.vx; q.y += q.vy; q.a += .2; x.fillStyle = q.c; x.save(); x.translate(q.x,q.y); x.rotate(q.a); x.fillRect(-q.r/2,-q.r/2,q.r,q.r*1.6); x.restore(); });
+    if (++f < 170) requestAnimationFrame(draw); else x.clearRect(0,0,W,H);
+  })();
+}
+</script>
+</body>
+</html>

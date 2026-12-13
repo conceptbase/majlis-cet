@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Majlis Apresiasi CET 2026/2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--maroon:#5a1621;--gold:#c9a24a;--gold-l:#e8d39a;--cream:#fbf6ec}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Jost',system-ui,sans-serif;color:var(--cream);overflow:hidden;
+    background:var(--maroon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1' opacity='.3'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Cpath d='M28 14 L42 28 L28 42 L14 28 Z'/%3E%3C/g%3E%3C/svg%3E")}
+  .s{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:4vh 5vw;gap:3vh}
+  header{text-align:center}
+  header h1{font-family:'Cormorant Garamond',serif;font-size:5.2vh;color:var(--gold-l);line-height:1.1}
+  header p{letter-spacing:.6vh;text-transform:uppercase;font-size:1.8vh;color:var(--gold);margin-top:1vh}
+  .msg{display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(43,9,15,.8);border:1px solid var(--gold);border-radius:3vh;padding:4vh 6vw}
+  #ucap{transition:opacity .9s ease,transform .9s ease}
+  #ucap.out{opacity:0;transform:translateY(1.5vh)}
+  #ucap q{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:4.4vh;line-height:1.35;quotes:'“' '”'}
+  #ucap .by{margin-top:3vh;font-size:2.4vh;color:var(--gold-l);letter-spacing:.2vh}
+  footer{display:flex;justify-content:center;gap:3vw;flex-wrap:wrap}
+  .st{text-align:center;min-width:14vw}
+  .st b{display:block;font-family:'Cormorant Garamond',serif;font-size:7vh;line-height:1;color:var(--gold-l);font-variant-numeric:tabular-nums}
+  .st span{font-size:1.8vh;letter-spacing:.3vh;text-transform:uppercase;opacity:.85}
+  .st.main b{font-size:10vh}
+</style>
+<script src="api.js"></script>
+</head>
+<body>
+<div class="s">
+  <header><h1>Majlis Apresiasi Pelajar Tahun Akhir</h1><p>CET · Sesi 2026 / 2027</p></header>
+  <div class="msg"><div id="ucap"><q>Selamat datang ke Majlis Apresiasi Pelajar Tahun Akhir CET 2026/2027</q><div class="by">&nbsp;</div></div></div>
+  <footer id="st"></footer>
+</div>
+<script>
+var UCAP = [], i = 0;
+function muat(){
+  google.script.run.withSuccessHandler(function(d){
+    UCAP = d.ucapan;
+    var k = d.ikutKat, h = '<div class="st main"><b>'+d.hadir+'</b><span>Tetamu hadir</span></div>';
+    ['Pelajar','Pensyarah','Jemputan Khas','AJK Tahun 2','Penaja'].forEach(function(n){ if (k[n]) h += '<div class="st"><b>'+k[n]+'</b><span>'+n+'</span></div>'; });
+    document.getElementById('st').innerHTML = h;
+  }).dataSkrin();
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function seterusnya(){
+  if (!UCAP.length) return;
+  var el = document.getElementById('ucap'); el.classList.add('out');
+  setTimeout(function(){
+    var u = UCAP[i++ % UCAP.length];
+    el.innerHTML = '<q>' + esc(u.ucapan) + '</q><div class="by">— ' + esc(u.nama) + '</div>';
+    el.classList.remove('out');
+  }, 900);
+}
+muat(); setInterval(muat, 20000); setInterval(seterusnya, 10000);
+</script>
+</body>
+</html>
