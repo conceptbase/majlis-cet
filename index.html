@@ -57,6 +57,12 @@
 
 
   /* ---------- Intro baharu: sinematik -> sampul cop lilin ---------- */
+  #ld{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at 50% 45%,#2a070e,#07060a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:var(--gold-l);transition:opacity .9s ease}
+  #ld.bye{opacity:0;pointer-events:none}
+  .ldx{position:relative;width:132px;height:132px;display:flex;align-items:center;justify-content:center} .ldx svg{position:absolute;inset:0;width:100%;height:100%} .ldr{animation:spin 1.8s linear infinite} .ldk{animation:ldk 7s ease-in-out infinite} .ldx b{font:700 24px/1.3 'Cormorant Garamond',serif;color:#fff7da;animation:ldp 1.8s ease-in-out infinite}
+  @keyframes ldk{50%{transform:rotate(90deg) scale(.9)}100%{transform:rotate(180deg)}} @keyframes ldp{50%{opacity:.45}}
+  #ldT{font-size:15px;letter-spacing:1px;line-height:1.5;min-height:24px;transition:opacity .3s;text-align:center;padding:0 24px} #ldB{display:none;font:500 15px 'Jost',sans-serif;letter-spacing:2px;color:#3d0e16;background:linear-gradient(100deg,#c9a24a,#f7e6b0 50%,#c9a24a);border:0;border-radius:99px;padding:14px 34px;cursor:pointer;animation:cxRing 2.4s infinite}
+  #ld.sedia #ldB{display:block} #ld.sedia .ldr{animation-duration:9s}
   #cover{background:#07060a;display:block}
   /* Surat mendekat, perlahan-lahan kabur, lalu larut ke halaman kad */
   #cover.bye{pointer-events:none;animation:cxLarut 2.3s ease-in-out both}
@@ -73,7 +79,7 @@
   .cx-ln.on{opacity:1;filter:none;transform:none}
   .cx-k{font-size:10.5px;letter-spacing:4.5px;text-transform:uppercase;color:var(--gold)}
   .cx-to{font-size:13px;letter-spacing:1.5px;color:rgba(239,230,210,.8);margin-top:14px}
-  .cx-nm{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:clamp(24px,7vw,38px);line-height:1.15;margin-top:6px;
+  .cx-nm{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:clamp(24px,7vw,38px);line-height:1.25;margin-top:4px;padding:.05em .12em .22em;
     background:linear-gradient(100deg,#a8823a 0%,#f3dfa2 35%,#fff7da 50%,#f3dfa2 65%,#a8823a 100%);background-size:250% 100%;
     -webkit-background-clip:text;background-clip:text;color:transparent;animation:cxShine 5s linear infinite}
   @keyframes cxShine{from{background-position:120% 0}to{background-position:-120% 0}}
@@ -131,7 +137,7 @@
   .petal{position:absolute;top:-30px;width:11px;height:11px;background:var(--gold);border-radius:11px 0 11px 0;opacity:0;will-change:transform;animation:fall linear forwards}
   @keyframes fall{0%{opacity:0}10%{opacity:.6}100%{transform:translate3d(var(--dx),110vh,0) rotate(540deg);opacity:0}}
 
-  #music{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold-l);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(61,14,22,.3);opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  #music{position:fixed;right:16px;bottom:16px;z-index:52;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold-l);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(61,14,22,.3);opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
   #music.show{opacity:1;transform:none;pointer-events:auto}
   #music svg{width:20px;height:20px}
   #music.playing svg{animation:spin 5s linear infinite}
@@ -300,6 +306,7 @@
 <div id="checkin"><div><div class="ci-ic" id="ciIc">…</div><h2 id="ciNama"></h2><p id="ciTxt"></p>
   <button class="btn" style="margin-top:26px" onclick="document.getElementById('checkin').style.display='none'">OK</button></div></div>
 
+<div id="ld" role="status"><div class="ldx"><svg class="ldr" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55" fill="none" stroke="#c9a24a" stroke-opacity=".22" stroke-width="1.500"/><circle cx="60" cy="60" r="55" fill="none" stroke="#f3dfa2" stroke-width="2.500" stroke-linecap="round" stroke-dasharray="70 276"/><g fill="#f3dfa2"><circle cx="60" cy="5" r="3"/></g></svg><svg class="ldk" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#c9a24a" stroke-width="1.200"><path d="M33 33H87V87H33Z"/><path d="M60 21.800 98.200 60 60 98.200 21.800 60Z"/><circle cx="60" cy="60" r="20"/></g></svg><b>CET</b></div><p id="ldT">Finding your name…</p><button type="button" id="ldB">Tap to begin</button></div>
 <div id="cover">
   <canvas id="cx-dust"></canvas><div class="cx-vig"></div>
   <div class="cx-top">
@@ -462,6 +469,13 @@
           <div class="vote" id="vote"></div>
         </details>
 
+        <details class="card rv hide" id="cardUndian2">
+          <summary><h4><span data-t="hUndi2"></span></h4></summary>
+          <p class="hint" style="margin-top:6px" data-t="undi2Hint"></p>
+          <div class="vhead"><span id="vKira2"></span><em><i id="vBar2"></i></em></div>
+          <div class="vote" id="vote2"></div>
+        </details>
+
         <div class="card rv" id="cardUcapan">
           <h4><span data-t="hUcapan"></span> <em data-t="pilihan"></em></h4>
           <p class="hint" data-t="ucapanHint"></p>
@@ -504,56 +518,60 @@
 
 <script>
 /* Muat data tetamu dari Google Sheet, kemudian bina kad */
+var LD = (function(){
+  var t = document.getElementById('ldT'), m = ['Finding your name…', 'Preparing your invitation…', 'Sealing it with gold…', 'Almost there…'], i = 0;
+  var h = setInterval(function(){ if (i >= m.length - 1) return; t.style.opacity = 0; setTimeout(function(){ t.textContent = m[++i]; t.style.opacity = 1; }, 300); }, 1700);
+  return { teks: function(x){ clearInterval(h); setTimeout(function(){ t.textContent = x; t.style.opacity = 1; }, 320); } };
+})();
 (function(){
-  var q = new URLSearchParams(location.search);
-  var btn = document.getElementById('open');
-  btn.disabled = true; btn.querySelector('span').textContent = 'Memuatkan...';
+  var q = new URLSearchParams(location.search), ld = document.getElementById('ld'), b = document.getElementById('ldB');
   panggilApi('dataKad', [q.get('k') || '']).then(function(d){
     d.masuk = q.get('masuk') === '1';
-    btn.disabled = false; mula(d);
-  }).catch(function(e){
-    btn.querySelector('span').textContent = 'Cuba semula';
-    btn.disabled = false; btn.onclick = function(){ location.reload(); };
-    document.getElementById('coverNama').textContent = 'Maaf, kad gagal dimuatkan. Semak sambungan internet.';
-  });
+    if (d.masuk) { ld.remove(); mula(d); CX.mula(); return; }
+    var M = mula(d), buka = function(){ if (ld.classList.contains('bye')) return; M.start(); ld.classList.add('bye'); CX.mula(); document.getElementById('music').classList.add('show'); setTimeout(function(){ ld.remove(); }, 950); };
+    // Lagu perlukan satu ketikan daripada tetamu. Jika browser sudah membenarkan bunyi, terus masuk.
+    if (M.boleh()) return setTimeout(buka, 350);
+    LD.teks(d.nama ? (d.panggilan || d.nama) + ', your invitation is ready' : 'Your invitation is ready'); ld.classList.add('sedia'); b.onclick = buka; b.focus({ preventScroll: true });
+  }).catch(function(e){ console.error(e); LD.teks('Maaf, kad gagal dimuatkan. Check internet kau.'); b.textContent = 'Try again'; ld.classList.add('sedia'); b.onclick = function(){ location.reload(); }; });
 })();
 function mula(DATA){
 
 /* ================= Teks BM / EN ================= */
 var L = {
 BM:{
-  coverTo:'You are cordially invited', coverEv:'The Grand Appreciation Night', coverDt:'Sabtu · 09.01.2027 · Glass Hall', coverSub:'Majlis Apresiasi Pelajar Tahun Akhir CET 2026/2027', open:'Ketik cop untuk buka',
+  coverTo:'You are cordially invited', coverEv:'The Grand Appreciation Night', coverDt:'Saturday · 09.01.2027 · Glass Hall', coverSub:'Majlis Apresiasi Pelajar Tahun Akhir CET 2026/2027', open:'Tap the seal to open',
   salam:'Assalamualaikum w.b.t. dan Salam Sejahtera',
   lead:'Dengan segala hormatnya, Pelajar Tahun Akhir Ijazah Sarjana Muda Teknologi Kejuruteraan Awam (CET), Fakulti Teknologi Kejuruteraan Awam, UniMAP dengan sukacitanya menjemput',
   leadPenaja:'Dengan segala hormatnya, Pelajar Tahun Akhir CET, Fakulti Teknologi Kejuruteraan Awam, UniMAP dengan sukacitanya menjemput wakil',
-  leadPelajar:'Tahniah kerana hampir sampai ke garisan penamat! Kad ini ialah jemputan dan e-pas masuk anda ke',
+  leadPelajar:'Tahniah kerana hampir sampai ke garisan penamat! Kad ini ialah jemputan dan e-pass kau ke',
   ke:'ke', tajuk:'Majlis Apresiasi<br>Pelajar Tahun Akhir', sesi:'SESI 2026 / 2027', temaPill:'Tema · Tradisional Moden',
-  hButiran:'Event Details', lTarikh:'Tarikh', tarikh:'Sabtu, 9 Januari 2027', lMasa:'Masa', masa:'8.00 malam – 11.30 malam',
-  lTempat:'Tempat', lBusana:'Dress Code', busana:'Tradisional Moden', busanaEx:'Digalakkan, namun tidak diwajibkan',
-  kalendar:'Save the Date', hKira:'Countdown', hari:'Hari', jam:'Jam', minit:'Minit', saat:'Saat', hAtur:'Programme · Atur Cara',
+  hButiran:'Event Details', lTarikh:'Date', tarikh:'Sabtu, 9 Januari 2027', lMasa:'Time', masa:'8.00 malam – 11.30 malam',
+  lTempat:'Venue', lBusana:'Dress Code', busana:'Tradisional Moden', busanaEx:'Digalakkan, namun tidak diwajibkan',
+  kalendar:'Save the Date', hKira:'Countdown', hari:'Days', jam:'Hours', minit:'Mins', saat:'Secs', hAtur:'Programme',
   atur:[['8.00','Tetamu mengambil tempat'],['8.15','Ketibaan tetamu jemputan; bacaan doa'],['8.30','Ucapan alu-aluan dan ucapan wakil pelajar'],['9.00','Jamuan makan malam dan tayangan <i>video montage</i>'],['9.45','Kuiz dan permainan'],['10.15','Anugerah santai pelajar dan pensyarah'],['10.40','Penghargaan penaja dan acara memotong kek'],['10.55','Cabutan bertuah'],['11.10','Sesi bergambar'],['11.30','Majlis bersurai']],
   hBalas:'RSVP', dahJawab:'Maklum balas Tuan/Puan telah kami terima. Tuan/Puan boleh menghantar semula borang ini untuk mengemas kini maklumat.',
-  hNama:'Nama', phNama:'Nama penuh beserta gelaran', hHadir:'Kehadiran', hadirHint:'Sudilah kiranya Tuan/Puan memaklumkan kehadiran sebelum 31 Disember 2026.',
+  hNama:'Name', phNama:'Nama penuh beserta gelaran', hHadir:'Attendance', hadirHint:'Sudilah kiranya Tuan/Puan memaklumkan kehadiran sebelum 31 Disember 2026.',
   ya:'Insya-Allah, hadir', yaUmum:'Ya, saya akan hadir', tidak:'Maaf, tidak dapat hadir',
-  hWakil:'Bilangan Wakil', wakilHint:'Bilangan wakil syarikat yang akan hadir.',
-  hPotluck:'Sumbangan Potluck', pilihan:'(pilihan)', potluckHint:'Sumbangan ikhlas. Bilangan di sebelah menunjukkan berapa tetamu sudah memilih juadah tersebut.', phPotluck:'Nyatakan juadah', tiadaPotluck:'Tidak menyumbang juadah', sudah:'{n} sudah memilih',
-  hYuran:'Yuran Penyertaan · RM', yuranHint:'Yuran ini membantu menampung kos penganjuran majlis. Bayaran melalui pindahan bank:', salin:'Salin', disalin:'Disalin ✓',
-  hSumbang:'Sumbangan Kewangan', sumbangHadir:'Sumbangan ikhlas untuk menampung kos majlis, ke akaun yang sama.',
+  hWakil:'Number of Representatives', wakilHint:'Bilangan wakil syarikat yang akan hadir.',
+  hPotluck:'Potluck', pilihan:'(optional)', potluckHint:'Sumbangan ikhlas. Bilangan di sebelah menunjukkan berapa tetamu sudah memilih juadah tersebut.', phPotluck:'Nyatakan juadah', tiadaPotluck:'Tidak menyumbang juadah', sudah:'{n} sudah memilih',
+  hYuran:'Participation Fee · RM', yuranHint:'Yuran ini membantu menampung kos penganjuran majlis. Bayaran melalui pindahan bank:', salin:'Copy', disalin:'Copied ✓',
+  hSumbang:'Contribution', sumbangHadir:'Sumbangan ikhlas untuk menampung kos majlis, ke akaun yang sama.',
   sumbangTidak:'Walaupun tidak dapat hadir, sumbangan ikhlas Tuan/Puan amat dihargai untuk menjayakan majlis pelajar.',
-  hResit:'Bukti Bayaran', resitHint:'Muat naik resit yuran dan/atau sumbangan jika sudah membuat bayaran (gambar atau PDF, maksimum 5 MB).', pilihFail:'Pilih fail resit', besar:'Fail melebihi 5 MB. Sila pilih fail lain.',
-  hUndian:'Undian Anugerah Santai', undianHint:'Bantu kami memilih penerima anugerah santai. Pilih seorang pelajar bagi kategori yang Tuan/Puan ingin undi; kategori lain boleh dibiarkan kosong.', tiadaUndi:'— Tidak mengundi —',
-  hUcapan:'Ucapan untuk Pelajar', ucapanHint:'Pesanan atau ucapan buat pelajar tahun akhir. Ucapan terpilih mungkin dipaparkan semasa majlis.', phUcapan:'Tahniah dan selamat maju jaya...',
-  hantar:'Hantar RSVP', menghantar:'Menghantar...', errNama:'Sila isi nama Tuan/Puan.', errHadir:'Sila pilih status kehadiran.', gagal:'Maaf, maklum balas gagal dihantar: ',
-  terima:'Terima kasih', thanksYa:'Maklum balas Tuan/Puan telah diterima. Kami menantikan kehadiran Tuan/Puan pada 9 Januari 2027. E-pas masuk Tuan/Puan ada di bawah.',
+  hResit:'Proof of Payment', resitHint:'Muat naik resit yuran dan/atau sumbangan jika sudah membuat bayaran (gambar atau PDF, maksimum 5 MB).', pilihFail:'Upload resit', besar:'Fail melebihi 5 MB. Sila pilih fail lain.',
+  hUndian:'Fun Awards Voting', undianHint:'Bantu kami memilih penerima anugerah santai. Pilih seorang pelajar bagi kategori yang Tuan/Puan ingin undi; kategori lain boleh dibiarkan kosong.', tiadaUndi:'— Tidak mengundi —',
+  hUcapan:'Wishes untuk Pelajar', ucapanHint:'Pesanan atau ucapan buat pelajar tahun akhir. Ucapan terpilih mungkin dipaparkan semasa majlis.', phUcapan:'Tahniah dan selamat maju jaya...',
+  hantar:'Submit RSVP', menghantar:'Sending...', errNama:'Sila isi nama Tuan/Puan.', errHadir:'Sila pilih status kehadiran.', gagal:'Maaf, maklum balas gagal dihantar: ',
+  terima:'Thank You', thanksYa:'Maklum balas Tuan/Puan telah diterima. Kami menantikan kehadiran Tuan/Puan pada 9 Januari 2027. E-pass Tuan/Puan ada di bawah.',
   thanksTidak:'Maklum balas Tuan/Puan telah diterima. Terima kasih atas doa dan sokongan Tuan/Puan kepada pelajar tahun akhir.',
-  hPas:'E-Pass', pasLabel:'Majlis Apresiasi · 9 Jan 2027', pasHint:'Tunjukkan kod QR ini di kaunter pendaftaran. Simpan tangkapan skrin untuk kemudahan.',
-  hargai:'Kehadiran Tuan/Puan amat kami hargai', hargaiPelajar:'Jumpa di majlis nanti!', tanya:'Pertanyaan:', ajkDaftar:'AJK Pendaftaran',
-  kat:{'Pensyarah':'Pensyarah','Jemputan Khas':'Jemputan Khas','Jemputan':'Jemputan','Penaja':'Penaja','Pelajar':'Pelajar Tahun Akhir','AJK Tahun 2':'AJK Tahun 2'},
+  hPas:'E-Pass', pasLabel:'Majlis Apresiasi · 9 Jan 2027', pasHint:'Tunjukkan QR code ini di kaunter pendaftaran. Screenshot siap-siap untuk kemudahan.',
+  hargai:'Kehadiran Tuan/Puan amat kami hargai', hargaiPelajar:'Jumpa di majlis nanti!', tanya:'Enquiries:', ajkDaftar:'AJK Pendaftaran',
+  kat:{'Pensyarah':'Pensyarah','Jemputan Khas':'Jemputan Khas','Jemputan':'Jemputan','Penaja':'Penaja','Pelajar':'Final Year Student','AJK Tahun 2':'AJK Tahun 2','Pelajar Tahun 2':'Pelajar Tahun 2'},
   ciOk:'Kehadiran direkod', ciDup:'Sudah didaftar pada ', ciBad:'Kod tidak sah', ciCek:'Merekod kehadiran...',
-  hPlj:'Undian & Ucapan', hUndiPlj:'Anugerah Santai Pensyarah', undiPljHint:'Pilih seorang pensyarah bagi setiap kategori. Boleh langkau mana-mana kategori. Nama kau tidak direkodkan bersama undian.',
-  ucapPlj:'Tulis ucapan buat pensyarah atau rakan-rakan. Nama kau akan dipaparkan bersama ucapan jika terpilih ke skrin majlis.', phPlj:'Terima kasih atas segalanya...', hantarPlj:'Hantar Undian & Ucapan',
-  errPlj:'Undi sekurang-kurangnya satu kategori atau tulis ucapan.', thanksPlj:'Undian dan ucapan kau sudah diterima. Boleh hantar semula melalui link ini jika mahu mengubah undian.', dahPlj:'Ucapan kau sudah diterima. Hantar semula borang ini jika mahu mengubah undian.',
-  pilihNama:'Pilih nama', cariNama:'Cari nama...', dipilih:'dipilih', kosongkan:'Kosongkan pilihan', tutup:'Tutup', tiadaNama:'Tiada nama sepadan',
+  hPlj:'Votes & Wishes', hUndiPlj:'Vote Your Lecturers', undiPljHint:'Pilih seorang pensyarah bagi setiap kategori. Boleh skip mana-mana. Nama kau tidak direkodkan bersama vote.',
+  ucapPlj:'Tulis wishes buat lecturers atau kawan-kawan. Nama kau akan dipaparkan bersama ucapan jika terpilih ke big screen.', phPlj:'Terima kasih atas segalanya...', hantarPlj:'Submit Votes & Wishes',
+  errPlj:'Vote sekurang-kurangnya satu kategori atau tulis wishes.', thanksPlj:'Votes dan wishes kau dah diterima. Boleh submit semula melalui link ini kalau nak tukar vote.', dahPlj:'Wishes kau dah diterima. Submit semula borang ini kalau nak tukar vote.',
+  pilihNama:'Pick a name', cariNama:'Search name...', dipilih:'selected', kosongkan:'Clear', tutup:'Close', tiadaNama:'No matching name',
+  hUndi2:'Vote Your Classmates', undi2Hint:'Siapa paling layak? Pilih seorang kawan bagi setiap kategori. Diri sendiri tak boleh, okay.', leadAjk:'Terima kasih kerana membantu menjayakan malam ini! Kad ini ialah jemputan dan e-pass kau ke', leadY2:'Jom join malam meraikan senior kita! Kad ini ialah jemputan dan e-pass kau ke',
   tamuDefault:'Yang Dihormati Tuan / Puan'
 },
 EN:{
@@ -583,18 +601,19 @@ EN:{
   thanksTidak:'Your response has been received. Thank you for your support for our final-year students.',
   hPas:'Entry Pass', pasLabel:'Appreciation Night · 9 Jan 2027', pasHint:'Show this QR code at the registration counter. A screenshot works too.',
   hargai:'Your presence would mean a great deal to us', hargaiPelajar:'See you there!', tanya:'Enquiries:', ajkDaftar:'Registration Committee',
-  kat:{'Pensyarah':'Lecturer','Jemputan Khas':'Special Guest','Jemputan':'Guest','Penaja':'Sponsor','Pelajar':'Final Year Student','AJK Tahun 2':'Year 2 Committee'},
+  kat:{'Pensyarah':'Lecturer','Jemputan Khas':'Special Guest','Jemputan':'Guest','Penaja':'Sponsor','Pelajar':'Final Year Student','AJK Tahun 2':'Year 2 Committee','Pelajar Tahun 2':'Year 2 Student'},
   ciOk:'Attendance recorded', ciDup:'Already registered at ', ciBad:'Invalid code', ciCek:'Recording attendance...',
   hPlj:'Votes & Wishes', hUndiPlj:'Fun Awards for Lecturers', undiPljHint:'Pick one lecturer for each category. You may skip any category. Your name is not recorded with your votes.',
   ucapPlj:'Write a wish for your lecturers or friends. Your name will appear with the message if it is selected for the event screen.', phPlj:'Thank you for everything...', hantarPlj:'Send Votes & Wishes',
   errPlj:'Vote in at least one category or write a wish.', thanksPlj:'Your votes and wishes have been received. Use this link again to change your votes.', dahPlj:'We have received your wish. Submit again to change your votes.',
   pilihNama:'Choose a name', cariNama:'Search name...', dipilih:'selected', kosongkan:'Clear choice', tutup:'Close', tiadaNama:'No matching name',
+  hUndi2:'Vote Your Classmates', undi2Hint:'Pick one classmate for each category. You cannot vote for yourself.', leadAjk:'Thank you for helping to make this night happen! This card is your invitation and e-pass to the', leadY2:'Join us in celebrating our seniors! This card is your invitation and e-pass to the',
   tamuDefault:'Dear Guest'
 }};
 var LG = L[DATA.bahasa === 'EN' ? 'EN' : 'BM'];
 document.documentElement.lang = DATA.bahasa === 'EN' ? 'en' : 'ms';
 var KAT = DATA.kategori || 'Pensyarah';
-var isPelajar = KAT === 'Pelajar' || KAT === 'AJK Tahun 2';
+var isPelajar = KAT === 'Pelajar' || KAT === 'AJK Tahun 2' || KAT === 'Pelajar Tahun 2';
 var isPenaja = KAT === 'Penaja';
 var isPensyarah = KAT === 'Pensyarah' || KAT === 'Jemputan Khas';
 
@@ -609,7 +628,7 @@ var per = '';
 if (isPenaja) per = DATA.nama;
 else if (KAT === 'Jemputan' || /^(Dekan|Timbalan Dekan|Ketua Jabatan|Pengerusi Rancangan|Penyelaras) /.test((DATA.peranan || '') + ' ')) per = DATA.peranan;   // jawatan rasmi fakulti sahaja; tiada peranan majlis (perasmi)
 document.getElementById('heroPeranan').textContent = per || '';
-document.getElementById('lead').textContent = isPelajar ? LG.leadPelajar : isPenaja ? LG.leadPenaja : LG.lead;
+document.getElementById('lead').textContent = KAT === 'AJK Tahun 2' ? LG.leadAjk : KAT === 'Pelajar Tahun 2' ? LG.leadY2 : isPelajar ? LG.leadPelajar : isPenaja ? LG.leadPenaja : LG.lead;
 if (isPelajar) {
   document.querySelector('[data-t=salam]').textContent = (DATA.bahasa === 'EN' ? 'Hi, ' : 'Hai, ') + (DATA.panggilan || DATA.nama) + '!';
   document.getElementById('heroNama').classList.add('hide');
@@ -628,12 +647,12 @@ if (undiPelajar) {
   document.querySelector('[data-t=hUndian]').innerHTML = LG.hUndiPlj;
   document.querySelector('[data-t=undianHint]').innerHTML = LG.undiPljHint;
   document.querySelector('[data-t=ucapanHint]').innerHTML = LG.ucapPlj;
-  document.querySelector('[data-t=hUcapan]').innerHTML = DATA.bahasa === 'EN' ? 'Your Wishes' : 'Ucapan Kau';
+  document.querySelector('[data-t=hUcapan]').innerHTML = DATA.bahasa === 'EN' ? 'Your Wishes' : 'Your Wishes';
   document.querySelector('#cardUndian em[data-t=pilihan]').remove();
   document.getElementById('ucapan').placeholder = LG.phPlj;
   document.getElementById('sendTxt').innerHTML = LG.hantarPlj;
   document.getElementById('dahJawab').innerHTML = LG.dahPlj;
-  document.getElementById('cardUndian').open = true;
+  document.getElementById('cardUndian').open = document.getElementById('cardUndian2').open = true;
 } else if (isPelajar) { document.getElementById('rsvp').classList.add('hide'); }
 (DATA.hubungi || []).forEach(function(h){
   var p = document.createElement('p'), a = document.createElement('a');
@@ -653,29 +672,31 @@ if (!DATA.yuran) document.getElementById('cardYuran').classList.add('hide');
 else document.querySelector('#cardYuran h4').innerHTML = LG.hYuran + DATA.yuran;
 
 // Undian: satu helaian carian dikongsi semua kategori (ganti ribuan <option> yang melambatkan halaman)
-var UNDI = {}, CALON = DATA.calon || DATA.pelajar || [];
-if (DATA.undian && CALON.length) {
-  var vote = document.getElementById('vote'), sheet = document.getElementById('sheet'), shList = document.getElementById('shList'), shCari = document.getElementById('shCari'), KINI = null;
-  vote.innerHTML = DATA.undian.map(function(u, i){
+var UNDI = {}, sheet = document.getElementById('sheet'), shList = document.getElementById('shList'), shCari = document.getElementById('shCari'), AKTIF = null;
+function papanUndi(kat, calon, x){
+  if (!kat || !calon || !calon.length) return;
+  var vote = document.getElementById('vote' + x);
+  vote.innerHTML = kat.map(function(u, i){
     return '<button type="button" class="vt" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span class="x"><b>'+esc(DATA.bahasa==='EN' ? u[1] : u[0])+'</b><small>'+LG.pilihNama+'</small></span><i></i></button>';
   }).join('');
-  var kira = function(){ var n = Object.keys(UNDI).length; document.getElementById('vKira').textContent = n + ' / ' + DATA.undian.length + ' ' + LG.dipilih; document.getElementById('vBar').style.transform = 'scaleX(' + n / DATA.undian.length + ')'; };
-  var papar = function(){ var q = shCari.value.trim().toLowerCase(), k = DATA.undian[KINI][0];
-    shList.innerHTML = CALON.filter(function(n){ return !q || n.toLowerCase().indexOf(q) > -1; }).map(function(n){ return '<button type="button" data-n="'+esc(n)+'"'+(UNDI[k]===n?' class="on"':'')+'>'+esc(n)+'</button>'; }).join('') || '<p>'+LG.tiadaNama+'</p>'; };
-  var tutupSh = function(){ sheet.classList.remove('on'); document.body.style.overflow = ''; shCari.blur(); };
-  var pilih = function(n){ var k = DATA.undian[KINI][0], b = vote.children[KINI]; if (n) UNDI[k] = n; else delete UNDI[k];
-    b.classList.toggle('ok', !!n); b.querySelector('small').textContent = n || LG.pilihNama; kira(); tutupSh(); };
-  shCari.placeholder = LG.cariNama; document.getElementById('shKosong').textContent = LG.kosongkan; document.getElementById('shTutup').textContent = LG.tutup;
-  vote.onclick = function(e){ var b = e.target.closest('.vt'); if (!b) return; KINI = +b.dataset.i; shCari.value = '';
+  var kira = function(){ var n = kat.filter(function(u){ return UNDI[u[0]]; }).length; document.getElementById('vKira' + x).textContent = n + ' / ' + kat.length + ' ' + LG.dipilih; document.getElementById('vBar' + x).style.transform = 'scaleX(' + n / kat.length + ')'; };
+  vote.onclick = function(e){ var b = e.target.closest('.vt'); if (!b) return; AKTIF = { k: kat[+b.dataset.i][0], b: b, calon: calon, kira: kira }; shCari.value = '';
     document.getElementById('shTajuk').textContent = b.querySelector('b').textContent; papar(); shList.scrollTop = 0; sheet.classList.add('on'); document.body.style.overflow = 'hidden'; };
-  shCari.oninput = papar;
-  shList.onclick = function(e){ if (e.target.dataset.n) pilih(e.target.dataset.n); };
-  document.getElementById('shKosong').onclick = function(){ pilih(''); };
-  document.getElementById('shTutup').onclick = tutupSh;
-  sheet.onclick = function(e){ if (e.target === sheet) tutupSh(); };
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') tutupSh(); });
-  kira(); document.getElementById('cardUndian').classList.remove('hide');
+  kira(); document.getElementById('cardUndian' + x).classList.remove('hide');
 }
+function papar(){ var q = shCari.value.trim().toLowerCase();
+  shList.innerHTML = AKTIF.calon.filter(function(n){ return !q || n.toLowerCase().indexOf(q) > -1; }).map(function(n){ return '<button type="button" data-n="'+esc(n)+'"'+(UNDI[AKTIF.k]===n?' class="on"':'')+'>'+esc(n)+'</button>'; }).join('') || '<p>'+LG.tiadaNama+'</p>'; }
+function tutupSh(){ sheet.classList.remove('on'); document.body.style.overflow = ''; shCari.blur(); }
+function pilih(n){ if (n) UNDI[AKTIF.k] = n; else delete UNDI[AKTIF.k]; AKTIF.b.classList.toggle('ok', !!n); AKTIF.b.querySelector('small').textContent = n || LG.pilihNama; AKTIF.kira(); tutupSh(); }
+shCari.placeholder = LG.cariNama; document.getElementById('shKosong').textContent = LG.kosongkan; document.getElementById('shTutup').textContent = LG.tutup;
+shCari.oninput = papar;
+shList.onclick = function(e){ if (e.target.dataset.n) pilih(e.target.dataset.n); };
+document.getElementById('shKosong').onclick = function(){ pilih(''); };
+document.getElementById('shTutup').onclick = tutupSh;
+sheet.onclick = function(e){ if (e.target === sheet) tutupSh(); };
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') tutupSh(); });
+papanUndi(DATA.undian, DATA.calon || DATA.pelajar, '');
+papanUndi(DATA.undian2, DATA.calon2, '2');
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
 // E-pas
@@ -717,6 +738,7 @@ var Music = (function(){
   document.addEventListener('visibilitychange', function(){ if (!ctx || jeda) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
   return {
     load: function(){ if (window.google && google.script) ambil(); },
+    boleh: function(){ try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); gain = ctx.createGain(); gain.gain.value = .8; gain.connect(ctx.destination); } return ctx.state === 'running'; } catch(e) { return false; } },
     start: function(){
       want = true;
       if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); gain = ctx.createGain(); gain.gain.value = .8; gain.connect(ctx.destination); }
@@ -742,7 +764,7 @@ document.getElementById('open').onclick = function(){
   cv.classList.add('open');
   setTimeout(function(){ CX.stop(); document.body.classList.add('tiba'); cv.classList.add('bye'); }, 2200);
   setTimeout(function(){ revealHero(); document.getElementById('music').classList.add('show'); }, 3300);
-  setTimeout(function(){ cv.style.display = 'none'; document.body.classList.remove('locked'); petals(12); hidupkan(); }, 4500);
+  setTimeout(function(){ cv.style.display = 'none'; document.body.classList.remove('locked'); petals(12); hidupkan(); (function lagi(){ setTimeout(function(){ if (!document.hidden) petals(1 + Math.floor(Math.random() * 3)); lagi(); }, 5000 + Math.random() * 6000); })(); }, 4500);
   setTimeout(function(){ document.body.classList.remove('tiba'); }, 5200);
 };
 document.getElementById('music').onclick = function(){ Music.toggle(); };
@@ -880,6 +902,7 @@ document.getElementById('f').onsubmit = function(ev){
   }).withFailureHandler(function(e){ ov.className = 'bad'; document.getElementById('ciIc').textContent = '✕'; document.getElementById('ciTxt').textContent = e.message || e; })
     .daftarMasuk(DATA.kod, pin, oleh);
 })();
+return Music;
 
 }
 </script>
@@ -895,11 +918,11 @@ var CX=(function(){
     var px=(p.x+Math.sin(p.a)*.004)*W,py=p.y*H,al=.3+.45*Math.pow(Math.sin(p.a*1.7),2),R=p.r*4*dpr;
     var g=x.createRadialGradient(px,py,0,px,py,R);g.addColorStop(0,'rgba(243,223,162,'+al+')');g.addColorStop(1,'rgba(243,223,162,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,6.28);x.fill()}
     b*=.96;requestAnimationFrame(f)}
-  if(!still)f();
+  function mula(){if(!still)f();
   var ls=document.querySelectorAll('.cx-ln');
-  ls.forEach(function(e,i){setTimeout(function(){e.classList.add('on')},still?0:120+i*260)});
-  setTimeout(function(){document.getElementById('cxScene').classList.add('on')},still?0:1500);
-  return{boost:function(){b=1},stop:function(){run=false},
+  ls.forEach(function(e,i){setTimeout(function(){e.classList.add('on')},still?0:450+i*260)});
+  setTimeout(function(){document.getElementById('cxScene').classList.add('on')},still?0:1800)}
+  return{mula:mula,boost:function(){b=1},stop:function(){run=false},
     sparks:function(){if(still)return;var r=document.getElementById('open').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
       for(var i=0;i<24;i++){var s=document.createElement('div');s.className='cx-spark';s.style.left=cx+'px';s.style.top=cy+'px';document.body.appendChild(s);
         var a=Math.random()*6.28,d=60+Math.random()*90;s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(0)',opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.22,.61,.36,1)'}).onfinish=function(){this.effect.target.remove()}}}};
