@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1b0409">
@@ -11,6 +11,7 @@
 <title>E-Pass | The Grand Appreciation Night</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="api.js"></script>
+<script src="muzik.js"></script>
 <style>
   :root{--m:#5a1621;--g:#c9a24a;--gl:#f0dca4;--c:#fdf9ef;--e:cubic-bezier(.22,.8,.24,1)}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -43,6 +44,8 @@
   @keyframes ldk{50%{transform:rotate(90deg) scale(.9)}100%{transform:rotate(180deg)}} @keyframes ldp{50%{opacity:.45}}
   @keyframes spin{to{transform:rotate(360deg)}}
   #ld{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:rgba(16,2,5,.95);color:var(--gl);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s} #ld.on{opacity:1;visibility:visible;transition:opacity .45s} #ld p{font-size:16px;letter-spacing:.05em;line-height:1.5;min-height:26px;transition:opacity .3s;text-align:center;padding:0 24px}
+  #mz{position:fixed;right:14px;bottom:14px;z-index:2;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid var(--g);background:#5a1621;opacity:0;pointer-events:none;transition:opacity .5s} #mz::after{display:none} #mz.on{opacity:1;pointer-events:auto} #mz svg{width:20px;height:20px;stroke:var(--gl);fill:none;stroke-width:1.8;display:block;margin:auto} #mz.jeda svg{opacity:.35}
+  #kad{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;z-index:9;opacity:0;transition:opacity .7s} #kad.on{opacity:1}
   @media (max-width:350px){.f{grid-template-columns:1fr}} @media (prefers-reduced-motion:reduce){.n,h1,button::after,body.pergi main{animation:none;opacity:1;transform:none}}
 </style>
 </head>
@@ -71,7 +74,17 @@
 </main>
 <div id="ld" role="status"><div class="ldx"><svg class="ldr" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55" fill="none" stroke="#c9a24a" stroke-opacity=".22" stroke-width="1.500"/><circle cx="60" cy="60" r="55" fill="none" stroke="#f3dfa2" stroke-width="2.500" stroke-linecap="round" stroke-dasharray="70 276"/><g fill="#f3dfa2"><circle cx="60" cy="5" r="3"/></g></svg><svg class="ldk" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#c9a24a" stroke-width="1.200"><path d="M33 33H87V87H33Z"/><path d="M60 21.800 98.200 60 60 98.200 21.800 60Z"/><circle cx="60" cy="60" r="20"/></g></svg><b>CET</b></div><p id="ldT"></p></div>
 <div id="tirai"></div>
+<button id="mz" type="button" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg></button>
 <script>
+/* Lagu dimuat sebaik halaman dibuka dan mula pada sentuhan pertama (browser tidak benarkan bunyi sebelum itu) */
+Music.papar = function(k){ var b = document.getElementById('mz'); b.className = k === 'tiada' ? '' : 'on' + (k === 'main' ? '' : ' jeda'); };
+Music.load();
+['pointerup','touchend','click','keydown'].forEach(function(e){ addEventListener(e, function m(){ if (!Music.jeda()) Music.start(); }, { passive: true, capture: true }); });
+document.getElementById('mz').onclick = function(){ Music.toggle(); };
+/* Kad dibuka dalam halaman yang sama supaya lagu tidak terputus */
+function bukaKad(kod){ var u = './?k=' + encodeURIComponent(kod), f = document.createElement('iframe'); f.id = 'kad'; f.title = 'Kad jemputan'; f.allow = 'autoplay; clipboard-write'; f.src = u;
+  f.onload = function(){ f.classList.add('on'); document.body.style.overflow = 'hidden'; try { f.contentWindow.focus(); } catch (e) {} };
+  document.body.appendChild(f); try { history.replaceState(null, '', u); } catch (e) {} }
 var $ = function(i){ return document.getElementById(i); }, KE = +new Date('2027-01-09T20:00:00+08:00');
 function cd(){ var d = Math.max(0, KE - Date.now()); $('h').textContent = Math.floor(d / 864e5); $('j').textContent = Math.floor(d / 36e5) % 24; $('mn').textContent = Math.floor(d / 6e4) % 60; $('s').textContent = Math.floor(d / 1e3) % 60; } cd(); setInterval(cd, 1000);
 function ralat(t, el){ $('e').textContent = t; $('f').classList.remove('g'); $('f').offsetWidth; $('f').classList.add('g'); if (el) el.focus(); }
@@ -82,7 +95,7 @@ $('f').onsubmit = function(ev){ ev.preventDefault();
   if (t.length !== 4) return ralat('Masukkan 4 digit akhir no. phone.', $('t'));
   b.disabled = true; $('e').textContent = ''; document.activeElement.blur(); LD.mula();
   var t0 = Date.now();
-  panggilApi('cariEpas', [m, t]).then(function(r){ setTimeout(function(){ LD.tamat('Hai ' + r.panggilan + '! ✦'); setTimeout(function(){ document.body.classList.add('pergi'); }, 900); setTimeout(function(){ location.href = './?k=' + encodeURIComponent(r.kod); }, 1900); }, Math.max(0, 1200 - (Date.now() - t0))); })
+  panggilApi('cariEpas', [m, t]).then(function(r){ setTimeout(function(){ LD.tamat('Hai ' + r.panggilan + '! ✦'); setTimeout(function(){ document.body.classList.add('pergi'); }, 900); setTimeout(function(){ bukaKad(r.kod); }, 1700); }, Math.max(0, 1200 - (Date.now() - t0))); })
     .catch(function(x){ LD.tutup(); b.disabled = false; ralat(/fetch|network|JSON|load failed/i.test(x.message) ? 'No connection. Cuba lagi.' : x.message); });
 };
 var LD = (function(){ var h, i, m = ['Finding your name…', 'Checking the guest list…', 'Preparing your e-pass…', 'Almost there…'];

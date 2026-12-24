@@ -29,7 +29,7 @@
 <body>
 <div id="pasif"><div><h2>Panel ini dibuka di tab lain</h2><p class="h">Hanya satu panel boleh control projektor, supaya paparan tak bertukar sendiri.</p><button class="f" onclick="ambilAlih()">Guna panel ini</button></div></div>
 <div id="gate"><div><h2>Kawalan Skrin</h2><p class="h">AJK Multimedia sahaja</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN AJK" autocomplete="off"><button class="f" id="masuk" style="width:100%">Masuk</button><p class="er" id="gE"></p></div></div>
-<header><h1>Kawalan Skrin · AJK Multimedia</h1><span class="st" id="st">Projector not connected</span><button class="e" id="buka">Open projector screen</button></header>
+<header><button id="balik" style="background:transparent;border-color:rgba(255,255,255,.5);color:#fff">← Command Centre</button><h1>Kawalan Skrin · AJK Multimedia</h1><span class="st" id="st">Projector not connected</span><button class="e" id="buka">Open projector screen</button></header>
 <main>
   <section class="w"><h2>On screen now</h2><p>Tetamu hanya nampak pilihan di bawah. Halaman ini, YouTube dan tab lain kekal di laptop sahaja.</p>
     <div class="bb" id="bb"><button data-b="tajuk">Title</button><button data-b="memori">Memories &amp; wishes</button><button data-b="cabutan">Lucky Draw</button><button data-b="mesej">Announcement</button><button data-b="hitam">Black screen</button></div></section>
@@ -70,6 +70,7 @@ setInterval(function(){ if (AKHIR && Date.now() - AKHIR > 12000) { $('st').class
 function pilih(b){ if (SEDANG && b !== 'cabutan') { $('cE').textContent = 'Lucky draw sedang berjalan. Tekan Prize claimed dulu sebelum tukar paparan.'; $('cE').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; } K.babak = b; document.querySelectorAll('#bb button').forEach(function(x){ x.classList.toggle('on', x.dataset.b === b); }); hantar(); if (window.lagIkut) lagIkut(); }
 $('bb').onclick = function(e){ if (e.target.dataset.b) { if (e.target.dataset.b === 'mesej' && !K.mesej.a) { $('ma').focus(); return; } if (e.target.dataset.b === 'cabutan') muatCab(); pilih(e.target.dataset.b); } };
 $('buka').onclick = async function(){ var o = 'popup,width=1280,height=720'; try { if (window.getScreenDetails) { var d = await getScreenDetails(), l = d.screens.find(function(s){ return s !== d.currentScreen; }); if (l) o = 'popup,left=' + l.availLeft + ',top=' + l.availTop + ',width=' + l.availWidth + ',height=' + l.availHeight; } } catch (e) {} if (!window.open('skrin.html', 'projektorCET', o)) alert('Tetingkap disekat. Benarkan pop-up untuk laman ini.'); };
+$('balik').onclick = function(){ if (Date.now() - AKHIR < 12000) window.open('ajk.html', '_blank'); else location.href = 'ajk.html'; };   // projektor sedang hidup: buka tab baru supaya paparan tidak terputus
 $('yt').onclick = function(){ lagMain(false); window.open('https://www.youtube.com', '_blank', 'noopener'); };
 $('mh').onclick = function(){ if (SEDANG) return pilih('mesej'); if (!$('ma').value.trim()) { $('ma').focus(); return; } K.mesej = { a: $('ma').value.trim(), b: $('mb').value.trim() }; pilih('mesej'); };
 $('lang').onclick = function(){ pos({ t: 'langkau' }); }; $('bunyi').onchange = $('laju').onchange = hantar;
