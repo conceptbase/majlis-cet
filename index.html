@@ -600,7 +600,7 @@ document.getElementById('coverNama').textContent = paparNama || LG.tamuDefault;
 document.getElementById('heroNama').textContent = isPenaja ? (DATA.peranan || DATA.nama) : (DATA.nama || LG.tamuDefault);
 var per = '';
 if (isPenaja) per = DATA.nama;
-else if (KAT === 'Jemputan') per = DATA.peranan;   // jawatan tetamu khas tidak dipaparkan
+else if (KAT === 'Jemputan' || /^(Dekan|Timbalan Dekan|Ketua Jabatan|Pengerusi Rancangan|Penyelaras) /.test((DATA.peranan || '') + ' ')) per = DATA.peranan;   // jawatan rasmi fakulti sahaja; tiada peranan majlis (perasmi)
 document.getElementById('heroPeranan').textContent = per || '';
 document.getElementById('lead').textContent = isPelajar ? LG.leadPelajar : isPenaja ? LG.leadPenaja : LG.lead;
 if (isPelajar) {

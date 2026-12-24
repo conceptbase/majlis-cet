@@ -119,8 +119,10 @@
     <div class="box"><h2>Kehadiran ikut kategori</h2><div id="bars"></div></div>
     <div class="box"><h2>Ketibaan terkini</h2><div class="feed" id="feed"></div></div>
     <div class="box"><h2>Alat majlis</h2><p>Buka pada laptop yang disambung ke projektor.</p>
-      <div class="tools"><a href="cabutan.html" target="_blank" rel="noopener"><button>Cabutan bertuah</button></a><a href="skrin.html" target="_blank" rel="noopener"><button class="o">Skrin dewan</button></a></div>
+      <div class="tools"><a href="kawalan.html" target="_blank" rel="noopener"><button>Kawalan skrin &amp; cabutan</button></a></div>
     </div>
+    <div class="box"><h2>Bunyi imbasan</h2><p>Ketik untuk dengar dan pilih. Kuatkan volume media dan matikan mod senyap telefon.</p>
+      <div class="chips" id="bPilih"></div><div class="chips"><button id="bDup">Uji bunyi "sudah check-in"</button><button id="bBad">Uji bunyi "tidak sah"</button></div></div>
     <button id="keluar" class="o" style="width:100%">Log keluar telefon ini</button>
   </section>
 </div>
@@ -193,7 +195,7 @@ function papar(){
   var l = SEMUA.filter(function(g){ return (TAPIS==='Semua' || g.kategori===TAPIS) && (!q || g.nama.toLowerCase().indexOf(q) > -1); });
   document.getElementById('list').innerHTML = l.slice(0, 100).map(function(g){
     return '<div class="row"><div><b>'+esc(g.nama)+'</b><small>'+esc(g.kategori)+'</small></div>' +
-      (g.hadir ? '<span class="done'+(g.pending?' wait':'')+'">✓ '+esc(g.hadir)+(g.oleh?'<br><small>'+esc(g.oleh)+'</small>':'')+'</span>'
+      (g.hadir ? '<span class="done'+(g.pending?' wait':'')+'">✓ '+esc(g.hadir)+(g.oleh?'<br><small>'+esc(g.oleh)+'</small>':'')+'<br><a href="#" data-batal="'+esc(g.kod)+'">Batal</a></span>'
                : '<button class="g" data-kod="'+esc(g.kod)+'">Check-in</button>') + '</div>';
   }).join('') || '<p style="padding:12px 0;color:var(--muted)">Tiada padanan.</p>';
   var h = SEMUA.filter(function(g){ return g.hadir; }).length;
@@ -207,7 +209,7 @@ function papar(){
 }
 document.getElementById('cari').oninput = papar;
 document.getElementById('chips').onclick = function(e){ var k = e.target.getAttribute('data-k'); if (k) { TAPIS = k; papar(); } };
-document.getElementById('list').onclick = function(e){ var kod = e.target.getAttribute('data-kod'); if (kod) checkin(kod, 'manual'); };
+document.getElementById('list').onclick = function(e){ var bt = e.target.getAttribute('data-batal'); if (bt) { e.preventDefault(); batal(bt); return; } var kod = e.target.getAttribute('data-kod'); if (kod) checkin(kod, 'manual'); };
 
 /* ===== Check-in: jawapan segera dari senarai setempat, kemudian dihantar ke pelayan (atau disimpan bila offline) ===== */
 function checkin(kod, cara){
@@ -220,6 +222,15 @@ function checkin(kod, cara){
   simpan(); papar();
   tunjuk('ok', g.nama, g.kategori + ' · ' + g.hadir); bunyi('ok');
   hantarBaris();
+}
+/* Batal check-in: tersalah imbas atau ujian */
+function batal(kod){
+  var g = SEMUA.find(function(x){ return x.kod === kod; }); if (!g || !confirm('Batalkan check-in ' + g.nama + '?')) return;
+  if (MENGHANTAR && BARIS.length && BARIS[0].kod === kod) { alert('Check-in ini sedang dihantar. Cuba lagi sebentar.'); return; }
+  var n = BARIS.length; BARIS = BARIS.filter(function(b){ return b.kod !== kod; });
+  var kosong = function(){ g.hadir = ''; g.oleh = ''; g.ts = 0; g.pending = false; AKHIR = { kod: '', t: 0 }; simpan(); papar(); info(); };
+  if (BARIS.length < n) return kosong();
+  google.script.run.withSuccessHandler(kosong).withFailureHandler(function(e){ alert('Tidak dapat dibatalkan: ' + (e.message || e)); }).batalMasuk(kod, PIN);
 }
 var MENGHANTAR = false;
 function hantarBaris(){
@@ -249,16 +260,28 @@ function tunjuk(jenis, nama, sub){
   var f = document.getElementById('flash'); f.style.background = { ok:'#1f7a3a', dup:'#c7731a', bad:'#a3222c' }[jenis]; f.style.opacity = .35; setTimeout(function(){ f.style.opacity = 0; }, 260);
   clearTimeout(RT); RT = setTimeout(function(){ r.classList.remove('show'); }, 1800);
 }
-var AC;
+/* Bunyi kuat: gelombang kaya harmonik (2-4 kHz paling ketara dalam bising) melalui pemampat */
+var AC, OUT, BUNYI = [
+  ['kaunter', '1 Beep kaunter', [[2700,0,.22,'square',.9]]],
+  ['ganda', '2 Beep berganda', [[2300,0,.11,'square',.9],[3000,.15,.17,'square',.9]]],
+  ['naik', '3 Nada naik', [[1047,0,.12,'sawtooth',.8],[1319,.1,.12,'sawtooth',.8],[1568,.2,.12,'sawtooth',.8],[2093,.3,.32,'sawtooth',.9]]],
+  ['loceng', '4 Loceng', [[1760,0,.9,'triangle',1],[3520,0,.6,'square',.35],[4700,0,.35,'sine',.5]]],
+  ['dingdong', '5 Ding-dong', [[1568,0,.4,'triangle',1],[3136,0,.3,'square',.3],[1245,.28,.6,'triangle',1],[2490,.28,.45,'square',.3]]],
+  ['trompet', '6 Trompet', [[784,0,.13,'sawtooth',.9],[988,.13,.13,'sawtooth',.9],[1175,.26,.13,'sawtooth',.9],[1568,.39,.45,'sawtooth',1],[1175,.39,.45,'sawtooth',.6]]]
+], LAIN = { dup: [[900,0,.18,'square',.9],[600,.2,.18,'square',.9],[900,.4,.18,'square',.9],[600,.6,.22,'square',.9]], bad: [[210,0,.7,'sawtooth',1],[158,0,.7,'square',.9],[1400,0,.7,'square',.25]] };
+var PILIHAN = ls('ajkBunyi') || 'naik';
+function hidupAudio(){ if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); OUT = rantai(AC); } if (AC.state !== 'running') AC.resume(); }
+function rantai(ac){ var g = ac.createGain(), c = ac.createDynamicsCompressor(), o = ac.createGain(); g.gain.value = 1.5; c.threshold.value = -16; c.ratio.value = 12; c.attack.value = .002; c.release.value = .08; o.gain.value = 1.25; g.connect(c); c.connect(o); o.connect(ac.destination); return g; }
+function main(ac, keluar, nota, t){ nota.forEach(function(n){ var o = ac.createOscillator(), g = ac.createGain(), a = t + n[1], z = a + n[2]; o.type = n[3]; o.frequency.value = n[0]; g.gain.setValueAtTime(.0001, a); g.gain.exponentialRampToValueAtTime(n[4] * .75, a + .006); g.gain.setValueAtTime(n[4] * .75, a + n[2] * .45); g.gain.exponentialRampToValueAtTime(.0001, z); o.connect(g); g.connect(keluar); o.start(a); o.stop(z + .02); }); }
 function bunyi(j){
-  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var t = AC.currentTime;
-    (j === 'ok' ? [880, 1320] : j === 'dup' ? [520, 520] : [220]).forEach(function(fq, i){
-      var o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = fq; o.type = 'sine';
-      g.gain.setValueAtTime(.0001, t + i*.13); g.gain.exponentialRampToValueAtTime(.3, t + i*.13 + .01); g.gain.exponentialRampToValueAtTime(.0001, t + i*.13 + .12);
-      o.connect(g); g.connect(AC.destination); o.start(t + i*.13); o.stop(t + i*.13 + .13); });
-  } catch(e) {}
-  if (navigator.vibrate) navigator.vibrate(j === 'ok' ? 60 : [80, 60, 80]);
+  try { hidupAudio(); main(AC, OUT, LAIN[j] || BUNYI.find(function(b){ return b[0] === PILIHAN; })[2], AC.currentTime + .01); } catch(e) {}
+  if (navigator.vibrate) navigator.vibrate(j === 'ok' ? 90 : [120, 60, 120, 60, 120]);
 }
+function paparBunyi(){ document.getElementById('bPilih').innerHTML = BUNYI.map(function(b){ return '<button data-s="' + b[0] + '" class="' + (b[0] === PILIHAN ? 'on' : '') + '">' + b[1] + '</button>'; }).join(''); }
+if (!BUNYI.some(function(b){ return b[0] === PILIHAN; })) PILIHAN = 'naik';
+paparBunyi();
+document.getElementById('bPilih').onclick = function(e){ var k = e.target.getAttribute('data-s'); if (k) { PILIHAN = k; ls('ajkBunyi', k); paparBunyi(); bunyi('ok'); } };
+document.getElementById('bDup').onclick = function(){ bunyi('dup'); }; document.getElementById('bBad').onclick = function(){ bunyi('bad'); };
 
 /* ===== Pengimbas kamera dalam halaman (BarcodeDetector, atau jsQR sebagai sandaran) ===== */
 var STREAM = null, DET = null, AKHIR = { kod: '', t: 0 }, CV = document.createElement('canvas'), CX = CV.getContext('2d', { willReadFrequently: true });
@@ -276,6 +299,7 @@ function jumpa(teks){
 }
 function muatJsQR(cb){ if (window.jsQR) return cb(); var s = document.createElement('script'); s.src = 'jsQR.js'; s.onload = cb; document.head.appendChild(s); }
 document.getElementById('camOn').onclick = function(){
+  try { hidupAudio(); } catch(x) {}   // buka audio semasa ketikan (syarat iPhone)
   var e = document.getElementById('camErr'); e.textContent = '';
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { e.textContent = 'Kamera tidak disokong pelayar ini. Guna Chrome atau Safari.'; return; }
   navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }).then(function(s){
