@@ -2,6 +2,8 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Cabutan Bertuah</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,6 +43,13 @@
   #gate div{width:min(90vw,340px);text-align:center}
   #gate input{width:100%;font:inherit;font-size:18px;padding:12px;border-radius:10px;border:1px solid var(--gold);background:rgba(255,255,255,.08);color:#fff;margin:14px 0;text-align:center}
   .err{color:#ffb4b4;font-size:14px;min-height:20px}
+  .proof{margin-top:14px;font-size:12.5px;letter-spacing:.5px;color:var(--gold-l);opacity:.9}
+  .proof code{font-family:ui-monospace,Menlo,monospace;background:rgba(255,255,255,.08);padding:2px 8px;border-radius:6px;letter-spacing:1px}
+  #wall{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:34vh;overflow:auto;padding:4px}
+  #wall span{font-size:12.5px;padding:5px 10px;border-radius:99px;border:1px solid rgba(201,162,74,.35);background:rgba(255,255,255,.04);transition:background .08s,color .08s,transform .08s}
+  #wall span.hi{background:var(--gold);color:var(--maroon-d);transform:scale(1.08)}
+  #wall span.won{background:var(--gold-l);color:var(--maroon-d);font-weight:600;box-shadow:0 0 0 3px rgba(232,211,154,.4)}
+  .w small code{font-family:ui-monospace,Menlo,monospace;font-size:11px}
 </style>
 <script src="api.js"></script>
 </head>
@@ -61,7 +70,9 @@
     <div class="hadiah" id="hadiahPapar">&nbsp;</div>
     <div id="slot">Sedia?</div>
     <button class="go" id="go">Cabut!</button>
-    <div class="bil"><span id="bil">0</span> tetamu hadir layak dicabut</div>
+    <div class="bil"><span id="bil">0</span> guests eligible · semua nama di bawah sudah check-in dan belum menang</div>
+    <div class="proof" id="proof"></div>
+    <div id="wall"></div>
   </div>
   <div class="side">
     <h3>Hadiah</h3>
@@ -98,8 +109,10 @@ function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&
 function muat(){
   google.script.run.withSuccessHandler(function(d){
     NAMA = d.layak; document.getElementById('bil').textContent = NAMA.length;
+    document.getElementById('proof').innerHTML = NAMA.length ? 'Senarai layak dikunci ' + esc(d.masa || '') + ' · Cap jari senarai: <code>' + esc(d.cap || '-') + '</code>' : '';
+    document.getElementById('wall').innerHTML = NAMA.map(function(n, i){ return '<span data-i="'+i+'">'+esc(n)+'</span>'; }).join('');
     document.getElementById('senarai').innerHTML = d.pemenang.length ? d.pemenang.map(function(w){
-      return '<div class="w'+(w.status==='Tidak dituntut'?' x':'')+'"><b>'+esc(w.nama)+'</b><small>'+esc(w.hadiah||'-')+' · '+w.masa+(w.status==='Tidak dituntut'?' · tidak dituntut':'')+'</small></div>'; }).join('')
+      return '<div class="w'+(w.status==='Tidak dituntut'?' x':'')+'"><b>'+esc(w.nama)+'</b><small>'+esc(w.hadiah||'-')+' · '+esc(w.masa)+(w.status==='Tidak dituntut'?' · tidak dituntut':'')+(w.bil?'<br>1 daripada '+esc(w.bil)+' nama · <code>'+esc(w.cap)+'</code>':'')+'</small></div>'; }).join('')
       : '<p style="font-size:14px;opacity:.7">Belum ada pemenang.</p>';
   }).withFailureHandler(gagal).dataCabutan(PIN, pilihan());
 }
@@ -124,18 +137,22 @@ document.getElementById('go').onclick = function(){
   var slot = document.getElementById('slot'), t = 0, delay = 50, mula = Date.now();
   slot.classList.add('spin');
   (function langkah(){
-    slot.textContent = NAMA[Math.floor(Math.random() * NAMA.length)];
+    var i = Math.floor(Math.random() * NAMA.length);
+    slot.textContent = NAMA[i]; sorot(i);
     var lama = Date.now() - mula;
     if (lama > 4200 && PEMENANG) {
       delay *= 1.25;
-      if (delay > 420) { slot.classList.remove('spin'); slot.textContent = PEMENANG.nama; setTimeout(umum, 700); return; }
+      if (delay > 420) { slot.classList.remove('spin'); slot.textContent = PEMENANG.nama; sorot(-1);
+        var w = NAMA[PEMENANG.idx] === PEMENANG.nama ? document.querySelector('#wall span[data-i="' + PEMENANG.idx + '"]') : [].find.call(document.querySelectorAll('#wall span'), function(e){ return e.textContent === PEMENANG.nama; }); if (w) { w.classList.add('won'); w.scrollIntoView({ block: 'nearest' }); }
+        setTimeout(umum, 900); return; }
     }
     setTimeout(langkah, delay);
   })();
 };
+function sorot(i){ var p = document.querySelector('#wall span.hi'); if (p) p.classList.remove('hi'); if (i >= 0) { var e = document.querySelector('#wall span[data-i="' + i + '"]'); if (e) e.classList.add('hi'); } }
 function umum(){
   document.getElementById('wNama').textContent = PEMENANG.nama;
-  document.getElementById('wKat').textContent = PEMENANG.kategori;
+  document.getElementById('wKat').textContent = PEMENANG.kategori + ' · 1 daripada ' + PEMENANG.bil + ' nama layak';
   document.getElementById('wHad').textContent = document.getElementById('hadiah').value.trim();
   document.getElementById('win').style.display = 'flex';
   confetti();
