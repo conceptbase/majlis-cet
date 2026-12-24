@@ -273,6 +273,8 @@ addEventListener('online', function(){ hantarBaris(); muat(); });
 function online(ok){ var n = document.getElementById('net'); n.textContent = ok ? 'Online' : 'Offline · disimpan'; n.classList.toggle('off', !ok); info(); }
 function info(){ document.getElementById('qInfo').textContent = BARIS.length ? BARIS.length + ' check-in menunggu diselaraskan ke pelayan' : 'Semua check-in sudah diselaraskan.'; }
 
+/* Skrin tidak tidur semasa bertugas */
+(function(){ var j = function(){ if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').catch(function(){}); }; j(); document.addEventListener('visibilitychange', j); document.addEventListener('pointerdown', j, { once: true }); })();
 /* ===== Run of show: semua telefon AJK nampak acara yang sama ===== */
 var RUN = { i: -1, t: 0, acara: [] }; try { RUN = JSON.parse(ls('ajkRun')) || RUN; } catch(e) {}
 function el(i){ return document.getElementById(i); }

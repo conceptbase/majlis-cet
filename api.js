@@ -18,13 +18,26 @@ function panggilApi(fn, args) {
   jalurMuat(1);
   return hantarApi(fn, args).then(function (r) { jalurMuat(-1); return r; }, function (e) { jalurMuat(-1); throw e; });
 }
-function hantarApi(fn, args) {
+/* Bila ramai menghantar serentak, cuba semula sendiri dengan jarak masa rawak.
+   Selamat diulang: bacaan, vote dan RSVP (jawapan baharu menggantikan yang lama). Gambar dan wishes diulang hanya jika pelayan pasti belum menyimpannya. */
+var BACA = /^(dataKad|cariEpas|statusMalam|getLagu|getLaguKad|getLaguPenuh|hantarPelajar|hantarRespons)$/;
+function hantarApi(fn, args, n) {
+  n = n || 0;
+  return satuApi(fn, args).catch(function (e) {
+    var sibuk = /^Server busy/.test(e.message) || e.penuh, ulang = BACA.test(fn) || (fn === 'hantarMalam' && args[0] && args[0].undian);
+    if (n >= 4 || fn === 'cabut' || !(sibuk || (ulang && e.rangkaian && navigator.onLine !== false))) throw e;
+    return new Promise(function (ok) { setTimeout(ok, 700 * Math.pow(1.8, n) + Math.random() * 1500); }).then(function () { return hantarApi(fn, args, n + 1); });
+  });
+}
+function satuApi(fn, args) {
   return fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ fn: fn, args: args || [] }),
     redirect: 'follow'
-  }).then(function (r) { return r.json(); })
+  }).catch(function (e) { e.rangkaian = true; throw e; })
+    .then(function (r) { return r.text(); }).then(function (t) {
+      try { return JSON.parse(t); } catch (x) { var e = new Error('Server busy. Cuba lagi sebentar.'); e.penuh = /simultaneous|too many|serentak/i.test(t); e.rangkaian = true; throw e; } })
     .then(function (j) { if (!j.ok) throw new Error(j.e || 'Ralat pelayan'); return j.r; });
 }
 /* Antara muka sama seperti google.script.run supaya halaman tidak perlu ditulis semula */
