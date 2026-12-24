@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="api.js"></script>
 <script src="muzik.js"></script>
+<script>Music.load();</script>
 <style>
   :root{--m:#5a1621;--g:#c9a24a;--gl:#f0dca4;--c:#fdf9ef;--e:cubic-bezier(.22,.8,.24,1)}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -78,8 +79,8 @@
 <script>
 /* Lagu dimuat sebaik halaman dibuka dan mula pada sentuhan pertama (browser tidak benarkan bunyi sebelum itu) */
 Music.papar = function(k){ var b = document.getElementById('mz'); b.className = k === 'tiada' ? '' : 'on' + (k === 'main' ? '' : ' jeda'); };
-Music.load();
-['pointerup','touchend','click','keydown'].forEach(function(e){ addEventListener(e, function m(){ if (!Music.jeda()) Music.start(); }, { passive: true, capture: true }); });
+if (Music.boleh()) Music.start();
+['pointerdown','pointerup','touchend','click','keydown'].forEach(function(e){ addEventListener(e, function m(){ if (!Music.jeda()) Music.start(); }, { passive: true, capture: true }); });
 document.getElementById('mz').onclick = function(){ Music.toggle(); };
 /* Kad dibuka dalam halaman yang sama supaya lagu tidak terputus */
 function bukaKad(kod){ var u = './?k=' + encodeURIComponent(kod), f = document.createElement('iframe'); f.id = 'kad'; f.title = 'Kad jemputan'; f.allow = 'autoplay; clipboard-write'; f.src = u;

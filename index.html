@@ -140,6 +140,7 @@
   @keyframes fall{0%{opacity:0}10%{opacity:.6}100%{transform:translate3d(var(--dx),110vh,0) rotate(540deg);opacity:0}}
 
   #music{position:fixed;right:16px;bottom:16px;z-index:52;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold-l);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(61,14,22,.3);opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  #live{position:fixed;left:16px;right:78px;bottom:18px;z-index:40;display:none;padding:13px 18px;border-radius:99px;background:linear-gradient(100deg,#c9a24a,#f7e6b0 50%,#c9a24a);color:#3d0e16;font:600 14.500px 'Jost',sans-serif;text-align:center;text-decoration:none;box-shadow:0 8px 22px rgba(61,14,22,.4)} #live.on{display:block}
   #music.show{opacity:1;transform:none;pointer-events:auto}
   #music svg{width:20px;height:20px}
   #music.playing svg{animation:spin 5s linear infinite}
@@ -350,6 +351,7 @@
   <div id="shList"></div>
   <div class="shb"><button type="button" id="shKosong"></button><button type="button" id="shTutup"></button></div>
 </div></div>
+<a id="live" href="live.html">● LIVE · Photos, wishes &amp; vote</a>
 <button id="music" aria-label="Music">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
 </button>
@@ -866,6 +868,11 @@ document.getElementById('f').onsubmit = function(ev){
   }).withFailureHandler(function(e){ ov.className = 'bad'; document.getElementById('ciIc').textContent = '✕'; document.getElementById('ciTxt').textContent = e.message || e; })
     .daftarMasuk(DATA.kod, pin, oleh);
 })();
+/* Butang Live muncul selepas tetamu check-in dan AJK membuka sesi */
+if (DATA.kod) { try { localStorage.setItem('kodSaya', DATA.kod); } catch(e) {}
+  document.getElementById('live').href = 'live.html?k=' + encodeURIComponent(DATA.kod);
+  var semakLive = function(){ if (document.hidden) return; panggilApi('statusMalam', [DATA.kod]).then(function(d){ document.getElementById('live').classList.toggle('on', !!(d && d.hadir && (d.undi || d.hantar))); }).catch(function(){}); };
+  semakLive(); document.addEventListener('visibilitychange', semakLive); if (Math.abs(Date.now() - target) < 864e5) setInterval(semakLive, 60000); }
 return Music;
 
 }

@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'none'; img-src 'self' data: blob: https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com; media-src 'self' data: blob: https://drive.usercontent.google.com https://drive.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'none'; img-src 'self' data: blob: https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' data: blob: https://drive.usercontent.google.com https://drive.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Skrin Projektor | Majlis Apresiasi CET</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,6 +47,9 @@
   .tgh h1{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:min(13vh,9.5vw);line-height:1.16;margin:1vh 0 0;padding:0 .06em .24em;max-width:100%;overflow-wrap:anywhere;background:linear-gradient(100deg,#b98f3c,#f7e6b0 40%,#fffbe6 52%,#f0dca4 64%,#b98f3c);-webkit-background-clip:text;background-clip:text;color:transparent}
   .tgh p{font-size:3vh;letter-spacing:.3vh;opacity:.92}
   #bMesej h1{font-size:min(10vh,7.4vw)} #bMesej p{font-size:min(4vh,3vw);line-height:1.4}
+  #bYt{background:#000;z-index:6} #bYt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  #bAnugerah h1{font-size:min(9vh,6.4vw)} #aTeka{margin-top:3vh;animation:cxp 1.4s ease-in-out infinite} @keyframes cxp{50%{opacity:.35}} #aNama{display:block;font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.25;color:#fff;margin-top:3vh;max-width:90vw;opacity:0;transform:scale(.7);transition:opacity .6s,transform 1s cubic-bezier(.3,1.4,.5,1)} #bAnugerah.dapat #aNama{opacity:1;transform:none} #bAnugerah.dapat #aTeka{display:none}
+  #jQr{background:#fdf9ef;padding:2.4vh;border-radius:2vh;margin:1vh 0 3vh} #jQr img,#jQr canvas{width:42vh;height:42vh;display:block} #bJoin h1{font-size:min(10vh,8vw)}
   #bHitam{background:#000;z-index:8}
   /* ---- Lucky Draw: gelendong nama ---- */
   #bCabut{background:rgba(18,2,5,.45);text-align:center}
@@ -69,13 +72,17 @@
 <div class="babak" id="bMemori"></div>
 <div class="babak tgh" id="bMesej"><h1 id="mTeks"></h1><p id="mSub"></p></div>
 <div class="babak" id="bCabut"><div id="cAtas"><h2>Lucky Draw</h2><div id="cHad"></div></div><div id="cJalur"></div><div id="cRoda"></div><div id="cBukti"></div><div id="cWin"><i>Congratulations</i><b id="cNama"></b><p id="cInfo"></p></div></div>
+<div class="babak" id="bYt"></div>
+<div class="babak tgh" id="bAnugerah"><small id="aSet">Award</small><h1 id="aKat"></h1><p id="aTeka">And the winner is…</p><b id="aNama"></b></div>
+<div class="babak tgh" id="bJoin"><small>Live Tonight</small><h1>Scan &amp; Join</h1><div id="jQr"></div><p>Share photos, leave a wish and vote Best Dressed</p></div>
 <div class="babak" id="bHitam"></div>
 <canvas id="debu"></canvas><canvas id="cf"></canvas>
 <div id="tepi">Majlis Apresiasi Pelajar Tahun Akhir CET</div>
 <div id="petunjuk">Drag window ini ke projektor, kemudian click sekali untuk full screen</div>
+<script src="qrcode.min.js"></script>
 <script>
 var PENGAWAL = null, CH = new BroadcastChannel('majlis-cet'), $ = function(i){ return document.getElementById(i); };
-var MESEJ = null, S = { babak: 'tajuk', media: [], ucapan: [], bunyi: false }, SIAP = [], CUBA = {}, GAGAL = {}, uI = 0, mI = 0, RAK = null;
+var YT = '', MESEJ = null, S = { babak: 'tajuk', media: [], ucapan: [], bunyi: false }, SIAP = [], CUBA = {}, GAGAL = {}, uI = 0, mI = 0, RAK = null;
 function rand(a, b){ return a + Math.random() * (b - a); }
 function el(k, p){ var e = document.createElement('div'); if (k) e.className = k; if (p) p.appendChild(e); return e; }
 
@@ -88,17 +95,23 @@ function jaga(){ if (navigator.wakeLock && !document.hidden) navigator.wakeLock.
 CH.onmessage = function(ev){ var m = ev.data || {};
   if (m.dari && m.t !== 'ping') { if (m.t === 'ambil') PENGAWAL = m.dari; else if (PENGAWAL && m.dari !== PENGAWAL) return; else PENGAWAL = m.dari; }
   if (m.t === 'keadaan') { S.bunyi = m.bunyi; S.ucapan = m.ucapan; S.laju = m.laju; terimaMedia(m.media); MESEJ = m.mesej; if (m.mesej) { $('mTeks').textContent = m.mesej.a; $('mSub').textContent = m.mesej.b; } if (m.babak !== S.babak) tukar(m.babak); }
+  if (m.t === 'yt') { YT = m.src; if (S.babak === 'youtube') bukaYt(); }
+  if (m.t === 'ytc') { var fr = $('bYt').firstChild; if (fr) fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: m.f, args: m.a || [] }), '*'); }
+  if (m.t === 'anugerah') { $('aSet').textContent = m.set; $('aKat').textContent = m.kat; $('bAnugerah').classList.remove('dapat'); $('aNama').textContent = m.nama || ''; }
+  if (m.t === 'dedah') { $('aNama').textContent = m.nama; $('aNama').style.fontSize = Math.min(15 * vh(), 15 * vh() * innerWidth * .86 / Math.max(1, lebar(m.nama, 15 * vh(), '700 '))) + 'px'; $('bAnugerah').classList.add('dapat'); [523, 659, 784, 1047].forEach(function(f, i){ nada(f, i * .13, .5, .22, 'sawtooth'); }); konfeti(); }
   if (m.t === 'langkau' && S.babak === 'memori') setBaharu();
   if (m.t === 'ping') lapor();
   if (m.t === 'cab') senaraiCab(m); if (m.t === 'putar') putar(m.hadiah); if (m.t === 'menang') MENANG = m.w; if (m.t === 'cabTutup') { batalPutar(); $('cWin').classList.remove('on'); }
 };
 function lapor(){ CH.postMessage({ t: 'projektor', babak: S.babak, mesej: MESEJ, siap: SIAP.length, gagal: Object.keys(GAGAL).length, gagalId: Object.keys(GAGAL), penuh: !!document.fullscreenElement }); }
 setInterval(lapor, 4000);
-function tukar(b){ S.babak = b; var peta = { tajuk:'bTajuk', memori:'bMemori', mesej:'bMesej', cabutan:'bCabut', hitam:'bHitam' };
+function tukar(b){ S.babak = b; var peta = { tajuk:'bTajuk', memori:'bMemori', mesej:'bMesej', cabutan:'bCabut', hitam:'bHitam', youtube:'bYt', anugerah:'bAnugerah', join:'bJoin' };
   document.querySelectorAll('.babak').forEach(function(x){ x.classList.toggle('on', x.id === peta[b]); });
-  clearTimeout(RAK); CH.postMessage({ t: 'duck', on: false }); if (b === 'cabutan') rodaHidup(); if (b === 'memori') setBaharu(); else setTimeout(function(){ if (S.babak !== 'memori') { $('bMemori').querySelectorAll('video').forEach(function(v){ v.pause(); }); $('bMemori').textContent = ''; } }, 1600);
+  clearTimeout(RAK); CH.postMessage({ t: 'duck', on: false }); if (b === 'cabutan') rodaHidup(); if (b !== 'youtube') $('bYt').textContent = ''; if (b === 'youtube') bukaYt(); if (b === 'join' && !$('jQr').firstChild) new QRCode($('jQr'), { text: new URL('live.html', location.href).href, width: 512, height: 512, colorDark: '#3d0e16', colorLight: '#fdf9ef', correctLevel: QRCode.CorrectLevel.M }); if (b === 'memori') setBaharu(); else setTimeout(function(){ if (S.babak !== 'memori') { $('bMemori').querySelectorAll('video').forEach(function(v){ v.pause(); }); $('bMemori').textContent = ''; } }, 1600);
   lapor(); }
 
+/* YouTube terus di projektor. Referrer perlu dihantar, jika tidak YouTube menolak pemain. */
+function bukaYt(){ $('bYt').textContent = ''; if (!YT) return; var f = document.createElement('iframe'); f.allow = 'autoplay; encrypted-media; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = YT; $('bYt').append(f); }
 /* ===== Muat media di belakang tabir: hanya dipaparkan selepas siap, jadi tiada kotak kosong ===== */
 function alamat(m){ if (m.fail) { m.url = m.url || URL.createObjectURL(m.fail); return [m.url]; }
   return m.video ? ['https://drive.usercontent.google.com/download?id=' + m.id + '&export=download&confirm=t'] : ['https://lh3.googleusercontent.com/d/' + m.id + '=w1600', 'https://drive.google.com/thumbnail?id=' + m.id + '&sz=w1600']; }
@@ -138,7 +151,7 @@ function baris(l, box, n, pol){ var P = pol ? 1.2 * vh() : 0, C = pol ? 5.4 * vh
   return out; }
 function letak(set, s, i){ var j = el('j ' + (s.pol ? 'pol' : 'emas'), set), arah = Math.random() * 6.28;
   j.style.cssText = 'left:' + s.x.toFixed(1) + 'px;top:' + s.y.toFixed(1) + 'px;width:' + s.w.toFixed(1) + 'px;height:' + s.h.toFixed(1) + 'px;--p:' + (1.2 * vh()).toFixed(1) + 'px;--cap:' + (5.4 * vh()).toFixed(1) + 'px;--r:' + s.r.toFixed(2) + 'deg;--ir:' + (s.r + rand(-14, 14)).toFixed(1) + 'deg;--ix:' + (Math.cos(arah) * 26).toFixed(1) + 'vw;--iy:' + (Math.sin(arah) * 34).toFixed(1) + 'vh;--or:' + rand(-10, 10).toFixed(1) + 'deg;--ox:' + (Math.cos(arah) * -14).toFixed(1) + 'vw;--oy:' + (Math.sin(arah) * -18).toFixed(1) + 'vh;--kt:' + rand(8, 14).toFixed(1) + 's;--d:' + (i * .28).toFixed(2) + 's';
-  var k = el('k', j), e = unsur(s.m, el('f', k)); if (s.pol) el('cp', k).textContent = kapsyen(s.w - 2.4 * vh()); return e; }
+  var k = el('k', j), e = unsur(s.m, el('f', k)); if (s.pol) { var oleh = s.m.oleh ? 'by ' + s.m.oleh : ''; el('cp', k).textContent = oleh && lebar(oleh, 2.5 * vh()) < (s.w - 2.4 * vh()) * .96 ? oleh : kapsyen(s.w - 2.4 * vh()); } return e; }
 function ucapanLulus(){ return S.ucapan.length ? S.ucapan[uI++ % S.ucapan.length] : null; }
 function petik(set, u, b){ var j = el('j', set), p = el('petik', j), q = document.createElement('q'), n = document.createElement('span'); j.style.cssText = 'left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px;--r:0deg;--ix:0;--iy:12vh;--ir:0deg;--ox:0;--oy:-10vh;--or:0deg;--d:.5s'; p.style.inset = '0'; q.textContent = u.teks; n.textContent = u.nama; p.append(q, n); $('bMemori').appendChild(set);
   for (var z = 6.4; z > 1.6; z -= .2) { q.style.fontSize = z + 'vh'; if (p.scrollHeight <= p.clientHeight + 1 && q.scrollWidth <= q.clientWidth + 1 && q.offsetHeight + n.offsetHeight < b.h * .8) break; } }

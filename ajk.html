@@ -34,7 +34,7 @@
   .err{color:var(--bad);font-size:13px;margin-top:6px}
   .hide{display:none!important}
   /* tab bawah */
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   nav button{background:none;color:var(--muted);border-radius:0;padding:12px 4px 10px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px}
   nav button svg{width:22px;height:22px}
   nav button.on{color:var(--maroon)}
@@ -59,6 +59,8 @@
   .row small{font-size:12px;color:var(--muted)}
   .done{color:var(--ok);font-size:12px;font-weight:600;white-space:nowrap;text-align:right}
   .wait{color:var(--dup)}
+  #rNow small{letter-spacing:2px;color:var(--muted);font-size:12px} #rD{font-size:15px;font-weight:600;color:var(--ok)} #rD.lewat{color:#a3222c} #rS div{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.500px;line-height:1.4} #rS time{flex:0 0 46px;font-weight:600;color:var(--maroon)} #rS small{display:block;color:var(--muted)} #rS .lps{opacity:.45} #rS .kini{background:#fbf1d8;margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:8px}
+  #aLog{max-height:48vh;overflow:auto;margin-bottom:10px} #aLog div{white-space:pre-line;font-size:15px;line-height:1.5;padding:10px 13px;border-radius:14px;margin-bottom:8px;max-width:88%;width:fit-content;background:#f4ead4;color:#2b1d17} #aLog .s{background:var(--maroon);color:#fff;margin-left:auto}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
   .chips button{background:#fff;color:var(--maroon);border:1px solid var(--line);padding:7px 12px;font-size:12px;border-radius:999px}
   .chips button.on{background:var(--maroon);color:#fff}
@@ -114,6 +116,19 @@
     </div>
   </section>
 
+  <!-- TAB RUN OF SHOW -->
+  <section id="tRun" class="hide">
+    <div class="box" id="rNow"><small id="rL">NOW</small><h2 id="rA" style="font-size:21px;line-height:1.3">Belum mula</h2><p id="rP"></p><div id="rD"></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="o" id="rB" style="flex:1">Back</button><button id="rN" style="flex:2">Start</button></div></div>
+    <div class="box"><h2>Programme</h2><p>Ubah masa, acara dan PIC dalam sheet, tab Atur Cara.</p><div id="rS"></div></div>
+  </section>
+
+  <!-- TAB ASK -->
+  <section id="tAsk" class="hide">
+    <div class="box"><div id="aLog" role="log"></div><div class="chips" id="aC"></div>
+      <form id="aF" style="display:flex;gap:8px"><input id="aI" placeholder="Tanya atau beri arahan..." autocomplete="off" style="flex:1;margin:0"><button style="flex:none">Send</button></form></div>
+  </section>
+
   <!-- TAB PAPAN PEMUKA -->
   <section id="tPemuka" class="hide">
     <div class="box"><h2>Kehadiran ikut kategori</h2><div id="bars"></div></div>
@@ -128,8 +143,10 @@
 </div>
 
 <nav id="nav" class="hide">
-  <button data-t="tImbas" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Imbas</button>
-  <button data-t="tSenarai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari nama</button>
+  <button data-t="tImbas" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Scan</button>
+  <button data-t="tSenarai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Guests</button>
+  <button data-t="tRun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Run</button>
+  <button data-t="tAsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</button>
   <button data-t="tPemuka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</button>
 </nav>
 
@@ -167,9 +184,10 @@ document.getElementById('keluar').onclick = function(){ if (BARIS.length && !con
 
 /* ===== Tab ===== */
 function tab(t){
-  ['tImbas','tSenarai','tPemuka'].forEach(function(id){ document.getElementById(id).classList.toggle('hide', id !== t); });
+  ['tImbas','tSenarai','tRun','tAsk','tPemuka'].forEach(function(id){ document.getElementById(id).classList.toggle('hide', id !== t); });
   document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-t') === t); });
   if (t !== 'tImbas') stopCam();
+  if (t === 'tRun') muatRun(); if (t === 'tAsk') muatTanya();
 }
 document.getElementById('nav').onclick = function(e){ var b = e.target.closest('button'); if (b) tab(b.getAttribute('data-t')); };
 
@@ -250,6 +268,53 @@ setInterval(hantarBaris, 5000);
 addEventListener('online', function(){ hantarBaris(); muat(); });
 function online(ok){ var n = document.getElementById('net'); n.textContent = ok ? 'Online' : 'Offline · disimpan'; n.classList.toggle('off', !ok); info(); }
 function info(){ document.getElementById('qInfo').textContent = BARIS.length ? BARIS.length + ' check-in menunggu diselaraskan ke pelayan' : 'Semua check-in sudah diselaraskan.'; }
+
+/* ===== Run of show: semua telefon AJK nampak acara yang sama ===== */
+var RUN = { i: -1, t: 0, acara: [] }; try { RUN = JSON.parse(ls('ajkRun')) || RUN; } catch(e) {}
+function el(i){ return document.getElementById(i); }
+function minit(m){ var x = String(m).match(/(\d{1,2})[.:](\d{2})/); return x ? (x[1] % 12 + 12) * 60 + +x[2] : null; }
+function muatRun(){ if (!PIN) return; paparRun(); panggilApi('aturCara', [PIN]).then(function(d){ RUN = d; ls('ajkRun', JSON.stringify(d)); paparRun(); }).catch(function(e){ if (!RUN.acara.length) el('rP').textContent = e.message; }); }
+function paparRun(){ var a = RUN.acara, i = RUN.i, k = a[i], n = a[i + 1]; el('rL').textContent = k ? 'NOW' : i >= a.length && a.length ? 'DONE' : 'STANDBY'; el('rA').textContent = k ? k.acara : i >= a.length && a.length ? 'Majlis selesai. Well done, team!' : 'Belum mula';
+  el('rP').innerHTML = (k && k.pic ? '<b>PIC:</b> ' + esc(k.pic) + '<br>' : '') + (k && k.skrin ? '<b>Screen:</b> ' + esc(k.skrin) + '<br>' : '') + (k && k.nota ? '<b>Note:</b> ' + esc(k.nota) + '<br>' : '') + (n ? '<b>Next:</b> ' + esc(n.masa) + ' ' + esc(n.acara) + (n.pic ? ' (' + esc(n.pic) + ')' : '') : '');
+  var d = new Date(), s = d.getHours() * 60 + d.getMinutes(), t = el('rD'); t.className = ''; t.textContent = '';
+  if (k && n && minit(n.masa) !== null) { var b = minit(n.masa) - s; if (Math.abs(b) < 300) { t.textContent = b > 0 ? b + ' min lagi sebelum acara seterusnya' : b === 0 ? 'Masa untuk acara seterusnya' : 'Lewat ' + -b + ' min'; t.className = b < 0 ? 'lewat' : ''; } }
+  el('rN').textContent = i < 0 ? 'Start' : n ? 'Next item' : 'Finish'; el('rN').disabled = i >= a.length || !a.length; el('rB').disabled = i < 0;
+  el('rS').innerHTML = a.map(function(x, j){ return '<div class="' + (j < i ? 'lps' : j === i ? 'kini' : '') + '"><time>' + esc(x.masa) + '</time><span>' + esc(x.acara) + (x.pic ? '<small>' + esc(x.pic) + '</small>' : '') + '</span></div>'; }).join('') || '<p>Belum ada atur cara.</p>'; }
+function maju(x){ var i = Math.min(RUN.acara.length, Math.max(-1, RUN.i + x)), k = RUN.acara[i]; if (!confirm(k ? 'Mula: ' + k.acara + '?' : i < 0 ? 'Kembali ke standby?' : 'Tamatkan majlis?')) return; el('rN').disabled = true; panggilApi('majuAcara', [PIN, i]).then(function(r){ RUN.i = r.i; RUN.t = r.t; ls('ajkRun', JSON.stringify(RUN)); }).catch(function(e){ alert(e.message); }).then(paparRun); }
+el('rN').onclick = function(){ maju(1); }; el('rB').onclick = function(){ maju(-1); };
+setInterval(function(){ if (!el('tRun').classList.contains('hide')) muatRun(); }, 15000);
+
+/* ===== Ask: jawapan segera daripada data majlis. Bukan AI, jadi percuma, pantas dan tidak menghantar data tetamu ke luar ===== */
+var TANYA = null, TUNGGU = null; try { TANYA = JSON.parse(ls('ajkTanya')); } catch(e) {}
+var CIP = ['Berapa dah sampai?', 'Lecturer yang dah sampai', 'Siapa belum sampai?', 'Menu', 'Siapa menang?', 'Acara sekarang', 'Help'];
+el('aC').innerHTML = CIP.map(function(c){ return '<button type="button">' + c + '</button>'; }).join('');
+el('aC').onclick = function(e){ if (e.target.tagName === 'BUTTON') tanya(e.target.textContent); };
+el('aF').onsubmit = function(e){ e.preventDefault(); var v = el('aI').value.trim(); if (v) { el('aI').value = ''; tanya(v); } };
+function kata(t, s){ var d = document.createElement('div'); d.className = s ? 's' : ''; d.textContent = t; el('aLog').append(d); el('aLog').scrollTop = 1e6; }
+function muatTanya(){ if (!el('aLog').firstChild) kata('Hi' + (NAMA_AJK ? ' ' + NAMA_AJK : '') + '! Tanya pasal tetamu, menu, pemenang atau acara. Boleh juga taip "check in Ali" atau "tambah tetamu Abu bin Ali".'); if (!RUN.acara.length) muatRun(); panggilApi('dataTanya', [PIN]).then(function(d){ TANYA = d; ls('ajkTanya', JSON.stringify(d)); }).catch(function(){}); }
+function nm(l, n){ n = n || 25; return l.slice(0, n).map(function(g){ return '• ' + g.nama; }).join('\n') + (l.length > n ? '\n…dan ' + (l.length - n) + ' lagi. Lihat tab Guests.' : ''); }
+function cariN(q){ var w = q.toLowerCase().split(/\s+/).filter(Boolean); return w.length ? SEMUA.filter(function(g){ var n = g.nama.toLowerCase(); return w.every(function(x){ return n.indexOf(x) > -1; }); }) : []; }
+function kira(o){ return Object.keys(o || {}).sort(function(a, b){ return o[b] - o[a]; }).map(function(k){ return '• ' + k + ': ' + o[k]; }).join('\n'); }
+function tanya(q){ kata(q, 1); var j; try { j = jawab(q); } catch (e) { j = 'Maaf, ada masalah: ' + e.message; } if (j) kata(j); }
+function jawab(q){ var t = q.toLowerCase().replace(/[?!.,]+/g, ' ').replace(/\s+/g, ' ').trim(), m, l, had = SEMUA.filter(function(g){ return g.hadir; }), blm = SEMUA.filter(function(g){ return !g.hadir; });
+  if (TUNGGU) { var f = TUNGGU; TUNGGU = null; if (/^(ya|yes|ok|okay|y|confirm)$/.test(t)) return f(); if (/^(tak|tidak|no|cancel|batal)$/.test(t)) return 'Okay, dibatalkan.'; }
+  if (/^(help|bantu|tolong|apa boleh)/.test(t)) return 'Contoh soalan:\n• Berapa dah sampai?\n• Dr Najihah dah sampai?\n• Siapa belum sampai?\n• Lecturer yang dah sampai\n• Menu\n• Siapa menang?\n• Acara sekarang\n\nArahan:\n• check in <nama>\n• batal check in <nama>\n• tambah tetamu <nama penuh>\n\nAlahan, waris dan bayaran individu hanya dalam Sheet Induk.';
+  if ((m = t.match(/^(?:batal|cancel|undo)(?: check ?-?in)? (.+)/))) { l = cariN(m[1]).filter(function(g){ return g.hadir; }); if (!l.length) return 'Tiada nama itu yang sudah check-in.'; if (l.length > 1) return 'Ada ' + l.length + ' nama. Taip lebih lengkap:\n' + nm(l); batal(l[0].kod); return ''; }
+  if ((m = t.match(/^(?:check ?-?in|daftar masuk) (.+)/))) { l = cariN(m[1]); if (!l.length) return 'Nama tiada dalam senarai. Kalau tetamu baharu, taip "tambah tetamu <nama penuh>".'; if (l.length > 1) return 'Ada ' + l.length + ' nama. Taip lebih lengkap:\n' + nm(l); if (l[0].hadir) return l[0].nama + ' sudah check-in pada ' + l[0].hadir + '.'; TUNGGU = function(){ checkin(l[0].kod, 'ask'); return l[0].nama + ' checked in ✓'; }; return 'Check in ' + l[0].nama + ' (' + l[0].kategori + ')? Taip "ya".'; }
+  if ((m = q.trim().match(/^(?:tambah|add)(?: tetamu| guest)? (.+)/i))) { var n = m[1].trim(); TUNGGU = function(){ panggilApi('tambahTetamu', [PIN, n, NAMA_AJK]).then(function(r){ kata(r.nama + ' ditambah dan checked in ✓'); muat(); }).catch(function(e){ kata(e.message); }); return 'Menambah…'; }; return 'Tambah "' + n + '" sebagai walk-in dan terus check in? Taip "ya".'; }
+  if (/(menu|makan|nasi|lauk|sayur)/.test(t)) return TANYA ? 'Pilihan menu final year (tidak termasuk yang tak datang):\n' + Object.keys(TANYA.menu).map(function(k){ return '\n' + k + '\n' + kira(TANYA.menu[k]); }).join('\n') : 'Data menu belum dimuat. Cuba lagi sebentar.';
+  if (/(alah|allerg)/.test(t)) return TANYA ? TANYA.alahan + ' orang isi alahan makanan. Nama hanya dalam Sheet Induk, tab Daftar, untuk jaga privasi.' : 'Data belum dimuat.';
+  if (/(menang|pemenang|winner|lucky|cabut)/.test(t)) { if (!TANYA) return 'Data belum dimuat.'; l = TANYA.pemenang.filter(function(x){ return x.status !== 'Tidak dituntut'; }); return l.length ? l.length + ' pemenang Lucky Draw:\n' + l.map(function(x){ return '• ' + x.nama + (x.hadiah ? ' (' + x.hadiah + ')' : ''); }).join('\n') : 'Belum ada pemenang Lucky Draw.'; }
+  if (/(acara|program|run|now|seterusnya|next|lewat)/.test(t)) { var k = RUN.acara[RUN.i], x = RUN.acara[RUN.i + 1]; return (k ? 'Sekarang: ' + k.acara : 'Belum mula.') + (x ? '\nSeterusnya: ' + x.masa + ' ' + x.acara + (x.pic ? ' (' + x.pic + ')' : '') : '') + (el('rD').textContent && k ? '\n' + el('rD').textContent : ''); }
+  if (/rsvp|confirm|sepatutnya|jangka/.test(t)) return TANYA ? 'Final year:\n' + kira(TANYA.rsvp) + '\n\nLecturer & guest (RSVP kad):\n• Hadir: ' + TANYA.rsvpTetamu.ya + '\n• Tak hadir: ' + TANYA.rsvpTetamu.tidak : 'Data belum dimuat.';
+  var kat = /(lecturer|lect|pensyarah)/.test(t) ? /^(Pensyarah|Jemputan Khas)$/ : /(ajk)/.test(t) ? /^AJK/ : /(student|pelajar)/.test(t) ? /^Pelajar/ : /(vip|khas|dekan)/.test(t) ? /Khas/ : /(penaja|sponsor)/.test(t) ? /^Penaja/ : null, dl = function(l){ return kat ? l.filter(function(g){ return kat.test(g.kategori); }) : l; };
+  if (/(belum|tak sampai|absent)/.test(t)) { l = dl(blm); return l.length ? l.length + ' orang belum check-in:\n' + nm(l) : 'Semua sudah check-in 🎉'; }
+  if (/(berapa|jumlah|total|count)/.test(t)) { var by = {}; dl(had).forEach(function(g){ by[g.kategori] = (by[g.kategori] || 0) + 1; }); return dl(had).length + ' daripada ' + dl(SEMUA).length + ' sudah check-in' + (Object.keys(by).length ? ':\n' + kira(by) : '.') + (BARIS.length ? '\n(' + BARIS.length + ' belum diselaraskan)' : ''); }
+  l = cariN(t.replace(/\b(dah|sudah|sampai|check|in|ke|mana|siapa|status|ada|belum|datang|hadir|cari|tak|is|here|where|pukul|bila)\b/g, ' ').trim());
+  if (l.length && l.length <= 8) return l.map(function(g){ return g.nama + ' (' + g.kategori + ')\n' + (g.hadir ? '✓ Check-in ' + g.hadir + (g.oleh ? ' oleh ' + g.oleh : '') : 'Belum check-in'); }).join('\n\n');
+  if (l.length) return l.length + ' nama sepadan. Taip lebih lengkap:\n' + nm(l, 10);
+  if (/(sampai|check|hadir|arrive|datang)/.test(t)) { l = dl(had); return l.length ? l.length + ' orang sudah check-in:\n' + nm(l) : 'Belum ada yang check-in.'; }
+  return 'Saya tak faham soalan tu. Cuba nama tetamu, atau taip "help" untuk contoh.'; }
 
 /* ===== Maklum balas: warna, bunyi, getaran ===== */
 var RT;

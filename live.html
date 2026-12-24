@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b0409">
+<title>Live Tonight | The Grand Appreciation Night</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="api.js"></script>
+<style>
+  :root{--m:#5a1621;--g:#c9a24a;--gl:#f0dca4;--c:#fdf9ef;--l:#e2d0a6}
+  *{box-sizing:border-box;margin:0;padding:0} body{min-height:100vh;min-height:100svh;font-family:'Jost',system-ui,sans-serif;color:#2b1d17;background:radial-gradient(ellipse at 50% 0,#7a2030,#3d0e16 40%,#150306) fixed}
+  main{max-width:460px;margin:0 auto;padding:26px 16px 50px} header{text-align:center;color:var(--c);margin-bottom:18px} header small{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--g)} h1{font:700 38px/1.2 'Cormorant Garamond',serif;color:var(--gl);margin:6px 0 4px} header p{font-size:15px;line-height:1.5}
+  section{background:var(--c);border-radius:16px;padding:18px;margin-bottom:14px} h2{font:700 24px/1.2 'Cormorant Garamond',serif;color:var(--m);margin-bottom:4px} section > p{font-size:14px;line-height:1.5;color:#6d5a4c;margin-bottom:12px}
+  button,.pf{display:block;width:100%;font:600 16px 'Jost',system-ui,sans-serif;padding:14px;border:0;border-radius:11px;background:var(--m);color:#fff;cursor:pointer;text-align:center} button:disabled{opacity:.5} button:focus-visible,.pf:focus-within{outline:3px solid var(--g);outline-offset:2px} .pf{background:#fff;color:var(--m);border:1.5px dashed var(--g)} .pf input{position:absolute;opacity:0;width:1px;height:1px}
+  #prev{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0} #prev:empty{display:none} #prev div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eadfca} #prev img{width:100%;height:100%;object-fit:contain} #prev span{position:absolute;inset:auto 0 0;font-size:12px;padding:3px;text-align:center;background:rgba(27,4,9,.75);color:#fff}
+  textarea,input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--l);border-radius:10px;background:#fff;color:#2b1d17} textarea{min-height:92px;resize:vertical;margin-bottom:10px} textarea:focus,input:focus{outline:0;border-color:var(--m);box-shadow:0 0 0 3px rgba(201,162,74,.4)}
+  .v{background:#fff;color:#2b1d17;border:1.5px solid var(--l);text-align:left;margin-bottom:8px;font-weight:500} .v small{display:block;font-weight:400;color:#7a6a5f;font-size:14px;margin-top:2px} .v.ok{border-color:var(--g);background:#fbf1d8} .v.ok small{color:var(--m);font-weight:600}
+  .ms{font-size:14px;margin-top:10px;min-height:20px;color:#1f6a35} .ms.x{color:#a3222c} .tt{opacity:.75} .hide{display:none!important}
+  #sh{position:fixed;inset:0;background:rgba(18,2,5,.7);display:none;align-items:flex-end;justify-content:center;z-index:5} #sh.on{display:flex} #sh > div{background:var(--c);width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:18px;max-height:82vh;display:flex;flex-direction:column} #shl{overflow:auto;margin:10px 0} #shl button{background:none;color:#2b1d17;font-weight:400;text-align:left;border-bottom:1px solid var(--l);border-radius:0;padding:13px 4px}
+</style>
+</head>
+<body>
+<main>
+  <header><small>Live Tonight</small><h1 id="h">The Grand Appreciation Night</h1><p id="p">Loading…</p></header>
+  <div id="isi" class="hide">
+    <section id="s1"><h2>Share your photos</h2><p>Gambar kau akan keluar di big screen selepas AJK approve. Maksimum 8 keping.</p>
+      <label class="pf">Take or choose photos<input type="file" id="f" accept="image/*" multiple></label><div id="prev"></div><p class="ms" id="m1" role="status"></p></section>
+    <section id="s2"><h2>Leave a wish</h2><p>Nama kau akan keluar sekali dengan wishes di big screen.</p><textarea id="u" maxlength="300" placeholder="Congratulations, Class of 2027!"></textarea><button id="bu">Send wish</button><p class="ms" id="m2" role="status"></p></section>
+    <section id="s3"><h2>Best Dressed Tonight</h2><p>Pilih seorang bagi setiap kategori. Boleh skip. Nama kau tidak direkodkan dengan vote.</p><div id="v"></div><button id="bv">Submit votes</button><p class="ms" id="m3" role="status"></p></section>
+  </div>
+  <button id="lagi" class="hide">Check again</button>
+</main>
+<div id="sh" role="dialog" aria-modal="true"><div><h2 id="sht"></h2><input type="text" id="shc" placeholder="Search name..." autocomplete="off"><div id="shl"></div><button id="shx">Close</button></div></div>
+<script>
+var $ = function(i){ return document.getElementById(i); }, KOD = new URLSearchParams(location.search).get('k') || '', UNDI = {}, KAT = [], AKTIF = null;
+try { if (KOD) localStorage.setItem('kodSaya', KOD); else KOD = localStorage.getItem('kodSaya') || ''; } catch (e) {}
+try { if (parent !== window && parent.Music && !parent.Music.jeda()) parent.Music.toggle(); } catch (e) {}   // lagu telefon berhenti di dewan
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function ms(i, t, x){ $(i).textContent = t; $(i).className = 'ms' + (x ? ' x' : ''); }
+function ralat(e){ return /fetch|network|JSON|load failed/i.test(e.message) ? 'No connection. Cuba lagi.' : e.message; }
+function muat(){ $('lagi').classList.add('hide');
+  if (!KOD) { $('p').innerHTML = 'Students: buka guna matric no.<br>Lecturers and guests: buka link kad jemputan dahulu, kemudian scan semula.'; $('lagi').textContent = 'Open my e-pass'; $('lagi').onclick = function(){ location.href = 'epas.html'; }; $('lagi').classList.remove('hide'); return; }
+  panggilApi('statusMalam', [KOD, true]).then(function(d){
+    if (!d.ada) { try { localStorage.removeItem('kodSaya'); } catch (e) {} KOD = ''; return muat(); }
+    $('h').textContent = 'Hi, ' + d.nama + '!'; var buka = d.hadir && (d.hantar || d.undi);
+    $('p').textContent = !d.hadir ? 'Check-in dulu di kaunter pendaftaran, lepas tu buka semula.' : !buka ? 'Belum dibuka. Tunggu announcement MC.' : 'Share the moment with everyone in the hall.';
+    $('isi').classList.toggle('hide', !buka); $('s1').classList.toggle('hide', !d.hantar); $('s2').classList.toggle('hide', !d.hantar); $('s3').classList.toggle('hide', !d.undi);
+    if (!buka) { $('lagi').textContent = 'Check again'; $('lagi').onclick = muat; $('lagi').classList.remove('hide'); }
+    KAT = d.kategori || []; papar();
+  }).catch(function(e){ $('p').textContent = ralat(e); $('lagi').onclick = muat; $('lagi').classList.remove('hide'); }); }
+/* gambar: dikecilkan dalam telefon dahulu supaya cepat walaupun internet perlahan */
+function kecil(f){ return new Promise(function(ok, no){ var u = URL.createObjectURL(f), i = new Image(); i.onload = function(){ var s = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .82)); }; i.onerror = function(){ no(new Error('Format gambar ini tidak disokong.')); }; i.src = u; }); }
+var Q = Promise.resolve();
+$('f').onchange = function(){ [].slice.call(this.files, 0, 8).forEach(function(f){ var d = document.createElement('div'), s = document.createElement('span'); s.textContent = 'Sending…'; d.append(s); $('prev').append(d);
+    Q = Q.then(function(){ return kecil(f); }).then(function(u){ var i = new Image(); i.alt = ''; i.src = u; d.prepend(i); return panggilApi('hantarMalam', [{ kod: KOD, gambar: u.split(',')[1] }]); }).then(function(){ s.textContent = 'Sent ✓'; ms('m1', 'Thank you! Tunggu gambar kau keluar di screen.'); }).catch(function(e){ s.textContent = 'Failed'; ms('m1', ralat(e), 1); }); }); this.value = ''; };
+$('bu').onclick = function(){ var t = $('u').value.trim(), b = this; if (!t) { ms('m2', 'Tulis wishes dulu.', 1); return; } b.disabled = true; ms('m2', 'Sending…'); panggilApi('hantarMalam', [{ kod: KOD, ucapan: t }]).then(function(){ $('u').value = ''; ms('m2', 'Thank you! Wish kau dah diterima.'); }, function(e){ ms('m2', ralat(e), 1); }).then(function(){ b.disabled = false; }); };
+/* undian */
+function papar(){ $('v').innerHTML = KAT.map(function(k, i){ return k.calon.length ? '<button class="v' + (UNDI[k.k] ? ' ok' : '') + '" data-i="' + i + '">' + esc(k.k.replace('Best Dressed · ', '')) + '<small>' + esc(UNDI[k.k] || 'Pick a name') + '</small></button>' : ''; }).join(''); }
+$('v').onclick = function(e){ var b = e.target.closest('.v'); if (!b) return; AKTIF = KAT[+b.dataset.i]; $('sht').textContent = AKTIF.k.replace('Best Dressed · ', ''); $('shc').value = ''; senarai(); $('sh').classList.add('on'); };
+function senarai(){ var q = $('shc').value.trim().toLowerCase(); $('shl').innerHTML = AKTIF.calon.filter(function(n){ return n.toLowerCase().indexOf(q) > -1; }).map(function(n){ return '<button data-n="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') || '<p>No matching name. Dia mungkin belum check-in.</p>'; }
+$('shc').oninput = senarai; $('shl').onclick = function(e){ if (e.target.dataset.n) { UNDI[AKTIF.k] = e.target.dataset.n; papar(); $('sh').classList.remove('on'); } }; $('shx').onclick = function(){ $('sh').classList.remove('on'); }; $('sh').onclick = function(e){ if (e.target === this) this.classList.remove('on'); };
+$('bv').onclick = function(){ var b = this; if (!Object.keys(UNDI).length) { ms('m3', 'Pilih sekurang-kurangnya satu nama.', 1); return; } b.disabled = true; ms('m3', 'Sending…'); panggilApi('hantarMalam', [{ kod: KOD, undian: UNDI }]).then(function(){ ms('m3', 'Votes received! Boleh tukar sehingga voting ditutup.'); }, function(e){ ms('m3', ralat(e), 1); }).then(function(){ b.disabled = false; }); };
+muat();
+</script>
+</body>
+</html>
