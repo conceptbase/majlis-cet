@@ -657,7 +657,8 @@ document.getElementById('cal').href = 'https://calendar.google.com/calendar/rend
   '&dates=20270109T120000Z/20270109T153000Z&location=' + encodeURIComponent('Glass Hall, Lee Garden Resort, Padang Besar, Perlis');
 
 // Borang ikut kategori
-var undiPelajar = KAT === 'Pelajar' && DATA.undian && DATA.calon;
+var undiPelajar = KAT === 'Pelajar' && (DATA.undian || DATA.undiTutup) && DATA.calon;
+if (DATA.undiTutup) { LG.hPlj = 'Wishes'; LG.hantarPlj = DATA.bahasa === 'EN' ? 'Send Wishes' : 'Submit Wishes'; LG.errPlj = DATA.bahasa === 'EN' ? 'Write a wish first.' : 'Tulis wishes dulu.'; LG.thanksPlj = LG.dahPlj = DATA.bahasa === 'EN' ? 'We have received your wish. Voting is now closed.' : 'Wishes kau dah diterima. Voting dah ditutup.'; }
 if (undiPelajar) {
   ['cardHadir','gHadir','gSumbang'].forEach(function(id){ document.getElementById(id).classList.add('hide'); });
   document.querySelector('#rsvp h3').innerHTML = LG.hPlj;
