@@ -2,7 +2,7 @@
    Dipanggil tanpa log masuk Google, jadi tidak terjejas walaupun telefon ada banyak akaun Google. */
 var API_URL = 'https://script.google.com/macros/s/AKfycbxtmzpgYFgq1GaAjj94KQCyPRlQ2LKqVNf1lay6qQJwvzzLyLgQ0cWG9M1BiMqPFaDVYA/exec';
 /* Jalur emas di atas halaman bila pelayan lambat menjawab (bukan untuk semakan latar) */
-var PERNAH = false, MUAT = 0, SENYAP = /^(dataPentas|getLagu|getLaguKad|getLaguPenuh|getLaguSkrin|senaraiLaguSkrin|dataKad|cariEpas|statusMalam|gambarTetamu|aturCara|dataTanya)$/;
+var PERNAH = false, MUAT = 0, SENYAP = /^(dataPentas|getLagu|getLaguKad|getLaguPenuh|getLaguSkrin|senaraiLaguSkrin|dataKad|cariEpas|statusMalam|gambarTetamu|aturCara|dataTanya|tanyaAI)$/;
 function jalurMuat(d) {
   MUAT = Math.max(0, MUAT + d);
   var j = document.getElementById('jalurMuat');

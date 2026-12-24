@@ -223,6 +223,9 @@
   .copy{border:1px solid var(--gold);background:transparent;color:var(--gold-l);border-radius:999px;padding:8px 14px;font:500 12px 'Jost',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
   .file{display:block;border:1.5px dashed var(--gold);border-radius:12px;padding:16px;text-align:center;font-size:14px;color:var(--muted);cursor:pointer;background:var(--cream)}
   .file input{display:none}
+  .stp{display:flex;align-items:center;gap:10px;padding:8px 0}.stp span{flex:1;font-size:15px}.stp b{min-width:24px;text-align:center;font-size:18px;font-weight:600;color:var(--maroon)}
+  .stp button{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--cream);color:var(--maroon);font-size:20px;line-height:1;cursor:pointer}.stp button:disabled{opacity:.35}
+  .kn{display:flex;gap:8px;margin-top:10px}.kn input:first-child{flex:1;min-width:0}.kn .um{width:84px;flex:none}
   .rm{display:flex;align-items:center;gap:8px}
   .rm span{font-weight:600;color:var(--maroon)}
   .vote{display:grid;gap:12px}
@@ -433,6 +436,13 @@
             <p class="hint" data-t="wakilHint"></p>
             <input type="number" id="wakil" min="1" max="5" value="1">
           </div>
+          <div class="card hide" id="cardKel">
+            <h4><span data-t="hKel"></span> <em data-t="pilihan"></em></h4>
+            <p class="hint" data-t="kelHint"></p>
+            <div class="stp"><span id="lPas"></span><button type="button" data-k="p" data-d="-1" aria-label="−">−</button><b id="nPas">0</b><button type="button" data-k="p" data-d="1" aria-label="+">+</button></div>
+            <div class="stp"><span id="lAnk"></span><button type="button" data-k="a" data-d="-1" aria-label="−">−</button><b id="nAnk">0</b><button type="button" data-k="a" data-d="1" aria-label="+">+</button></div>
+            <div id="kelNama"></div>
+          </div>
           <div class="card" id="cardPotluck">
             <h4><span data-t="hPotluck"></span> <em data-t="pilihan"></em></h4>
             <p class="hint" data-t="potluckHint"></p>
@@ -441,6 +451,7 @@
           </div>
           <div class="card" id="cardYuran">
             <h4 data-t="hYuran"></h4>
+            <p class="hint hide" id="yuranKira" style="margin-bottom:6px;color:var(--ink)"></p>
             <p class="hint" data-t="yuranHint"></p>
             <div class="bank">
               <div><small>Maybank</small><b>0071 5264 7870</b><br><span style="font-size:13px;opacity:.85">Muhammad Hazim bin Zamri</span></div>
@@ -558,6 +569,7 @@ BM:{
   ya:'Insya-Allah, hadir', yaUmum:'Ya, saya akan hadir', tidak:'Maaf, tidak dapat hadir',
   hWakil:'Number of Representatives', wakilHint:'Bilangan wakil syarikat yang akan hadir.',
   hPotluck:'Potluck', pilihan:'(optional)', potluckHint:'Sumbangan ikhlas. Bilangan di sebelah menunjukkan berapa tetamu sudah memilih juadah tersebut.', phPotluck:'Nyatakan juadah', tiadaPotluck:'Tidak menyumbang juadah', sudah:'{n} sudah memilih',
+  hKel:'Family', kelHint:'Bawa pasangan atau anak? Isi nama mereka supaya turut masuk Lucky Draw.', kPas:'Pasangan', kAnk:'Anak', phPas:'Nama pasangan', phAnk:'Nama anak', phUmur:'Umur', diri:'Tuan/Puan', bebas:'dikecualikan',
   hYuran:'Participation Fee · RM', yuranHint:'Yuran ini membantu menampung kos penganjuran majlis. Bayaran melalui pindahan bank:', salin:'Copy', disalin:'Copied ✓',
   hSumbang:'Contribution', sumbangHadir:'Sumbangan ikhlas untuk menampung kos majlis, ke akaun yang sama.',
   sumbangTidak:'Walaupun tidak dapat hadir, sumbangan ikhlas Tuan/Puan amat dihargai untuk menjayakan majlis pelajar.',
@@ -594,6 +606,7 @@ EN:{
   ya:'Yes, I will attend', yaUmum:'Yes, I will attend', tidak:'Sorry, I am unable to attend',
   hWakil:'Number of Representatives', wakilHint:'How many representatives from your company will attend.',
   hPotluck:'Potluck Contribution', pilihan:'(optional)', potluckHint:'Any contribution is welcome. The number shows how many guests have already chosen each item.', phPotluck:'Please specify', tiadaPotluck:'No potluck contribution', sudah:'{n} chosen',
+  hKel:'Family', kelHint:'Bringing your spouse or children? Add their names so they can join the Lucky Draw.', kPas:'Spouse', kAnk:'Children', phPas:'Name of spouse', phAnk:'Name of child', phUmur:'Age', diri:'You', bebas:'waived',
   hYuran:'Participation Fee · RM', yuranHint:'This fee helps cover the cost of organising the event. Payment by bank transfer:', salin:'Copy', disalin:'Copied ✓',
   hSumbang:'Financial Contribution', sumbangHadir:'A voluntary contribution towards the event costs, to the same account.',
   sumbangTidak:'Even if you cannot attend, any contribution towards the students’ event is greatly appreciated.',
@@ -672,8 +685,34 @@ if (isPenaja) {
   document.getElementById('gSumbang').classList.add('hide');
   document.getElementById('cardWakil').classList.remove('hide');
 }
-if (!DATA.yuran) document.getElementById('cardYuran').classList.add('hide');
-else document.querySelector('#cardYuran h4').innerHTML = LG.hYuran + DATA.yuran;
+// Keluarga pensyarah: bilangan, nama dan jumlah yuran dikira terus
+var KELU = { p: 0, a: 0, nm: { p: [], a: [] } }, JUM = DATA.yuran || 0, bolehKel = !!DATA.kod && DATA.yuranPasangan != null && (isPensyarah || KAT === 'Jemputan');
+function kiraYuran(){
+  var P = +DATA.yuranPasangan || 0, A = +DATA.yuranAnak || 0; JUM = (DATA.yuran || 0) + KELU.p * P + KELU.a * A;
+  document.getElementById('cardYuran').classList.toggle('hide', !JUM); document.querySelector('#cardYuran h4').textContent = LG.hYuran + JUM;
+  var hx = document.querySelector('input[name=hadir]:checked'); document.getElementById('bank2').classList.toggle('hide', !!hx && hx.value === 'ya' && !!JUM);
+  var k = document.getElementById('yuranKira'), ada = KELU.p + KELU.a > 0; k.classList.toggle('hide', !ada);
+  if (ada) k.textContent = [LG.diri + (DATA.yuran ? ' RM' + DATA.yuran : ' (' + LG.bebas + ')'), KELU.p ? LG.kPas + ' RM' + P : '', KELU.a ? KELU.a + ' × ' + LG.kAnk + ' RM' + A : ''].filter(Boolean).join(' + ');
+}
+function paparKel(){
+  document.getElementById('nPas').textContent = KELU.p; document.getElementById('nAnk').textContent = KELU.a;
+  document.querySelectorAll('.stp button').forEach(function(b){ var v = KELU[b.dataset.k] + +b.dataset.d; b.disabled = v < 0 || v > (b.dataset.k === 'p' ? 1 : 8); });
+  var h = document.getElementById('kelNama'); h.textContent = '';
+  ['p','a'].forEach(function(k){ for (var i = 0; i < KELU[k]; i++) (function(i){
+    var r = document.createElement('div'), n = document.createElement('input'), x = KELU.nm[k][i] = KELU.nm[k][i] || { nama: '', umur: '' }; r.className = 'kn';
+    n.type = 'text'; n.maxLength = 80; n.value = x.nama; n.placeholder = (k === 'p' ? LG.phPas : LG.phAnk + ' ' + (i + 1)); n.setAttribute('aria-label', n.placeholder); n.oninput = function(){ x.nama = n.value; }; r.append(n);
+    if (k === 'a') { var u = document.createElement('input'); u.type = 'number'; u.min = 0; u.max = 99; u.className = 'um'; u.value = x.umur; u.placeholder = LG.phUmur; u.setAttribute('aria-label', LG.phUmur + ' ' + (i + 1)); u.oninput = function(){ x.umur = u.value; }; r.append(u); }
+    h.append(r); })(i); });
+  kiraYuran();
+}
+kiraYuran();
+if (bolehKel) {
+  document.getElementById('cardKel').classList.remove('hide');
+  document.getElementById('lPas').textContent = LG.kPas + ' (+RM' + DATA.yuranPasangan + ')'; document.getElementById('lAnk').textContent = LG.kAnk + ' (+RM' + DATA.yuranAnak + ')';
+  document.querySelectorAll('.stp button').forEach(function(b){ b.onclick = function(){ KELU[b.dataset.k] += +b.dataset.d; paparKel(); }; });
+  var JW = DATA.jawapan; if (JW) { KELU.p = JW.pasangan; KELU.a = JW.anak; JW.keluarga.forEach(function(x){ KELU.nm[x.jenis === 'Pasangan' ? 'p' : 'a'].push({ nama: x.nama, umur: x.umur }); }); }
+  paparKel();
+}
 
 // Undian: satu helaian carian dikongsi semua kategori (ganti ribuan <option> yang melambatkan halaman)
 var UNDI = {}, sheet = document.getElementById('sheet'), shList = document.getElementById('shList'), shCari = document.getElementById('shCari'), AKTIF = null;
@@ -795,7 +834,7 @@ document.querySelectorAll('input[name=hadir]').forEach(function(r){ r.onchange =
   document.getElementById('gHadir').classList.toggle('on', ya);
   document.getElementById('gSumbang').classList.add('on');
   document.getElementById('sumbangHint').textContent = ya ? LG.sumbangHadir : LG.sumbangTidak;
-  document.getElementById('bank2').classList.toggle('hide', ya && !!DATA.yuran);
+  document.getElementById('bank2').classList.toggle('hide', ya && !!JUM);
 }; });
 
 document.querySelectorAll('.copy').forEach(function(b){ b.onclick = function(){
@@ -825,6 +864,7 @@ document.getElementById('f').onsubmit = function(ev){
   var pl = document.querySelector('input[name=potluck]:checked');
   var d = {
     kod: DATA.kod, namaManual: document.getElementById('namaManual').value.trim(), hadir: h ? h.value : '',
+    pasangan: KELU.p, anak: KELU.a, keluarga: KELU.nm.p.slice(0, KELU.p).map(function(x){ return { jenis: 'Pasangan', nama: x.nama }; }).concat(KELU.nm.a.slice(0, KELU.a).map(function(x){ return { jenis: 'Anak', nama: x.nama, umur: x.umur }; })),
     wakil: document.getElementById('wakil').value, potluck: pl ? pl.value : '', potluckLain: document.getElementById('potluckLain').value.trim(),
     sumbangan: document.getElementById('sumbangan').value, resit: fileData, ucapan: document.getElementById('ucapan').value.trim(), undian: UNDI
   };

@@ -37,7 +37,7 @@
     <div class="bb" id="bb"><button data-b="tajuk">Title</button><button data-b="memori">Memories &amp; wishes</button><button data-b="cabutan">Lucky Draw</button><button data-b="anugerah">Awards</button><button data-b="youtube">YouTube</button><button data-b="join">Scan &amp; Join QR</button><button data-b="mesej">Announcement</button><button data-b="hitam">Black screen</button></div></section>
   <section><h2>Memories: photos &amp; videos</h2><p id="mI">Memuatkan folder Drive…</p>
     <div class="r"><button id="fol">Folder dari laptop</button><button id="tam">Add files</button><button id="lang">Next layout</button><input type="file" id="fail" multiple accept="image/*,video/*" hidden></div>
-    <div class="r"><label><input type="checkbox" id="auto" checked>Auto-show new uploads</label><label><input type="checkbox" id="bunyi" checked>Bunyi video (lagu latar pause sendiri)</label><label>Speed <select id="laju" style="width:auto"><option value="1.4">Slow</option><option value="1" selected>Normal</option><option value="0.7">Fast</option></select></label></div>
+    <div class="r"><label><input type="checkbox" id="auto" checked>Auto-show new uploads</label><label><input type="checkbox" id="bunyi" checked>Bunyi video (lagu latar pause sendiri)</label><label>Speed <select id="laju" style="width:auto"><option value="1.6">Slow · 19s</option><option value="1" selected>Normal · 12s</option><option value="0.55">Fast · 7s</option><option value="0.35">Very fast · 4s</option></select></label></div>
     <p class="h">Klik gambar untuk sorok atau papar semula.</p><div id="med"></div></section>
   <section><h2>Wishes</h2><p id="uI">Hanya ucapan yang ditick dipaparkan bersama gambar.</p><div class="r"><button id="semua">Tick all safe wishes</button></div><div id="uc"></div></section>
   <section class="w"><h2>Background music</h2><p id="lI">Letak lagu dalam folder Drive "Lagu Skrin Projektor (Memory)", atau tambah terus dari laptop.</p>
@@ -53,6 +53,16 @@
     <div class="r"><button id="gU" class="sw">Best Dressed voting: closed</button><button id="gH" class="sw">Photos &amp; wishes: closed</button><button id="gA" class="sw">Auto-approve photos: off</button></div><p class="h" id="gI" style="margin:0 0 8px"></p><div id="gt"></div></section>
   <section class="w"><h2>Awards</h2><p>Bilangan undi hanya nampak di sini. Tutup voting dahulu, kemudian refresh keputusan.</p>
     <div class="r"><button id="kR">Refresh results</button><select id="kK" style="width:auto;max-width:100%"></select></div><div id="kC"></div><div class="r"><button class="f" id="k1" disabled>1. Show category</button><button class="e" id="k2" disabled>2. Reveal winner</button></div><p class="er" id="kE"></p></section>
+  <section class="w"><h2>Rehearsal guna laptop sahaja</h2><p>Tak perlu projektor. Buat ikut turutan, kemudian Clear test records di bawah.</p><ol>
+    <li><b>Screen:</b> tekan Open projector screen, letak dua window sebelah-menyebelah, click sekali pada window projector supaya bunyi hidup.</li>
+    <li><b>Memories:</b> pilih Memories &amp; wishes, tukar Speed. Layout bertukar terus.</li>
+    <li><b>YouTube:</b> paste link, Play on projector, cuba Pause, Resume, Volume dan Stop.</li>
+    <li><b>Check-in:</b> di Command Centre, tab Guests, check in diri sendiri, seorang lagi student dan seorang lecturer.</li>
+    <li><b>Live:</b> buka dua suis di Live from guests. Tekan Scan &amp; Join QR, scan guna phone. Hantar gambar, wish dan vote.</li>
+    <li><b>Approve:</b> Approve gambar dan tick wish. Kedua-duanya keluar dalam Memories &amp; wishes.</li>
+    <li><b>Awards:</b> tutup voting, Refresh results, pilih kategori, 1. Show category, 2. Reveal winner. Belum ada vote? Pilih kategori Demo di hujung senarai.</li>
+    <li><b>Lucky Draw:</b> isi prize, Draw!, kemudian Prize claimed atau Not in the hall.</li>
+    <li><b>Reset:</b> taip RESET, Clear test records.</li></ol></section>
   <section class="w"><h2>Projector setup</h2><ol><li>Sambung laptop ke projektor guna kabel HDMI. Tekan <b>Windows + P</b>, pilih <b>Extend</b>. Sekarang projektor jadi skrin kedua yang kosong, macam sambungan di sebelah kanan laptop.</li><li>Tekan <b>Open projector screen</b> di atas. Satu window baru akan keluar.</li><li>Kalau window itu keluar di laptop, drag ke kanan sampai masuk skrin projektor.</li><li>Click sekali pada window itu untuk full screen. Siap. Tetamu nampak window itu sahaja, AJK terus control dari halaman ini.</li></ol><p class="h" style="margin-top:8px">Belum ada projektor? Tekan Open projector screen juga. Window itu keluar di laptop dan boleh dibuat rehearsal.</p></section>
   <section class="w"><h2>Reset test data</h2><p>Kosongkan rekod check-in dan pemenang cabutan supaya boleh diuji semula. Rekod dipindahkan ke tab Arkib Ujian. Dikunci mulai tengah hari 9 Januari 2027.</p><div class="r"><input type="text" id="rs" placeholder="Taip RESET" style="width:160px"><button id="rb">Clear test records</button><span id="rI" class="h" style="margin:0"></span></div></section>
 </main>
@@ -63,7 +73,7 @@ function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); v 
 PIN = ls('ajkPin'); try { SOROK = JSON.parse(ls('skrinSorok') || '{}'); } catch (e) {}
 function api(fn){ var a = [].slice.call(arguments, 1); return panggilApi(fn, a).catch(function(e){ if (/PIN/.test(e.message)) { ls('ajkPin', null); $('gate').style.display = 'flex'; $('gE').textContent = e.message; } throw e; }); }
 /* ----- log masuk ----- */
-function mula(){ $('gate').style.display = 'none'; muat(); muatCab(); muatLagu(); }
+function mula(){ $('gate').style.display = 'none'; muat(); muatCab(); muatLagu(); setTimeout(function(){ $('kR').click(); }, 1500); }
 $('masuk').onclick = function(){ var p = $('pin').value.trim(), b = this; if (!p) return; b.disabled = true; panggilApi('semakPinAjk', [p]).then(function(){ PIN = p; ls('ajkPin', p); b.disabled = false; mula(); }, function(e){ b.disabled = false; $('gE').textContent = e.message; }); };
 $('pin').onkeydown = function(e){ if (e.key === 'Enter') $('masuk').click(); };
 /* ----- keadaan ke projektor ----- */
@@ -81,7 +91,7 @@ $('buka').onclick = async function(){ var o = 'popup,width=1280,height=720'; try
 $('balik').onclick = function(){ if (Date.now() - AKHIR < 12000) window.open('ajk.html', '_blank'); else location.href = 'ajk.html'; };   // projektor sedang hidup: buka tab baru supaya paparan tidak terputus
 $('yt').onclick = function(){ window.open('https://www.youtube.com', '_blank', 'noopener'); };
 $('mh').onclick = function(){ if (SEDANG) return pilih('mesej'); if (!$('ma').value.trim()) { $('ma').focus(); return; } K.mesej = { a: $('ma').value.trim(), b: $('mb').value.trim() }; pilih('mesej'); };
-$('lang').onclick = function(){ pos({ t: 'langkau' }); }; $('bunyi').onchange = $('laju').onchange = hantar;
+$('lang').onclick = function(){ pos({ t: 'langkau' }); }; $('bunyi').onchange = hantar; $('laju').onchange = function(){ ls('skrinLaju', this.value); hantar(); }; if (ls('skrinLaju') && $('laju').querySelector('option[value="' + ls('skrinLaju') + '"]')) $('laju').value = ls('skrinLaju');
 $('auto').onchange = function(){ KENAL = {}; LOKAL.concat(DRIVE).forEach(function(m){ KENAL[m.id] = 1; }); paparMed(); hantar(); };
 /* ----- media ----- */
 function muat(){ if (!PIN) return; api('dataPentas', PIN).then(function(d){ DRIVE = d.media.map(function(m){ return { id: m.id, nama: m.nama, video: m.video, mb: m.mb, mov: m.mov }; }); K.ucapan = d.ucapan; if (d.malam) suis(d.malam); tetamuMasuk(d.tetamu || []); paparMed(); paparUc(); hantar(); }).catch(function(e){ $('mI').textContent = 'Drive tidak dapat dibaca: ' + e.message + '. Paparan sedia ada diteruskan.'; }); }
@@ -99,7 +109,7 @@ function paparUc(){ $('uI').textContent = K.ucapan.length + ' ucapan, ' + K.ucap
 function lulus(l, v){ l.forEach(function(u){ u.papar = v; }); paparUc(); hantar(); api('lulusUcapan', PIN, l.map(function(u){ return u.id; }), v).catch(function(e){ $('uI').textContent = 'Tidak dapat disimpan: ' + e.message; }); }
 $('semua').onclick = function(){ var l = K.ucapan.filter(function(u){ return !u.papar && !u.amaran; }); if (l.length) lulus(l, true); };
 /* ----- cabutan ----- */
-var KATS = ['Pelajar','AJK Tahun 2','Pelajar Tahun 2','Pensyarah','Jemputan Khas','Penaja','Jemputan'], LAYAK = null, MASA;
+var KATS = ['Pelajar','AJK Tahun 2','Pelajar Tahun 2','Pensyarah','Jemputan Khas','Keluarga Pensyarah','Penaja','Jemputan'], LAYAK = null, MASA;
 $('kats').innerHTML = KATS.map(function(k){ return '<label><input type="checkbox" value="' + k + '"' + (/Khas|Penaja/.test(k) ? '' : ' checked') + '>' + k + '</label>'; }).join(''); $('kats').onchange = function(){ if (!SEDANG) muatCab(); };
 function kat(){ return [].map.call(document.querySelectorAll('#kats input:checked'), function(c){ return c.value; }); }
 function muatCab(){ if (!PIN) return Promise.resolve(); return api('dataCabutan', PIN, kat()).then(function(d){ LAYAK = { t: 'cab', layak: d.layak, cap: d.cap, masa: d.masa }; pos(LAYAK); $('cI').textContent = d.layak.length + ' tetamu layak (sudah check-in, belum menang).'; if (!SEDANG) $('cabut').disabled = !d.layak.length; $('pm').textContent = ''; d.pemenang.forEach(function(w){ var x = document.createElement('div'), s = document.createElement('small'); x.className = w.status === 'Tidak dituntut' ? 'x' : ''; x.append(w.nama, document.createElement('br')); s.textContent = (w.hadiah || '-') + ' · ' + w.masa; x.append(s); $('pm').append(x); }); }).catch(function(e){ $('cE').textContent = e.message; }); }
@@ -151,7 +161,7 @@ function paparTetamu(){ var n = TETAMU.filter(function(t){ return !t.papar; }).l
     b.onclick = function(){ t.papar = !t.papar; t.sibuk = true; paparTetamu(); hantar(); api('lulusGambar', PIN, t.asal, t.papar).catch(function(e){ $('gI').textContent = e.message; }).then(function(){ t.sibuk = false; }); }; d.append(i, t.nama, b); $('gt').append(d); }); }
 /* ----- anugerah ----- */
 var KEP = [], CALON = '';
-$('kR').onclick = function(){ var b = this; b.disabled = true; $('kE').textContent = ''; api('keputusan', PIN).then(function(l){ KEP = l; var v = $('kK').value; $('kK').innerHTML = ''; var g = {}; l.forEach(function(x, i){ if (!g[x.set]) { g[x.set] = document.createElement('optgroup'); g[x.set].label = x.set; $('kK').append(g[x.set]); } var o = document.createElement('option'); o.value = i; o.textContent = x.kategori + (x.calon.length ? '' : ' (no votes)'); g[x.set].append(o); }); if (v) $('kK').value = v; paparKep(); }).catch(function(e){ $('kE').textContent = e.message; }).then(function(){ b.disabled = false; }); };
+$('kR').onclick = function(){ var b = this; b.disabled = true; $('kE').textContent = ''; api('keputusan', PIN).then(function(l){ KEP = l.concat([{ set: 'Demo sahaja (bukan data sebenar)', kategori: 'Best Smile (Demo)', calon: [{ nama: 'Contoh Pemenang Satu', undi: 9 }, { nama: 'Contoh Pemenang Dua', undi: 4 }] }]); l = KEP; var v = $('kK').value; $('kK').innerHTML = ''; var g = {}; l.forEach(function(x, i){ if (!g[x.set]) { g[x.set] = document.createElement('optgroup'); g[x.set].label = x.set; $('kK').append(g[x.set]); } var o = document.createElement('option'); o.value = i; o.textContent = x.kategori + (x.calon.length ? '' : ' (no votes)'); g[x.set].append(o); }); if (v) $('kK').value = v; paparKep(); }).catch(function(e){ $('kE').textContent = e.message; }).then(function(){ b.disabled = false; }); };
 $('kK').onchange = paparKep;
 function paparKep(){ var x = KEP[+$('kK').value]; $('kC').textContent = ''; $('k2').disabled = true; $('k1').disabled = !x || !x.calon.length; CALON = ''; if (!x) return; if (!x.calon.length) { $('kE').textContent = 'Belum ada vote untuk kategori ini.'; return; } var seri = x.calon.length > 1 && x.calon[0].undi === x.calon[1].undi; $('kE').textContent = seri ? 'Tie! AJK perlu pilih seorang.' : '';
   x.calon.forEach(function(c, i){ var l = document.createElement('label'), r = document.createElement('input'), b = document.createElement('b'); r.type = 'radio'; r.name = 'calon'; r.checked = !i && !seri; if (r.checked) CALON = c.nama; r.onchange = function(){ CALON = c.nama; }; b.textContent = c.undi + ' votes'; l.append(r, c.nama, b); $('kC').append(l); }); }
