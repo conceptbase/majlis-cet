@@ -142,6 +142,7 @@ function setBaharu(){ clearTimeout(RAK); if (S.babak !== 'memori') return; var b
   else if (foto.length > 7 && giliran === 4) { // dua reel filem bergerak bertentangan
     [[7, ''], [49, ' b']].forEach(function(b, bi){ var r = el('rel' + b[1], set), p = ambil(8); r.style.top = b[0] + 'vh'; r.style.setProperty('--t', (70 + bi * 12) + 's'); p.concat(p).forEach(function(m){ var d = el('', r); d.style.width = (34 * Math.min(1.8, Math.max(.66, m.ra))) + 'vh'; unsur(m, el('f', d)); }); }); tempoh = 20000; }
   else { var L = SUSUN[(KIRA >> 1) % SUSUN.length], n = foto.length < 4 ? Math.min(L.s.length, 5) : L.s.length, p3 = ambil(n), sl3 = L.s.slice(0, p3.length); padan(sl3, p3).forEach(function(m, i){ kotak(set, sl3[i], m, L.k, i); }); }
+  CH.postMessage({ t: 'duck', on: S.bunyi && !!set.querySelector('video') });
   box.appendChild(set); set.offsetWidth; set.classList.add('masuk');
   lama.forEach(function(x){ x.classList.add('pergi'); setTimeout(function(){ x.querySelectorAll('video').forEach(function(v){ v.pause(); v.removeAttribute('src'); v.load(); }); x.remove(); }, 2300); });
   RAK = setTimeout(setBaharu, tempoh); }

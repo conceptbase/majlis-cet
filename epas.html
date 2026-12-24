@@ -5,53 +5,84 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#3d0e16">
+<meta name="theme-color" content="#1b0409">
 <meta property="og:title" content="E-Pass · The Grand Appreciation Night">
-<meta property="og:description" content="Majlis Apresiasi Pelajar Tahun Akhir CET 2026/2027">
-<title>E-Pass | Majlis Apresiasi CET</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<meta property="og:description" content="Majlis Apresiasi Pelajar Tahun Akhir CET 2026/2027 · 9 Januari 2027, Lee Garden Resort">
+<title>E-Pass | The Grand Appreciation Night</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="api.js"></script>
 <style>
+  :root{--m:#5a1621;--g:#c9a24a;--gl:#f0dca4;--c:#fdf9ef;--e:cubic-bezier(.22,.8,.24,1)}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 20px;font-family:'Jost',system-ui,sans-serif;color:#fbf6ec;background:radial-gradient(ellipse at 50% 35%,#6b1b28,#2a070e 65%,#120205) fixed}
-  main{width:100%;max-width:380px;text-align:center}
-  small{letter-spacing:.32em;text-transform:uppercase;font-size:11px;color:#c9a24a}
-  h1{font:700 42px/1.05 'Cormorant Garamond',Georgia,serif;color:#f0dca4;margin:12px 0 8px}
-  main > p{font-size:15px;opacity:.85;margin-bottom:26px}
-  form{background:#fbf6ec;color:#2b1d17;border-radius:16px;padding:22px;text-align:left;border:1px solid #c9a24a}
-  label{display:block;font-size:14px;font-weight:500;color:#5a1621;margin-bottom:6px}
-  input{width:100%;font:500 20px 'Jost',system-ui,sans-serif;letter-spacing:.08em;padding:13px 14px;border:1px solid #d9c9a8;border-radius:10px;background:#fff;margin-bottom:16px;color:#2b1d17}
-  input:focus-visible,button:focus-visible{outline:3px solid #c9a24a;outline-offset:1px}
-  button{width:100%;font:600 17px 'Jost',system-ui,sans-serif;padding:15px;border:0;border-radius:10px;background:#5a1621;color:#fff;cursor:pointer} button:disabled{opacity:.6}
-  #e{color:#a3222c;font-size:14px;margin-top:12px;min-height:20px} #n{font-size:13px;margin-top:18px;opacity:.75}
+  body{min-height:100vh;min-height:100svh;overflow-x:hidden;font-family:'Jost',system-ui,sans-serif;color:var(--c);background:#1b0409}
+  #bg,#bg svg,#debu{position:fixed;inset:0;width:100%;height:100%} #bg{background:radial-gradient(ellipse at 50% 28%,#7a2030,#3d0e16 46%,#150306)}
+  #bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(10,1,3,.72))} #debu{pointer-events:none}
+  main{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:34px 18px 30px;text-align:center}
+  .n{opacity:0;transform:translateY(18px);animation:naik 1s var(--e) both;animation-delay:var(--d,0s)} @keyframes naik{to{opacity:1;transform:none}}
+  .k{letter-spacing:.34em;text-transform:uppercase;font-size:11px;color:var(--g)}
+  h1{font:700 clamp(38px,11vw,48px)/1 'Cormorant Garamond',Georgia,serif;margin:12px 0 10px;background:linear-gradient(100deg,#b98f3c,#f7e6b0 38%,#fffbe6 50%,#f0dca4 62%,#b98f3c);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:naik 1s .1s var(--e) both,kilau 6s 1s linear infinite} @keyframes kilau{from{background-position:120% 0}to{background-position:-100% 0}}
+  .cd{display:flex;justify-content:center;gap:22px;margin:16px 0 24px} .cd div{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gl);opacity:.95} .cd b{display:block;font:700 30px/1 'Cormorant Garamond',serif;letter-spacing:0;color:#fff;margin-bottom:4px;font-variant-numeric:tabular-nums}
+  /* Tiket */
+  .t{position:relative;color:#2b1d17;filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}
+  .a,.b{position:relative;background:var(--c);overflow:hidden} .a{border-radius:18px 18px 0 0;padding:20px 22px 22px;text-align:left;-webkit-mask:radial-gradient(circle 11px at 0 100%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 100%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 100%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 100%,transparent 98%,#000) right/51% 100% no-repeat}
+  .b{border-radius:0 0 18px 18px;padding:24px 22px 24px;text-align:left;-webkit-mask:radial-gradient(circle 11px at 0 0,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 0,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 0,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 0,transparent 98%,#000) right/51% 100% no-repeat}
+  .b::before{content:'';position:absolute;left:20px;right:20px;top:0;border-top:2px dashed #d3b97a}
+  .cr{position:absolute;inset:0;width:100%;height:100%;opacity:.13} .a > *:not(.cr),.b > *:not(.cr){position:relative}
+  .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px} .hd p{font:700 25px/1.05 'Cormorant Garamond',serif;color:var(--m)} .hd small{display:block;font:500 11px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a6427;margin-bottom:5px} .hd svg{width:62px;height:62px;flex:none;filter:drop-shadow(0 3px 4px rgba(60,20,0,.35))}
+  dl{display:grid;grid-template-columns:1.15fr 1fr;gap:12px 16px} dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a6427} dd{font-size:15px;font-weight:500;line-height:1.3}
+  .f{display:grid;grid-template-columns:1.55fr 1fr;gap:12px} label{display:block;font-size:13px;font-weight:500;color:var(--m);margin-bottom:6px}
+  input{width:100%;font:500 19px 'Jost',system-ui,sans-serif;letter-spacing:.06em;padding:12px;border:1.5px solid #d3b97a;border-radius:10px;background:#fff;color:#2b1d17;transition:border-color .2s,box-shadow .2s} input::placeholder{color:#a89a86} input:focus{outline:0;border-color:var(--m);box-shadow:0 0 0 3px rgba(201,162,74,.4)}
+  .h{font-size:13px;color:#6d5a4c;margin:10px 0 14px}
+  button{position:relative;overflow:hidden;width:100%;font:600 17px 'Jost',system-ui,sans-serif;padding:15px;border:0;border-radius:11px;background:linear-gradient(180deg,#7c2331,#5a1621);color:#fff;cursor:pointer} button::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,240,200,.35) 50%,transparent 60%);transform:translateX(-100%);animation:sapu 4.5s 2s infinite} @keyframes sapu{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}} button:focus-visible{outline:3px solid var(--g);outline-offset:2px} button:disabled{opacity:.75}
+  #e{color:#a3222c;font-size:14px;margin-top:10px} #e:empty{display:none} .g #e{animation:gegar .4s} @keyframes gegar{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px} li{font-size:13.5px;line-height:1.35;color:var(--gl)} li svg{display:block;width:28px;height:28px;margin:0 auto 8px;stroke:var(--g);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .p{font-size:13px;margin-top:22px;opacity:.8}
+  /* Keluar: mendekat, kabur, gelap, sambung ke intro kad */
+  body.pergi main{animation:pergi 1.15s ease-in both} @keyframes pergi{to{opacity:0;filter:blur(14px);transform:scale(1.12)}} #tirai{position:fixed;inset:0;background:#07060a;opacity:0;pointer-events:none;z-index:3;transition:opacity .9s .3s} body.pergi #tirai{opacity:1}
+  @media (max-width:350px){.f{grid-template-columns:1fr}} @media (prefers-reduced-motion:reduce){.n,h1,button::after,body.pergi main{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cxFoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a8"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#e9cf8c"/></linearGradient><radialGradient id="cxWax" cx="38%" cy="32%"><stop offset="0" stop-color="#f3dda0"/><stop offset=".5" stop-color="#c79d45"/><stop offset="1" stop-color="#83591f"/></radialGradient><pattern id="cxP" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="translate(200 0) scale(.62)"><g fill="none" stroke="url(#cxFoil)" stroke-width="0.65"><path d="M23 3 43 23 23 43 3 23Z"/><path d="M23 9 37 23 23 37 9 23Z" opacity=".55"/></g>
+<g fill="url(#cxFoil)"><path d="M23 14c2.6 3 2.6 5.6 0 8.2c-2.6-2.6-2.6-5.2 0-8.2ZM23 32c2.6-3 2.6-5.6 0-8.2c-2.6 2.6-2.6 5.2 0 8.2ZM14 23c3-2.6 5.6-2.6 8.2 0c-2.6 2.6-5.2 2.6-8.2 0ZM32 23c-3-2.6-5.6-2.6-8.2 0c2.6 2.6 5.2 2.6 8.2 0Z"/><circle cx="0" cy="0" r="2.2"/><circle cx="46" cy="0" r="2.2"/><circle cx="0" cy="46" r="2.2"/><circle cx="46" cy="46" r="2.2"/></g></pattern><pattern id="cxL" width="52" height="52" patternUnits="userSpaceOnUse" patternTransform="translate(200 0) scale(.62)"><g fill="none" stroke="url(#cxFoil)" stroke-width="0.72"><path d="M15 15H37V37H15Z"/><path d="M26 10.4 41.6 26 26 41.6 10.4 26Z"/><circle cx="26" cy="26" r="5.4"/><path d="M26 10.4V0M26 41.6V52M10.4 26H0M41.6 26H52M15 15 0 0M37 15 52 0M15 37 0 52M37 37 52 52" opacity=".6"/></g><path fill="url(#cxFoil)" d="M26 22.4 29.6 26 26 29.6 22.4 26Z"/></pattern></defs></svg>
+<div id="bg"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#cxL)" opacity=".2"/></svg></div><canvas id="debu"></canvas>
 <main>
-  <small>Class of 2027 · CET</small>
-  <h1>Your E-Pass</h1>
-  <p>Masukkan maklumat yang kau daftar untuk buka jemputan sendiri.</p>
-  <form id="f" novalidate>
-    <label for="m">No. matrik</label>
-    <input id="m" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="2313xxxxx">
-    <label for="t">4 digit akhir no. telefon</label>
-    <input id="t" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="xxxx">
-    <button id="b">Buka e-pass</button>
-    <p id="e" role="alert"></p>
+  <p class="k n">Class of 2027 · CET UniMAP</p>
+  <h1>The Grand Appreciation Night</h1>
+  <div class="cd n" style="--d:.2s" aria-label="Kiraan detik"><div><b id="h">0</b>Hari</div><div><b id="j">0</b>Jam</div><div><b id="mn">0</b>Minit</div><div><b id="s">0</b>Saat</div></div>
+  <form class="t n" id="f" novalidate style="--d:.35s">
+    <div class="a"><svg class="cr" aria-hidden="true"><rect width="100%" height="100%" fill="url(#cxP)"/></svg>
+      <div class="hd"><p><small>E-Pass</small>Majlis Apresiasi Pelajar Tahun Akhir</p><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3c8 0 10 5 17 7s12 0 15 7 0 11 4 17 9 9 7 16-7 9-7 16 3 12-3 16-11 1-17 5-8 10-16 10-10-5-17-7-12 0-15-7 0-11-4-17-9-9-7-16 7-9 7-16-3-12 3-16 11-1 17-5 8-10 16-10z" fill="url(#cxWax)"/><circle cx="50" cy="50" r="31" fill="none" stroke="#6f4a18" stroke-width="1.6" opacity=".55"/><circle cx="50" cy="50" r="28.5" fill="none" stroke="#fff1c4" stroke-width=".8" opacity=".5"/><text x="50" y="59" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="25" fill="#fff1c4" opacity=".45">CET</text><text x="50" y="58" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="25" fill="#5f3e12">CET</text></svg></div>
+      <dl><div><dt>Tarikh</dt><dd>Sabtu, 9 Januari 2027</dd></div><div><dt>Masa</dt><dd>8.00 malam</dd></div><div><dt>Tempat</dt><dd>Glass Hall, Lee Garden Resort</dd></div><div><dt>Lokasi</dt><dd>Padang Besar</dd></div></dl></div>
+    <div class="b"><svg class="cr" aria-hidden="true"><rect width="100%" height="100%" fill="url(#cxP)"/></svg>
+      <div class="f"><div><label for="m">No. matrik</label><input id="m" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="2313xxxxx"></div><div><label for="t">4 digit telefon</label><input id="t" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="xxxx"></div></div>
+      <p class="h">4 digit akhir no. telefon yang kau isi masa daftar.</p>
+      <button id="b">Buka e-pass</button><p id="e" role="alert"></p></div>
   </form>
-  <p id="n">E-pass untuk kau seorang sahaja. Jangan kongsi QR kepada orang lain.</p>
+  <ul class="n" style="--d:.55s">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h2"/></svg>QR masuk dewan</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800l-5.400 2.900 1.100-6.100L3.200 9.400l6.100-.8z"/></svg>Undi pensyarah</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg>Tinggalkan ucapan</li></ul>
+  <p class="p n" style="--d:.7s">E-pass untuk kau seorang sahaja. Jangan kongsi QR.</p>
 </main>
+<div id="tirai"></div>
 <script>
-var $ = function(i){ return document.getElementById(i); };
+var $ = function(i){ return document.getElementById(i); }, KE = +new Date('2027-01-09T20:00:00+08:00');
+function cd(){ var d = Math.max(0, KE - Date.now()); $('h').textContent = Math.floor(d / 864e5); $('j').textContent = Math.floor(d / 36e5) % 24; $('mn').textContent = Math.floor(d / 6e4) % 60; $('s').textContent = Math.floor(d / 1e3) % 60; } cd(); setInterval(cd, 1000);
+function ralat(t, el){ $('e').textContent = t; $('f').classList.remove('g'); $('f').offsetWidth; $('f').classList.add('g'); if (el) el.focus(); }
+$('m').oninput = function(){ if (this.value.replace(/\D/g, '').length === 9) $('t').focus(); };
 $('f').onsubmit = function(ev){ ev.preventDefault();
   var m = $('m').value.replace(/\D/g, ''), t = $('t').value.replace(/\D/g, ''), b = $('b');
-  if (m.length !== 9) { $('e').textContent = 'No. matrik mesti 9 digit.'; $('m').focus(); return; }
-  if (t.length !== 4) { $('e').textContent = 'Masukkan 4 digit akhir no. telefon.'; $('t').focus(); return; }
+  if (m.length !== 9) return ralat('No. matrik mesti 9 digit.', $('m'));
+  if (t.length !== 4) return ralat('Masukkan 4 digit akhir no. telefon.', $('t'));
   b.disabled = true; b.textContent = 'Mencari…'; $('e').textContent = '';
-  panggilApi('cariEpas', [m, t]).then(function(r){ b.textContent = 'Hai ' + r.panggilan + '!'; location.href = './?k=' + encodeURIComponent(r.kod); })
-    .catch(function(x){ b.disabled = false; b.textContent = 'Buka e-pass'; $('e').textContent = /fetch|network|JSON/i.test(x.message) ? 'Tiada sambungan. Cuba lagi.' : x.message; });
+  panggilApi('cariEpas', [m, t]).then(function(r){ b.textContent = 'Hai ' + r.panggilan + '!'; document.activeElement.blur(); setTimeout(function(){ document.body.classList.add('pergi'); }, 550); setTimeout(function(){ location.href = './?k=' + encodeURIComponent(r.kod); }, 1750); })
+    .catch(function(x){ b.disabled = false; b.textContent = 'Buka e-pass'; ralat(/fetch|network|JSON|load failed/i.test(x.message) ? 'Tiada sambungan. Cuba lagi.' : x.message); });
 };
-addEventListener('pageshow', function(e){ if (e.persisted) { $('b').disabled = false; $('b').textContent = 'Buka e-pass'; } });
+addEventListener('pageshow', function(e){ if (e.persisted) { document.body.classList.remove('pergi'); $('b').disabled = false; $('b').textContent = 'Buka e-pass'; } });
+(function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; var c = $('debu'), x = c.getContext('2d'), P = [], W, H; function rs(){ W = c.width = innerWidth; H = c.height = innerHeight; } rs(); addEventListener('resize', rs);
+  for (var i = 0; i < 34; i++) P.push({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.7, v: .0003 + Math.random() * .0009, a: Math.random() * 6 });
+  (function f(){ x.clearRect(0, 0, W, H); x.fillStyle = '#f3dfa2'; P.forEach(function(p){ p.y -= p.v; p.a += .02; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); } x.globalAlpha = .15 + .6 * Math.pow(Math.sin(p.a), 2); x.beginPath(); x.arc((p.x + Math.sin(p.a) * .01) * W, p.y * H, p.r, 0, 7); x.fill(); }); requestAnimationFrame(f); })(); })();
 </script>
 </body>
 </html>

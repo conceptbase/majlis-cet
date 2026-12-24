@@ -57,8 +57,15 @@
 
 
   /* ---------- Intro baharu: sinematik -> sampul cop lilin ---------- */
-  #cover{background:#07060a;display:block;transition:opacity .9s var(--ease)}
-  #cover.bye{opacity:0}
+  #cover{background:#07060a;display:block}
+  /* Surat mendekat, perlahan-lahan kabur, lalu larut ke halaman kad */
+  #cover.bye{pointer-events:none;animation:cxLarut 2.3s ease-in-out both}
+  #cover.bye .cx-scene{animation:cxDekat 2.3s cubic-bezier(.5,0,.55,1) both}
+  #cover.bye .cx-vig,#cover.bye .cx-skip{opacity:0;transition:opacity .9s}
+  @keyframes cxLarut{0%,30%{opacity:1}100%{opacity:0}}
+  @keyframes cxDekat{0%{transform:translate(-50%,-50%);filter:blur(0)}100%{transform:translate(-50%,-42%) scale(1.55);filter:blur(16px)}}
+  body.tiba .hero{animation:heroTiba 2.5s .25s cubic-bezier(.25,.5,.25,1) both}
+  @keyframes heroTiba{0%{opacity:0;filter:blur(14px);transform:scale(1.05)}100%{opacity:1;filter:blur(0);transform:none}}
   #cx-dust{position:absolute;inset:0;width:100%;height:100%}
   .cx-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 100%)}
   .cx-top{position:absolute;left:0;right:0;top:7vh;text-align:center;padding:0 22px;z-index:2}
@@ -118,7 +125,7 @@
   @keyframes cxRise{to{transform:translateY(-50%)}}
   .cx-spark{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--gold-l);pointer-events:none;z-index:60}
   .cx-skip{position:absolute;right:14px;bottom:16px;z-index:3;font:400 10px 'Jost',sans-serif;letter-spacing:2px;color:rgba(255,255,255,.45);background:none;border:0}
-  @media (prefers-reduced-motion: reduce){.cx-ln,.cx-scene{transition:none}#open{animation:none}}
+  @media (prefers-reduced-motion: reduce){.cx-ln,.cx-scene{transition:none}#open,#cover.bye .cx-scene,body.tiba .hero{animation:none}}
 
   #petals{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
   .petal{position:absolute;top:-30px;width:11px;height:11px;background:var(--gold);border-radius:11px 0 11px 0;opacity:0;will-change:transform;animation:fall linear forwards}
@@ -683,34 +690,43 @@ if (DATA.kod) {
   document.getElementById('epas').classList.add('hide');
 }
 
-/* ================= Muzik (Kenek Kenek Udang, dari Google Drive) ================= */
+/* ================= Muzik: lagu rawak dari folder Drive, satu demi satu, tidak bertindih ================= */
 var Music = (function(){
-  var ctx, gain, src, buf, b64, want = false, on = false;
-  function decode(){
-    if (!ctx || !b64 || buf) return;
-    var u = b64; b64 = null;
-    ctx.decodeAudioData(u.buffer, function(b){ buf = b; if (want) play(); }, function(){});
-  }
-  function play(){
-    if (!buf || on) return;
-    src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(gain);
-    gain.gain.cancelScheduledValues(ctx.currentTime);
-    gain.gain.setValueAtTime(0, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(.8, ctx.currentTime + 3);
-    src.start(); on = true; btn().classList.add('playing');
-  }
+  var ctx, gain, buf = null, mentah = null, bil = 1, want = false, on = false, jeda = false, muat = false, mula = 0, tamat = 0, dah = [];
+  try { dah = JSON.parse(localStorage.getItem('laguDah') || '[]'); } catch(e) {}
   function btn(){ return document.getElementById('music'); }
+  function ambil(){                      // ambil satu lagu seterusnya
+    if (muat || mentah || buf) return; muat = true;
+    var siap = function(b64, id){ fetch('data:application/octet-stream;base64,' + b64).then(function(x){ return x.arrayBuffer(); }).then(function(x){ mentah = x; muat = false; if (id) { dah.push(id); try { localStorage.setItem('laguDah', JSON.stringify(dah.slice(-200))); } catch(e) {} } nyah(); }, gagal); };
+    var gagal = function(){ muat = false; if (!on) btn().style.display = 'none'; };
+    var lama = function(){ google.script.run.withSuccessHandler(function(d){ if (d) { bil = 1; siap(d); } else gagal(); }).withFailureHandler(gagal).getLagu(); };
+    google.script.run.withSuccessHandler(function(r){ if (!r) return lama(); bil = r.bil; if (r.habis) dah = []; siap(r.data, r.id); }).withFailureHandler(function(){ if (on) gagal(); else lama(); }).getLaguKad(dah);
+  }
+  function nyah(){ if (!ctx || !mentah || buf) return; var m = mentah; mentah = null; ctx.decodeAudioData(m, function(b){ buf = b; if (want && !on) main(); }, function(){ if (!on) setTimeout(ambil, 500); }); }
+  function main(){
+    if (!buf || on) return;
+    var src = ctx.createBufferSource(), t = ctx.currentTime, g = ctx.createGain(), b = buf; buf = null; on = true;
+    src.buffer = b; src.loop = bil < 2; src.connect(g); g.connect(gain);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 3);
+    if (!src.loop && b.duration > 10) { g.gain.setValueAtTime(1, t + b.duration - 3); g.gain.linearRampToValueAtTime(0, t + b.duration); }
+    mula = t; tamat = src.loop ? Infinity : b.duration;
+    src.onended = function(){ src.disconnect(); g.disconnect(); on = false; if (buf) main(); else { nyah(); ambil(); } };   // lagu baharu hanya selepas lagu lama tamat
+    src.start(); if (!jeda) btn().classList.add('playing');
+  }
+  setInterval(function(){ if (on && ctx.state === 'running' && ctx.currentTime - mula > tamat - 45) ambil(); }, 5000);   // muat lagu seterusnya hanya bila hampir tamat (jimat data)
+  document.addEventListener('visibilitychange', function(){ if (!ctx || jeda) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
   return {
-    load: function(){ if (window.google && google.script) google.script.run.withSuccessHandler(function(d){ if (!d) { btn().style.display='none'; return; } fetch('data:application/octet-stream;base64,' + d).then(function(x){ return x.arrayBuffer(); }).then(function(x){ b64 = new Uint8Array(x); decode(); }, function(){ btn().style.display='none'; }); }).getLagu(); },
+    load: function(){ if (window.google && google.script) ambil(); },
     start: function(){
       want = true;
-      if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); gain = ctx.createGain(); gain.connect(ctx.destination); }
-      ctx.resume(); decode(); if (buf && !on) play(); else if (on) btn().classList.add('playing');
+      if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); gain = ctx.createGain(); gain.gain.value = .8; gain.connect(ctx.destination); }
+      ctx.resume(); nyah(); if (buf && !on) main();
     },
     toggle: function(){
       if (!ctx) return this.start();
-      if (ctx.state === 'running') { gain.gain.linearRampToValueAtTime(0, ctx.currentTime + .4); setTimeout(function(){ ctx.suspend(); }, 420); btn().classList.remove('playing'); }
-      else { ctx.resume(); gain.gain.linearRampToValueAtTime(.8, ctx.currentTime + 1); btn().classList.add('playing'); }
+      var t = ctx.currentTime; gain.gain.cancelScheduledValues(t); jeda = !jeda;
+      if (jeda) { gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(0, t + .4); setTimeout(function(){ if (jeda) ctx.suspend(); }, 420); btn().classList.remove('playing'); }
+      else { ctx.resume(); gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(.8, t + 1); btn().classList.add('playing'); }
     }
   };
 })();
@@ -724,8 +740,10 @@ document.getElementById('open').onclick = function(){
   if (navigator.vibrate) navigator.vibrate(18);
   CX.sparks(); CX.boost();
   cv.classList.add('open');
-  setTimeout(function(){ cv.classList.add('bye'); document.body.classList.remove('locked'); document.getElementById('music').classList.add('show'); petals(12); revealHero(); hidupkan(); }, 2250);
-  setTimeout(function(){ cv.style.display = 'none'; CX.stop(); }, 3200);
+  setTimeout(function(){ CX.stop(); document.body.classList.add('tiba'); cv.classList.add('bye'); }, 2200);
+  setTimeout(function(){ revealHero(); document.getElementById('music').classList.add('show'); }, 3300);
+  setTimeout(function(){ cv.style.display = 'none'; document.body.classList.remove('locked'); petals(12); hidupkan(); }, 4500);
+  setTimeout(function(){ document.body.classList.remove('tiba'); }, 5200);
 };
 document.getElementById('music').onclick = function(){ Music.toggle(); };
 
