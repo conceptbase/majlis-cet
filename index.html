@@ -477,6 +477,22 @@
           </div>
         </div></div>
 
+        <div class="card rv hide" id="cardPtn">
+          <h4>Bring a Partner <em data-t="pilihan"></em></h4>
+          <p class="hint" id="ptnHint"></p>
+          <div id="ptnIsi">
+            <input type="text" id="ptnNama" maxlength="80" autocomplete="off">
+            <p class="hint" style="margin:12px 0 6px;color:var(--ink)"><b id="ptnRm"></b></p>
+            <div class="bank">
+              <div><small>Maybank</small><b>0071 5264 7870</b><br><span style="font-size:13px;opacity:.85">Muhammad Hazim bin Zamri</span></div>
+              <button type="button" class="copy" data-t="salin"></button>
+            </div>
+            <label class="file" style="margin-top:10px"><input type="file" id="ptnFail" accept="image/*,application/pdf"><span id="ptnFTxt"></span></label>
+            <button type="button" id="ptnOk" style="width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;background:var(--maroon);color:#fff;font:600 15px 'Jost',system-ui,sans-serif;cursor:pointer"></button>
+            <button type="button" id="ptnX" class="hide" style="width:100%;margin-top:8px;padding:10px;background:none;border:0;color:var(--maroon);text-decoration:underline;font:inherit;cursor:pointer"></button>
+          </div>
+          <p class="hint" id="ptnMsg" role="status" style="margin-top:10px"></p>
+        </div>
         <details class="card rv hide" id="cardUndian">
           <summary><h4><span data-t="hUndian"></span> <em data-t="pilihan"></em></h4></summary>
           <p class="hint" style="margin-top:6px" data-t="undianHint"></p>
@@ -843,6 +859,19 @@ document.querySelectorAll('.copy').forEach(function(b){ b.onclick = function(){
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = LG.disalin; }, function(){ b.textContent = t; });
   setTimeout(function(){ b.textContent = LG.salin; }, 2200);
 }; });
+
+/* Partner pelajar tahun akhir: disimpan berasingan daripada vote dan wishes */
+(function(){ var P = DATA.partner; if (!P || (!P.buka && !P.nama)) return; var EN = DATA.bahasa === 'EN', $ = function(i){ return document.getElementById(i); }, fail = null, T = EN
+  ? { h: 'Coming with a partner? Register them here for RM' + P.yuran + '. Their name joins the Lucky Draw once they check in with you.', p: 'Full name of partner', r: 'Partner fee · RM' + P.yuran, f: 'Upload receipt (can be done later)', s: 'Save partner', u: 'Update partner', x: 'Cancel partner', ok: 'Saved. ', b: 'Payment confirmed ✓', w: 'Receipt received, waiting for confirmation.', n: 'Receipt not uploaded yet.', c: 'Partner registration is closed.', y: 'Cancel your partner registration?', z: 'Cancelled.', q: 'Enter the full name.' }
+  : { h: 'Nak bawa partner? Register di sini, RM' + P.yuran + ' seorang. Nama partner masuk Lucky Draw bila dia check-in sekali dengan kau.', p: 'Nama penuh partner', r: 'Partner fee · RM' + P.yuran, f: 'Upload resit (boleh buat kemudian)', s: 'Save partner', u: 'Update partner', x: 'Batalkan partner', ok: 'Dah simpan. ', b: 'Bayaran dah disahkan ✓', w: 'Resit dah diterima, tunggu pengesahan.', n: 'Resit belum diupload.', c: 'Pendaftaran partner dah ditutup.', y: 'Batalkan pendaftaran partner?', z: 'Dah dibatalkan.', q: 'Isi nama penuh dulu.' };
+  $('cardPtn').classList.remove('hide'); $('ptnHint').textContent = T.h; $('ptnNama').placeholder = T.p; $('ptnNama').setAttribute('aria-label', T.p); $('ptnRm').textContent = T.r; $('ptnX').textContent = T.x;
+  function papar(m){ $('ptnNama').value = P.nama || ''; $('ptnFTxt').textContent = T.f; $('ptnOk').textContent = P.nama ? T.u : T.s; $('ptnX').classList.toggle('hide', !P.nama || P.sah);
+    $('ptnIsi').classList.toggle('hide', !P.buka); $('ptnMsg').textContent = (m || '') + (P.nama ? P.nama + ' · ' + (P.sah ? T.b : P.resit ? T.w : T.n) : '') + (P.buka ? '' : ' ' + T.c); }
+  function hantar(d){ $('ptnOk').disabled = $('ptnX').disabled = true; $('ptnMsg').textContent = '…'; d.kod = DATA.kod; panggilApi('hantarPartner', [d]).then(function(r){ P.nama = r.nama; P.resit = r.resit; P.sah = r.sah; fail = null; $('ptnFail').value = ''; papar(d.batal ? T.z : T.ok); }).catch(function(e){ $('ptnMsg').textContent = e.message; }).then(function(){ $('ptnOk').disabled = $('ptnX').disabled = false; }); }
+  $('ptnFail').onchange = function(){ var f = this.files[0]; fail = null; if (!f) return; if (f.size > 5242880) { $('ptnFTxt').textContent = LG.besar; this.value = ''; return; } var r = new FileReader(); r.onload = function(){ fail = { nama: f.name, jenis: f.type, data: String(r.result).split(',')[1] }; $('ptnFTxt').textContent = '✓ ' + f.name; }; r.readAsDataURL(f); };
+  $('ptnNama').onkeydown = function(e){ if (e.key === 'Enter') { e.preventDefault(); $('ptnOk').click(); } };
+  $('ptnOk').onclick = function(){ var n = $('ptnNama').value.trim(); if (n.length < 3) { $('ptnMsg').textContent = T.q; return; } hantar({ nama: n, resit: fail }); }; $('ptnX').onclick = function(){ if (confirm(T.y)) hantar({ batal: true }); };
+  papar(); })();
 
 var fileData = null;
 document.getElementById('resit').onchange = function(){

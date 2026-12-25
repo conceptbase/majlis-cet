@@ -34,7 +34,7 @@
   .err{color:var(--bad);font-size:13px;margin-top:6px}
   .hide{display:none!important}
   /* tab bawah */
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   nav button{background:none;color:var(--muted);border-radius:0;padding:12px 4px 10px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px}
   nav button svg{width:22px;height:22px}
   nav button.on{color:var(--maroon)}
@@ -60,9 +60,6 @@
   .done{color:var(--ok);font-size:12px;font-weight:600;white-space:nowrap;text-align:right}
   .wait{color:var(--dup)}
   #rNow small{letter-spacing:2px;color:var(--muted);font-size:12px} #rD{font-size:15px;font-weight:600;color:var(--ok)} #rD.lewat{color:#a3222c} #rS div{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.500px;line-height:1.4} #rS time{flex:0 0 46px;font-weight:600;color:var(--maroon)} #rS small{display:block;color:var(--muted)} #rS .lps{opacity:.45} #rS .kini{background:#fbf1d8;margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:8px}
-  #aLog{max-height:48vh;overflow:auto;margin-bottom:10px} #aLog div{white-space:pre-line;font-size:15px;line-height:1.5;padding:10px 13px;border-radius:14px;margin-bottom:8px;max-width:88%;width:fit-content;background:#f4ead4;color:#2b1d17} #aLog .s{background:var(--maroon);color:#fff;margin-left:auto}
-  #aLog .cd{background:#fff;border:1px solid var(--gold,#c9a24a);width:88%;font-weight:600} #aLog .cd p{display:flex;gap:8px;margin:10px 0 0;font-weight:400} #aLog .cd button{flex:1;min-height:44px;border-radius:10px} #aLog .cd .x{background:#fff;color:var(--maroon);border:1px solid #dccb9d}
-  #aLog .tp{display:flex;gap:5px;padding:14px} .tp i{width:7px;height:7px;border-radius:50%;background:#8a6a3a;animation:tp 1s infinite} .tp i:nth-child(2){animation-delay:.15s} .tp i:nth-child(3){animation-delay:.3s} @keyframes tp{0%,60%,100%{opacity:.25}30%{opacity:1}}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
   .chips button{background:#fff;color:var(--maroon);border:1px solid var(--line);padding:7px 12px;font-size:12px;border-radius:999px}
   .chips button.on{background:var(--maroon);color:#fff}
@@ -76,6 +73,7 @@
   .tools{display:flex;gap:10px;flex-wrap:wrap}
   .tools a{text-decoration:none;flex:1}
   .tools a button{width:100%}
+  #siapa{position:fixed;inset:0;background:rgba(27,4,9,.72);z-index:60;display:none;align-items:flex-end;justify-content:center} #siapa.on{display:flex} #siapa > div{background:#fdf9ef;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto} #siapa h2{margin:0 0 2px} #siL label{display:flex;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid #e6d9c0;font-size:17px} #siL input{width:26px;height:26px;margin:0;flex:none;accent-color:#5a1621} #siL small{display:block;color:#7a6a5f;font-size:13px} #siL{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -114,6 +112,7 @@
     <div class="box">
       <input id="cari" placeholder="Cari nama tetamu..." autocomplete="off">
       <div class="chips" id="chips"></div>
+      <button class="o" id="tmb" style="width:100%;margin-bottom:8px">+ Add guest (tiada dalam senarai)</button>
       <div id="list"></div>
     </div>
   </section>
@@ -123,12 +122,6 @@
     <div class="box" id="rNow"><small id="rL">NOW</small><h2 id="rA" style="font-size:21px;line-height:1.3">Belum mula</h2><p id="rP"></p><div id="rD"></div>
       <div style="display:flex;gap:8px;margin-top:12px"><button class="o" id="rB" style="flex:1">Back</button><button id="rN" style="flex:2">Start</button></div></div>
     <div class="box"><h2>Programme</h2><p>Ubah masa, acara dan PIC dalam sheet, tab Atur Cara.</p><div id="rS"></div></div>
-  </section>
-
-  <!-- TAB ASK -->
-  <section id="tAsk" class="hide">
-    <div class="box"><div id="aLog" role="log"></div><div class="chips" id="aC"></div>
-      <form id="aF" style="display:flex;gap:8px"><input id="aI" placeholder="Tanya atau beri arahan..." autocomplete="off" style="flex:1;margin:0"><button id="aS" style="flex:none">Send</button></form></div>
   </section>
 
   <!-- TAB PAPAN PEMUKA -->
@@ -148,12 +141,12 @@
   <button data-t="tImbas" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Scan</button>
   <button data-t="tSenarai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Guests</button>
   <button data-t="tRun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Run</button>
-  <button data-t="tAsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</button>
   <button data-t="tPemuka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</button>
 </nav>
 
 <div class="res" id="res"><div class="tag" id="rTag"></div><b id="rNama"></b><small id="rInfo"></small></div>
 <div class="flash" id="flash"></div>
+<div id="siapa"><div role="dialog" aria-modal="true" aria-labelledby="siT"><h2 id="siT">Siapa yang hadir?</h2><p id="siN"></p><div id="siL"></div><button id="siOk" class="g" style="width:100%">Check in</button><button id="siX" class="o" style="width:100%;margin-top:8px">Cancel</button></div></div>
 
 <script>
 /* ===== Keadaan & storan setempat (tahan internet putus) ===== */
@@ -186,10 +179,10 @@ document.getElementById('keluar').onclick = function(){ if (BARIS.length && !con
 
 /* ===== Tab ===== */
 function tab(t){
-  ['tImbas','tSenarai','tRun','tAsk','tPemuka'].forEach(function(id){ document.getElementById(id).classList.toggle('hide', id !== t); });
+  ['tImbas','tSenarai','tRun','tPemuka'].forEach(function(id){ document.getElementById(id).classList.toggle('hide', id !== t); });
   document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-t') === t); });
   if (t !== 'tImbas') stopCam();
-  if (t === 'tRun') muatRun(); if (t === 'tAsk') muatTanya();
+  if (t === 'tRun') muatRun();
 }
 document.getElementById('nav').onclick = function(e){ var b = e.target.closest('button'); if (b) tab(b.getAttribute('data-t')); };
 
@@ -197,7 +190,7 @@ document.getElementById('nav').onclick = function(e){ var b = e.target.closest('
 function muat(){
   if (!PIN) return;
   google.script.run.withSuccessHandler(function(l){
-    var lokal = {}; BARIS.forEach(function(b){ lokal[b.kod] = b; });
+    var lokal = {}; BARIS.forEach(function(b){ [b.kod].concat(b.iring || []).forEach(function(k){ if (!lokal[k]) lokal[k] = b; }); });
     SEMUA = l.map(function(g){ if (!g.hadir && lokal[g.kod]) { g.hadir = lokal[g.kod].masa; g.oleh = NAMA_AJK; g.pending = true; } return g; });
     simpan(); papar(); online(true);
   }).withFailureHandler(function(e){
@@ -232,19 +225,34 @@ document.getElementById('chips').onclick = function(e){ var k = e.target.getAttr
 document.getElementById('list').onclick = function(e){ var bt = e.target.getAttribute('data-batal'); if (bt) { e.preventDefault(); batal(bt); return; } var kod = e.target.getAttribute('data-kod'); if (kod) checkin(kod, 'manual'); };
 
 /* ===== Check-in: jawapan segera dari senarai setempat, kemudian dihantar ke pelayan (atau disimpan bila offline) ===== */
+function iringan(kod){ return SEMUA.filter(function(x){ return x.kod.indexOf(kod + '-') === 0; }); }   // pasangan, anak atau partner
 function checkin(kod, cara){
   var g = SEMUA.find(function(x){ return x.kod === kod; });
   if (!g) { tunjuk('bad', 'Kod tidak dikenali', 'Kod: ' + kod.toUpperCase() + ' · cari nama secara manual'); bunyi('bad'); return; }
+  var belum = iringan(kod).filter(function(x){ return !x.hadir; });
+  if (belum.length) return tanyaSiapa(g, belum);
   if (g.hadir) { tunjuk('dup', g.nama, 'Sudah check-in pada ' + g.hadir + (g.oleh ? ' oleh ' + g.oleh : '')); bunyi('dup'); return; }
-  var kini = new Date();
-  g.hadir = jam(kini); g.oleh = NAMA_AJK; g.ts = kini.getTime(); g.pending = true;
-  var kel = SEMUA.filter(function(x){ return x.kod.indexOf(kod + '-') === 0 && !x.hadir; });   // keluarga pensyarah masuk bersama
-  kel.forEach(function(x){ x.hadir = g.hadir; x.oleh = g.oleh; x.ts = g.ts; });
-  BARIS.push({ kod: kod, masa: g.hadir, ts: g.ts });
+  rekod(g, []);
+}
+/* Bayar tak semestinya datang: AJK tanya di kaunter dan tick siapa yang betul-betul ada. Hanya yang ditick dikira hadir dan masuk Lucky Draw. */
+var SIAPA = null;
+function tanyaSiapa(g, belum){ if (SIAPA) return; SIAPA = g; bunyi(g.hadir ? 'dup' : 'ok'); var e = document.getElementById('siL'); e.textContent = '';
+  document.getElementById('siN').textContent = g.nama + (g.hadir ? ' sudah check-in (' + g.hadir + '). Tick kalau yang ini baru sampai.' : ' · ' + g.kategori + '. Untick kalau tak datang.');
+  belum.forEach(function(x){ var l = document.createElement('label'), i = document.createElement('input'), d = document.createElement('span'), k = document.createElement('small'); i.type = 'checkbox'; i.value = x.kod; i.checked = !g.hadir; k.textContent = x.kategori; d.append(x.nama, k); l.append(i, d); e.append(l); });
+  document.getElementById('siapa').classList.add('on'); }
+function tutupSiapa(){ AKHIR = { kod: SIAPA ? SIAPA.kod : '', t: Date.now() }; SIAPA = null; document.getElementById('siapa').classList.remove('on'); }
+document.getElementById('siX').onclick = tutupSiapa;
+document.getElementById('siOk').onclick = function(){ var g = SIAPA, k = [].map.call(document.querySelectorAll('#siL input:checked'), function(i){ return i.value; }); tutupSiapa(); if (g.hadir && !k.length) return; rekod(g, SEMUA.filter(function(x){ return k.indexOf(x.kod) >= 0; })); };
+function rekod(g, kel){
+  var kini = new Date(), dah = !!g.hadir, m = jam(kini);
+  (dah ? [] : [g]).concat(kel).forEach(function(x){ x.hadir = m; x.oleh = NAMA_AJK; x.ts = kini.getTime(); x.pending = true; });
+  BARIS.push({ kod: g.kod, masa: m, ts: kini.getTime(), iring: kel.map(function(x){ return x.kod; }) });
   simpan(); papar();
-  tunjuk('ok', g.nama, g.kategori + ' · ' + g.hadir + (kel.length ? ' · bersama ' + kel.map(function(x){ return x.nama; }).join(', ') : '')); bunyi('ok');
+  tunjuk('ok', dah ? kel.map(function(x){ return x.nama; }).join(', ') : g.nama, g.kategori + ' · ' + m + (kel.length && !dah ? ' · bersama ' + kel.map(function(x){ return x.nama; }).join(', ') : '')); if (!kel.length || dah) bunyi('ok');
   hantarBaris();
 }
+document.getElementById('tmb').onclick = function(){ var n = prompt('Nama penuh tetamu:', document.getElementById('cari').value.trim()), b = this; if (!n || n.trim().length < 3) return; b.disabled = true;
+  panggilApi('tambahTetamu', [PIN, n.trim(), NAMA_AJK]).then(function(r){ tunjuk('ok', r.nama, 'Ditambah dan check-in · ' + r.masa); bunyi('ok'); document.getElementById('cari').value = ''; muat(); }).catch(function(e){ alert(e.message); }).then(function(){ b.disabled = false; }); };
 /* Batal check-in: tersalah imbas atau ujian */
 function batal(kod){
   var g = SEMUA.find(function(x){ return x.kod === kod; }); if (!g || !confirm('Batalkan check-in ' + g.nama + '?')) return;
@@ -261,12 +269,12 @@ function hantarBaris(){
   google.script.run.withSuccessHandler(function(r){
     MENGHANTAR = false; BARIS.shift();
     var g = SEMUA.find(function(x){ return x.kod === b.kod; });
-    if (g) { g.pending = false; if (r && r.ulang) { g.hadir = r.masa; } }
+    SEMUA.forEach(function(x){ if (x === g || (b.iring || []).indexOf(x.kod) >= 0) x.pending = false; }); if (g && r && r.ulang) g.hadir = r.masa;
     simpan(); papar(); online(true); hantarBaris();
   }).withFailureHandler(function(e){
     MENGHANTAR = false; online(false); info();
     if (/PIN/.test(e.message || '')) keluar();
-  }).daftarMasuk(b.kod, PIN, NAMA_AJK);
+  }).daftarMasuk(b.kod, PIN, NAMA_AJK, b.iring || []);
 }
 setInterval(hantarBaris, 5000);
 addEventListener('online', function(){ hantarBaris(); muat(); });
@@ -289,64 +297,6 @@ function paparRun(){ var a = RUN.acara, i = RUN.i, k = a[i], n = a[i + 1]; el('r
 function maju(x){ var i = Math.min(RUN.acara.length, Math.max(-1, RUN.i + x)), k = RUN.acara[i]; if (!confirm(k ? 'Mula: ' + k.acara + '?' : i < 0 ? 'Kembali ke standby?' : 'Tamatkan majlis?')) return; el('rN').disabled = true; panggilApi('majuAcara', [PIN, i]).then(function(r){ RUN.i = r.i; RUN.t = r.t; ls('ajkRun', JSON.stringify(RUN)); }).catch(function(e){ alert(e.message); }).then(paparRun); }
 el('rN').onclick = function(){ maju(1); }; el('rB').onclick = function(){ maju(-1); };
 setInterval(function(){ if (!el('tRun').classList.contains('hide')) muatRun(); }, 15000);
-
-/* ===== Ask: chat AI melalui pelayan. Jika AI tiada (offline atau kunci belum diisi), jawapan ringkas setempat digunakan ===== */
-var TANYA = null, TUNGGU = null; try { TANYA = JSON.parse(ls('ajkTanya')); } catch(e) {}
-var CIP = ['Berapa dah sampai?', 'Lecturer yang dah sampai', 'Siapa belum sampai?', 'Menu', 'Siapa menang?', 'Acara sekarang', 'Help'];
-el('aC').innerHTML = CIP.map(function(c){ return '<button type="button">' + c + '</button>'; }).join('');
-el('aC').onclick = function(e){ if (e.target.tagName === 'BUTTON') tanya(e.target.textContent); };
-el('aF').onsubmit = function(e){ e.preventDefault(); var v = el('aI').value.trim(); if (v) { el('aI').value = ''; tanya(v); } };
-var SEJ = [], AI_SIBUK = false;
-function kata(t, s){ var d = document.createElement('div'); d.className = s ? 's' : ''; d.textContent = t; el('aLog').append(d); el('aLog').scrollTop = 1e6; return d; }
-/* Cadangan perubahan daripada AI: hanya dibuat selepas AJK menekan Confirm */
-function cadang(c){
-  var d = kata(c.label), b = document.createElement('button'), x = document.createElement('button'), r = document.createElement('p'); d.classList.add('cd'); b.type = x.type = 'button'; b.textContent = 'Confirm'; x.textContent = 'Cancel'; x.className = 'x'; r.append(b, x); d.append(r);
-  var tamat = function(t){ r.textContent = t; SEJ.push({ r: 'u', t: '[Sistem: ' + c.label + ' — ' + t + ']' }); };
-  x.onclick = function(){ tamat('Dibatalkan'); };
-  b.onclick = function(){ b.disabled = x.disabled = true; var P, siap = function(){ tamat('Siap ✓'); };
-    if (c.jenis === 'check_in') { checkin(c.kod, 'ask'); return siap(); }
-    if (c.jenis === 'batal_check_in') { batal(c.kod); r.textContent = ''; return; }
-    if (c.jenis === 'tambah_tetamu') P = panggilApi('tambahTetamu', [PIN, c.nama, NAMA_AJK]).then(muat);
-    else if (c.jenis === 'mula_acara') P = panggilApi('majuAcara', [PIN, c.baris - 1]).then(muatRun);
-    else if (c.jenis === 'ubah_atur_cara') P = panggilApi('ubahAturCara', [PIN, c.baris, c.medan, c.nilai]).then(muatRun);
-    else P = panggilApi('tetapkanMalam', [PIN, c.jenis === 'sesi_voting' ? { undi: c.nilai === 'buka' } : { hantar: c.nilai === 'buka' }]);
-    P.then(siap).catch(function(e){ b.disabled = x.disabled = false; kata('Tak berjaya: ' + e.message); }); };
-  el('aLog').scrollTop = 1e6;
-}
-function muatTanya(){ if (!el('aLog').firstChild) kata('Hi' + (NAMA_AJK ? ' ' + NAMA_AJK : '') + '! Tanya apa saja pasal majlis: tetamu, RSVP, menu, acara, pemenang. Boleh juga minta "check in Ali", "tukar PIC doa kepada Ammar" atau "tulis announcement MC".'); if (!RUN.acara.length) muatRun(); panggilApi('dataTanya', [PIN]).then(function(d){ TANYA = d; ls('ajkTanya', JSON.stringify(d)); }).catch(function(){}); }
-function nm(l, n){ n = n || 25; return l.slice(0, n).map(function(g){ return '• ' + g.nama; }).join('\n') + (l.length > n ? '\n…dan ' + (l.length - n) + ' lagi. Lihat tab Guests.' : ''); }
-function cariN(q){ var w = q.toLowerCase().split(/\s+/).filter(Boolean); return w.length ? SEMUA.filter(function(g){ var n = g.nama.toLowerCase(); return w.every(function(x){ return n.indexOf(x) > -1; }); }) : []; }
-function kira(o){ return Object.keys(o || {}).sort(function(a, b){ return o[b] - o[a]; }).map(function(k){ return '• ' + k + ': ' + o[k]; }).join('\n'); }
-function tanya(q){
-  if (AI_SIBUK) return; kata(q, 1);
-  var ringkas = function(nota){ var j; try { j = jawab(q); } catch (e) { j = 'Maaf, ada masalah: ' + e.message; } if (j) kata(j + (nota ? '\n\n' + nota : '')); };
-  if (TUNGGU) return ringkas();
-  SEJ.push({ r: 'u', t: q }); AI_SIBUK = true; el('aS').disabled = true; var t = kata(''); t.className = 'tp'; t.innerHTML = '<i></i><i></i><i></i>';
-  var habis = function(){ AI_SIBUK = false; el('aS').disabled = false; t.remove(); };
-  panggilApi('tanyaAI', [PIN, SEJ.slice(-14), NAMA_AJK]).then(function(r){ habis();
-    if (!r || r.tiada) { SEJ.pop(); return ringkas(); }
-    var j = String(r.teks).replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+ /gm, ''); SEJ.push({ r: 'a', t: j }); kata(j); (r.cadangan || []).forEach(cadang);
-  }).catch(function(e){ habis(); SEJ.pop(); ringkas('(Jawapan ringkas sahaja. AI: ' + e.message + ')'); });
-}
-function jawab(q){ var t = q.toLowerCase().replace(/[?!.,]+/g, ' ').replace(/\s+/g, ' ').trim(), m, l, had = SEMUA.filter(function(g){ return g.hadir; }), blm = SEMUA.filter(function(g){ return !g.hadir; });
-  if (TUNGGU) { var f = TUNGGU; TUNGGU = null; if (/^(ya|yes|ok|okay|y|confirm)$/.test(t)) return f(); if (/^(tak|tidak|no|cancel|batal)$/.test(t)) return 'Okay, dibatalkan.'; }
-  if (/^(help|bantu|tolong|apa boleh)/.test(t)) return 'Contoh soalan:\n• Berapa dah sampai?\n• Dr Najihah dah sampai?\n• Siapa belum sampai?\n• Lecturer yang dah sampai\n• Menu\n• Siapa menang?\n• Acara sekarang\n\nArahan:\n• check in <nama>\n• batal check in <nama>\n• tambah tetamu <nama penuh>\n\nAlahan, waris dan bayaran individu hanya dalam Sheet Induk.';
-  if ((m = t.match(/^(?:batal|cancel|undo)(?: check ?-?in)? (.+)/))) { l = cariN(m[1]).filter(function(g){ return g.hadir; }); if (!l.length) return 'Tiada nama itu yang sudah check-in.'; if (l.length > 1) return 'Ada ' + l.length + ' nama. Taip lebih lengkap:\n' + nm(l); batal(l[0].kod); return ''; }
-  if ((m = t.match(/^(?:check ?-?in|daftar masuk) (.+)/))) { l = cariN(m[1]); if (!l.length) return 'Nama tiada dalam senarai. Kalau tetamu baharu, taip "tambah tetamu <nama penuh>".'; if (l.length > 1) return 'Ada ' + l.length + ' nama. Taip lebih lengkap:\n' + nm(l); if (l[0].hadir) return l[0].nama + ' sudah check-in pada ' + l[0].hadir + '.'; TUNGGU = function(){ checkin(l[0].kod, 'ask'); return l[0].nama + ' checked in ✓'; }; return 'Check in ' + l[0].nama + ' (' + l[0].kategori + ')? Taip "ya".'; }
-  if ((m = q.trim().match(/^(?:tambah|add)(?: tetamu| guest)? (.+)/i))) { var n = m[1].trim(); TUNGGU = function(){ panggilApi('tambahTetamu', [PIN, n, NAMA_AJK]).then(function(r){ kata(r.nama + ' ditambah dan checked in ✓'); muat(); }).catch(function(e){ kata(e.message); }); return 'Menambah…'; }; return 'Tambah "' + n + '" sebagai walk-in dan terus check in? Taip "ya".'; }
-  if (/(menu|makan|nasi|lauk|sayur)/.test(t)) return TANYA ? 'Pilihan menu final year (tidak termasuk yang tak datang):\n' + Object.keys(TANYA.menu).map(function(k){ return '\n' + k + '\n' + kira(TANYA.menu[k]); }).join('\n') : 'Data menu belum dimuat. Cuba lagi sebentar.';
-  if (/(alah|allerg)/.test(t)) return TANYA ? TANYA.alahan + ' orang isi alahan makanan. Nama hanya dalam Sheet Induk, tab Daftar, untuk jaga privasi.' : 'Data belum dimuat.';
-  if (/(menang|pemenang|winner|lucky|cabut)/.test(t)) { if (!TANYA) return 'Data belum dimuat.'; l = TANYA.pemenang.filter(function(x){ return x.status !== 'Tidak dituntut'; }); return l.length ? l.length + ' pemenang Lucky Draw:\n' + l.map(function(x){ return '• ' + x.nama + (x.hadiah ? ' (' + x.hadiah + ')' : ''); }).join('\n') : 'Belum ada pemenang Lucky Draw.'; }
-  if (/(acara|program|run|now|seterusnya|next|lewat)/.test(t)) { var k = RUN.acara[RUN.i], x = RUN.acara[RUN.i + 1]; return (k ? 'Sekarang: ' + k.acara : 'Belum mula.') + (x ? '\nSeterusnya: ' + x.masa + ' ' + x.acara + (x.pic ? ' (' + x.pic + ')' : '') : '') + (el('rD').textContent && k ? '\n' + el('rD').textContent : ''); }
-  if (/rsvp|confirm|sepatutnya|jangka/.test(t)) return TANYA ? 'Final year:\n' + kira(TANYA.rsvp) + '\n\nLecturer & guest (RSVP kad):\n• Hadir: ' + TANYA.rsvpTetamu.ya + '\n• Tak hadir: ' + TANYA.rsvpTetamu.tidak + (TANYA.keluarga ? '\n• Ahli keluarga: ' + TANYA.keluarga : '') : 'Data belum dimuat.';
-  var kat = /(lecturer|lect|pensyarah)/.test(t) ? /^(Pensyarah|Jemputan Khas)$/ : /(ajk)/.test(t) ? /^AJK/ : /(student|pelajar)/.test(t) ? /^Pelajar/ : /(vip|khas|dekan)/.test(t) ? /Khas/ : /(penaja|sponsor)/.test(t) ? /^Penaja/ : null, dl = function(l){ return kat ? l.filter(function(g){ return kat.test(g.kategori); }) : l; };
-  if (/(belum|tak sampai|absent)/.test(t)) { l = dl(blm); return l.length ? l.length + ' orang belum check-in:\n' + nm(l) : 'Semua sudah check-in 🎉'; }
-  if (/(berapa|jumlah|total|count)/.test(t)) { var by = {}; dl(had).forEach(function(g){ by[g.kategori] = (by[g.kategori] || 0) + 1; }); return dl(had).length + ' daripada ' + dl(SEMUA).length + ' sudah check-in' + (Object.keys(by).length ? ':\n' + kira(by) : '.') + (BARIS.length ? '\n(' + BARIS.length + ' belum diselaraskan)' : ''); }
-  l = cariN(t.replace(/\b(dah|sudah|sampai|check|in|ke|mana|siapa|status|ada|belum|datang|hadir|cari|tak|is|here|where|pukul|bila)\b/g, ' ').trim());
-  if (l.length && l.length <= 8) return l.map(function(g){ return g.nama + ' (' + g.kategori + ')\n' + (g.hadir ? '✓ Check-in ' + g.hadir + (g.oleh ? ' oleh ' + g.oleh : '') : 'Belum check-in'); }).join('\n\n');
-  if (l.length) return l.length + ' nama sepadan. Taip lebih lengkap:\n' + nm(l, 10);
-  if (/(sampai|check|hadir|arrive|datang)/.test(t)) { l = dl(had); return l.length ? l.length + ' orang sudah check-in:\n' + nm(l) : 'Belum ada yang check-in.'; }
-  return 'Saya tak faham soalan tu. Cuba nama tetamu, atau taip "help" untuk contoh.'; }
 
 /* ===== Maklum balas: warna, bunyi, getaran ===== */
 var RT;
@@ -389,6 +339,7 @@ function kodDari(teks){
   return '';
 }
 function jumpa(teks){
+  if (SIAPA) return;
   var kod = kodDari(teks), t = Date.now();
   if (!kod) { if (t - AKHIR.t > 2500) { AKHIR = { kod: '?', t: t }; tunjuk('bad', 'Bukan e-pas majlis', 'Kod QR ini bukan dari sistem jemputan'); bunyi('bad'); } return; }
   if (kod === AKHIR.kod && t - AKHIR.t < 4000) return;   // elak imbasan berganda pada kod sama
